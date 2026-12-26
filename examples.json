@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Analytics",
+    "group": "Data",
+    "when": "Inspect a time series and sort its raw observations",
+    "example": "<Analytics label=\"Resolved tickets\" data={[{label:\"Monday\",value:18},{label:\"Tuesday\",value:32},{label:\"Wednesday\",value:28},{label:\"Thursday\",value:44},{label:\"Friday\",value:51}]} />"
+  },
+  {
+    "name": "TrendChart",
+    "group": "Data",
+    "when": "Show a trend over equal intervals, including negative values",
+    "example": "<TrendChart label=\"Net changes \u00b7 12 weeks\" data={[3,6,4,-3,8,7,12,9,13,17,14,22]} />"
+  },
+  {
+    "name": "Metric",
+    "group": "Data",
+    "when": "Highlight one important figure",
+    "example": "<Metric label=\"Median response\" value=\"4m 12s\" detail=\"Over the last week\" />"
+  },
+  {
+    "name": "BarList",
+    "group": "Data",
+    "when": "Compare nonnegative totals by category",
+    "example": "<BarList items={[{label:\"Inbox\",value:74},{label:\"Documentation\",value:52},{label:\"API\",value:28}]} />"
+  },
+  {
+    "name": "DataTable",
+    "group": "Data",
+    "when": "Sort rows by column",
+    "example": "<DataTable caption=\"Queue\" columns={[\"Team\",\"Open\"]} rows={[[\"Design\",18],[\"Engineering\",7],[\"Support\",31]]} />"
+  },
+  {
+    "name": "Timeline",
+    "group": "Data",
+    "when": "Trace event history",
+    "example": "<Timeline events={[{date:\"09:40\",title:\"Review requested\"},{date:\"10:15\",title:\"Merged into main\"}]} />"
+  },
+  {
+    "name": "Button",
+    "group": "Controls",
+    "when": "Trigger an action",
+    "example": "<Button variant=\"primary\">Save changes</Button>"
+  },
+  {
+    "name": "Field",
+    "group": "Controls",
+    "when": "Collect and validate text input",
+    "example": "<Field label=\"Work email\" type=\"email\" hint=\"Used for sign-in only\" placeholder=\"you@example.org\" />"
+  },
+  {
+    "name": "Textarea",
+    "group": "Controls",
+    "when": "Collect longer feedback",
+    "example": "<Textarea label=\"Release notes\" rows={4} />"
+  },
+  {
+    "name": "Select",
+    "group": "Controls",
+    "when": "Choose one option from a list",
+    "example": "<Select label=\"Time zone\" options={[\"Jakarta\",\"Singapore\",\"Tokyo\"]} />"
+  },
+  {
+    "name": "Checkbox",
+    "group": "Controls",
+    "when": "Record explicit consent",
+    "example": "<Checkbox label=\"Send me the weekly digest\" />"
+  },
+  {
+    "name": "RadioGroup",
+    "group": "Controls",
+    "when": "Expose mutually exclusive choices",
+    "example": "<RadioGroup label=\"Delivery\" options={[\"Standard\",\"Express\"]} />"
+  },
+  {
+    "name": "Switch",
+    "group": "Controls",
+    "when": "Enable a preference",
+    "example": "<Switch label=\"Mute notifications\" />"
+  },
+  {
+    "name": "SearchList",
+    "group": "Controls",
+    "when": "Filter a short local list",
+    "example": "<SearchList label=\"Find a section\" items={[\"Overview\",\"Changelog\",\"Reports\",\"Settings\"]} />"
+  },
+  {
+    "name": "Tabs",
+    "group": "Navigation",
+    "when": "Switch local views with arrow keys",
+    "example": "<Tabs label=\"Report period\" items={[{title:\"Week\",body:\"Monday to Sunday\"},{title:\"Month\",body:\"First to last calendar day\"}]} />"
+  },
+  {
+    "name": "Breadcrumbs",
+    "group": "Navigation",
+    "when": "Show the current path",
+    "example": "<Breadcrumbs items={[{title:\"Library\",href:\"#\"},{title:\"Navigation\",href:\"#Navigation\"}]} />"
+  },
+  {
+    "name": "Dialog",
+    "group": "Navigation",
+    "when": "Open a modal detail view",
+    "example": "<Dialog title=\"Delivery schedule\" trigger=\"View schedule\">Sent Mondays at 08:00.</Dialog>"
+  },
+  {
+    "name": "Accordion",
+    "group": "Navigation",
+    "when": "Reveal supporting details and FAQ",
+    "example": "<Accordion title=\"Can I export my data?\">Open Reports and choose Export CSV.</Accordion>"
+  },
+  {
+    "name": "Avatar",
+    "group": "Feedback",
+    "when": "Identify a person by initials",
+    "example": "<Avatar name=\"Mira Hart\" />"
+  },
+  {
+    "name": "Badge",
+    "group": "Feedback",
+    "when": "Annotate status with text",
+    "example": "<Badge tone=\"positive\">Published</Badge>"
+  },
+  {
+    "name": "Alert",
+    "group": "Feedback",
+    "when": "Explain an error and recovery",
+    "example": "<Alert title=\"Sync paused\" tone=\"negative\">Reconnect to continue.</Alert>"
+  },
+  {
+    "name": "Progress",
+    "group": "Feedback",
+    "when": "Indicate task completion on a 0\u2013100 scale",
+    "example": "<Progress value={62} label=\"Uploading \u00b7 62%\" />"
+  },
+  {
+    "name": "EmptyState",
+    "group": "Feedback",
+    "when": "Explain a missing result",
+    "example": "<EmptyState title=\"No matching reports\">Try a wider date range.</EmptyState>"
+  },
+  {
+    "name": "Header",
+    "group": "Marketing",
+    "when": "Present brand and navigation",
+    "example": "<Header brand=\"Folio\"><a href=\"#Hero\">Overview</a><a href=\"#Pricing\">Plans</a></Header>"
+  },
+  {
+    "name": "Hero",
+    "group": "Marketing",
+    "when": "Introduce a product with one primary link",
+    "example": "<Hero title=\"A quieter place for project notes.\" description=\"Folio keeps decisions beside the drafts that led to them.\"><a href=\"#FeatureList\">Explore the workflow \u2192</a></Hero>"
+  },
+  {
+    "name": "FeatureList",
+    "group": "Marketing",
+    "when": "Explain product capabilities",
+    "example": "<FeatureList items={[{title:\"Collect\",description:\"Save research beside drafts.\"},{title:\"Review\",description:\"Resolve comments before publishing.\"}]} />"
+  },
+  {
+    "name": "Pricing",
+    "group": "Marketing",
+    "when": "Explain a plan and its limits",
+    "example": "<Pricing title=\"Personal\" price=\"Free\" features={[\"One workspace\",\"Local exports\"]}><a href=\"#Hero\">Review product</a></Pricing>"
+  },
+  {
+    "name": "Quote",
+    "group": "Marketing",
+    "when": "Attribute a quote to its speaker",
+    "example": "<Quote author=\"Example attribution\">A useful draft records the reasons, not just the decision.</Quote>"
+  },
+  {
+    "name": "CallToAction",
+    "group": "Marketing",
+    "when": "Close with a specific action",
+    "example": "<CallToAction title=\"Plan your workspace\"><a href=\"#Pricing\">Compare plans \u2192</a></CallToAction>"
+  },
+  {
+    "name": "Footer",
+    "group": "Marketing",
+    "when": "Close the page with utility links",
+    "example": "<Footer credit=\"Folio\"><a href=\"#Header\">Back to top \u2191</a></Footer>"
+  }
+]

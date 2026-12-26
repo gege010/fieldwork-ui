@@ -1,0 +1,134 @@
+import { type ReactNode as Node, type ComponentPropsWithoutRef as Props } from "react";
+type Children = {
+    children: Node;
+};
+type Tone = "neutral" | "positive" | "negative";
+export declare function Button({ variant, busy, disabled, children, className, ...props }: Props<"button"> & {
+    variant?: "primary" | "secondary" | "danger" | "quiet";
+    busy?: boolean;
+}): import("react").JSX.Element;
+export declare function Field({ label, hint, error, ...props }: Props<"input"> & {
+    label: string;
+    hint?: string;
+    error?: string;
+}): import("react").JSX.Element;
+export declare function Textarea({ label, ...p }: Props<"textarea"> & {
+    label: string;
+}): import("react").JSX.Element;
+export declare function Select({ label, options, ...p }: Props<"select"> & {
+    label: string;
+    options: string[];
+}): import("react").JSX.Element;
+export declare function Checkbox({ label, ...p }: Props<"input"> & {
+    label: string;
+}): import("react").JSX.Element;
+export declare function Switch(p: Props<"input"> & {
+    label: string;
+}): import("react").JSX.Element;
+export declare function RadioGroup({ label, options, name, }: {
+    label: string;
+    options: string[];
+    name?: string;
+}): import("react").JSX.Element;
+export declare function Badge({ children, tone, }: Children & {
+    tone?: Tone;
+}): import("react").JSX.Element;
+export declare function Alert({ title, children, tone, }: Children & {
+    title: string;
+    tone?: Tone;
+}): import("react").JSX.Element;
+export declare function EmptyState({ title, children }: Children & {
+    title: string;
+}): import("react").JSX.Element;
+export declare function Avatar({ name }: {
+    name: string;
+}): import("react").JSX.Element;
+export declare function Progress({ label, value }: {
+    label: string;
+    value: number;
+}): import("react").JSX.Element;
+export declare function Accordion({ title, children }: Children & {
+    title: string;
+}): import("react").JSX.Element;
+export declare function Dialog({ trigger, title, children, close, }: Children & {
+    trigger: string;
+    title: string;
+    close?: string;
+}): import("react").JSX.Element;
+export declare function Tabs({ label, items, }: {
+    label: string;
+    items: {
+        title: string;
+        body: Node;
+    }[];
+}): import("react").JSX.Element;
+export declare function Breadcrumbs({ items, label, }: {
+    items: {
+        title: string;
+        href: string;
+    }[];
+    label?: string;
+}): import("react").JSX.Element;
+type Datum = {
+    label: string;
+    value: number;
+};
+export declare function Metric({ label, value, detail, }: {
+    label: string;
+    value: Node;
+    detail?: Node;
+}): import("react").JSX.Element;
+export declare function TrendChart({ label, data }: {
+    label: string;
+    data: number[];
+}): import("react").JSX.Element;
+export declare function BarList({ items }: {
+    items: Datum[];
+}): import("react").JSX.Element;
+export declare function DataTable({ caption, columns, rows, }: {
+    caption: string;
+    columns: string[];
+    rows: (string | number)[][];
+}): import("react").JSX.Element;
+export declare function Analytics({ label, data }: {
+    label: string;
+    data: Datum[];
+}): import("react").JSX.Element;
+export declare function Header({ brand, children }: Children & {
+    brand: string;
+}): import("react").JSX.Element;
+export declare function Hero({ title, description, children, }: {
+    title: string;
+    description: string;
+} & Children): import("react").JSX.Element;
+export declare function FeatureList({ items, }: {
+    items: {
+        title: string;
+        description: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function Pricing({ title, price, features, children, }: Children & {
+    title: string;
+    price: string;
+    features: string[];
+}): import("react").JSX.Element;
+export declare function Quote({ author, children }: Children & {
+    author: string;
+}): import("react").JSX.Element;
+export declare function CallToAction({ title, children, }: Children & {
+    title: string;
+}): import("react").JSX.Element;
+export declare function Footer({ credit, children }: Children & {
+    credit: string;
+}): import("react").JSX.Element;
+export declare function Timeline({ events, }: {
+    events: {
+        date: string;
+        title: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function SearchList({ label, items, }: {
+    label: string;
+    items: string[];
+}): import("react").JSX.Element;
+export {};
