@@ -18,7 +18,7 @@ Fieldwork is the kit's name. The install identifiers below keep their original s
 
 ## Browse the gallery
 
-[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.2.0.zip), unzip it and open `index.html` in your browser. Search by task, switch theme presets and dark mode, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
+[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.3.0.zip), unzip it and open `index.html` in your browser. Search by task, switch theme presets and dark mode, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
 
 | Collection | Components |
 | --- | --- |
@@ -70,14 +70,14 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.2.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.3.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Use in your app
 
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.2.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.3.0
 ```
 
 ```tsx

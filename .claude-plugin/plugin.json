@@ -1,6 +1,6 @@
 {
   "name": "fieldwork",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Build, theme and check React and HTML interfaces with Fieldwork components, presets and an offline design checker.",
   "author": {
     "name": "gege010"
