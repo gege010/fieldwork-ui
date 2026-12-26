@@ -3,42 +3,42 @@
     "name": "fieldwork",
     "subject": "Reports, research tools and field data",
     "mood": "Survey notebook: map ink on white, lichen grey, contour umber",
-    "light": {"bg": "#ffffff", "ink": "#1e2329", "muted": "#575f66", "line": "#d9ddd6", "soft": "#f0f2ec", "accent": "#8a4a0f", "on": "#ffffff", "danger": "#b0243a", "border": "#7c858b", "radius": "6px", "font": "Seravek, \"Gill Sans Nova\", Ubuntu, Calibri, \"DejaVu Sans\", source-sans-pro, sans-serif", "font-display": "Bahnschrift, \"DIN Alternate\", \"DIN 2014\", \"Franklin Gothic Medium\", \"Nimbus Sans Narrow\", \"Arial Narrow\", var(--ul-font)"},
+    "light": {"bg": "#fbfbf8", "ink": "#1e2329", "muted": "#575f66", "line": "#d9ddd6", "soft": "#f0f2ec", "accent": "#8a4a0f", "on": "#fffdf8", "danger": "#b0243a", "border": "#7c858b", "radius": "6px", "font": "Seravek, \"Gill Sans Nova\", Ubuntu, Calibri, \"DejaVu Sans\", source-sans-pro, sans-serif", "font-display": "Bahnschrift, \"DIN Alternate\", \"DIN 2014\", \"Franklin Gothic Medium\", \"Nimbus Sans Narrow\", \"Arial Narrow\", var(--ul-font)"},
     "dark": {"bg": "#171a1d", "ink": "#eef0ea", "muted": "#b4bab2", "line": "#343a3e", "soft": "#23282b", "accent": "#e3a857", "on": "#1b1a17", "danger": "#ff9aa3", "border": "#868e93"}
   },
   {
     "name": "ledger",
     "subject": "Finance, invoicing and back-office tables",
     "mood": "Account book: green-black ink, ruled paper, serif figures",
-    "light": {"bg": "#fcfdfc", "ink": "#14201b", "muted": "#4f5d56", "line": "#d3dcd6", "soft": "#edf2ee", "accent": "#1d5c43", "on": "#ffffff", "danger": "#a3262f", "border": "#76857d", "radius": "2px", "font": "\"Segoe UI\", \"Helvetica Neue\", \"Liberation Sans\", sans-serif", "font-display": "Charter, \"Bitstream Charter\", \"Iowan Old Style\", Cambria, \"Liberation Serif\", serif"},
+    "light": {"bg": "#fcfdfc", "ink": "#14201b", "muted": "#4f5d56", "line": "#d3dcd6", "soft": "#edf2ee", "accent": "#1d5c43", "on": "#fbfffd", "danger": "#a3262f", "border": "#76857d", "radius": "2px", "font": "\"Segoe UI\", \"Helvetica Neue\", \"Liberation Sans\", sans-serif", "font-display": "Charter, \"Bitstream Charter\", \"Iowan Old Style\", Cambria, \"Liberation Serif\", serif"},
     "dark": {"bg": "#111815", "ink": "#e8efea", "muted": "#a9b8b0", "line": "#2f3a35", "soft": "#1b2420", "accent": "#7fcfa6", "on": "#0f1813", "danger": "#ff9aa1", "border": "#7f9087"}
   },
   {
     "name": "clinic",
     "subject": "Health, booking and public services",
     "mood": "Calm and legible: hyperlegible type, soft blue surfaces, generous targets",
-    "light": {"bg": "#ffffff", "ink": "#16202c", "muted": "#4e5b6b", "line": "#d4dde8", "soft": "#eef3f9", "accent": "#0b5cad", "on": "#ffffff", "danger": "#b3261e", "border": "#71808f", "radius": "10px", "font": "\"Atkinson Hyperlegible\", Verdana, \"DejaVu Sans\", sans-serif", "font-display": "var(--ul-font)"},
+    "light": {"bg": "#fbfcfe", "ink": "#16202c", "muted": "#4e5b6b", "line": "#d4dde8", "soft": "#eef3f9", "accent": "#0b5cad", "on": "#fbfdff", "danger": "#b3261e", "border": "#71808f", "radius": "10px", "font": "\"Atkinson Hyperlegible\", Verdana, \"DejaVu Sans\", sans-serif", "font-display": "var(--ul-font)"},
     "dark": {"bg": "#121821", "ink": "#ecf1f7", "muted": "#b0bccb", "line": "#2e3846", "soft": "#1c2430", "accent": "#8cc1ff", "on": "#0c1522", "danger": "#ffb0a8", "border": "#8593a4"}
   },
   {
     "name": "workshop",
     "subject": "Developer tools, admin consoles and build dashboards",
     "mood": "Bench and blueprint: graphite, safety orange, monospaced headings",
-    "light": {"bg": "#f7f7f5", "ink": "#1b1c1e", "muted": "#55585d", "line": "#d6d6d1", "soft": "#ececea", "accent": "#a83800", "on": "#ffffff", "danger": "#a8203a", "border": "#7a7c80", "radius": "4px", "font": "\"IBM Plex Sans\", \"Segoe UI\", Roboto, \"Liberation Sans\", sans-serif", "font-display": "\"IBM Plex Mono\", \"JetBrains Mono\", \"Cascadia Mono\", ui-monospace, monospace"},
+    "light": {"bg": "#f7f7f5", "ink": "#1b1c1e", "muted": "#55585d", "line": "#d6d6d1", "soft": "#ececea", "accent": "#a83800", "on": "#fffaf6", "danger": "#a8203a", "border": "#7a7c80", "radius": "4px", "font": "\"IBM Plex Sans\", \"Segoe UI\", Roboto, \"Liberation Sans\", sans-serif", "font-display": "\"IBM Plex Mono\", \"JetBrains Mono\", \"Cascadia Mono\", ui-monospace, monospace"},
     "dark": {"bg": "#1a1b1d", "ink": "#ededea", "muted": "#b2b4b8", "line": "#36383b", "soft": "#242528", "accent": "#ff9a5c", "on": "#1a1208", "danger": "#ff98a8", "border": "#8a8c90"}
   },
   {
     "name": "playground",
     "subject": "Learning, family and community apps",
     "mood": "Friendly and sturdy: cobalt on warm white, round corners, rounded type",
-    "light": {"bg": "#fffdf7", "ink": "#1c1d33", "muted": "#53556e", "line": "#e2dfcf", "soft": "#fff4cf", "accent": "#2b45c4", "on": "#ffffff", "danger": "#b42318", "border": "#7a7b8c", "radius": "14px", "font": "Nunito, \"Varela Round\", Quicksand, \"Trebuchet MS\", sans-serif", "font-display": "var(--ul-font)"},
+    "light": {"bg": "#fffdf7", "ink": "#1c1d33", "muted": "#53556e", "line": "#e2dfcf", "soft": "#fff4cf", "accent": "#2b45c4", "on": "#f8f9ff", "danger": "#b42318", "border": "#7a7b8c", "radius": "14px", "font": "Nunito, \"Varela Round\", Quicksand, \"Trebuchet MS\", sans-serif", "font-display": "var(--ul-font)"},
     "dark": {"bg": "#16172a", "ink": "#f3f1e8", "muted": "#bdbccd", "line": "#33344d", "soft": "#22233a", "accent": "#a9b8ff", "on": "#12142b", "danger": "#ffaaa0", "border": "#8b8ca3"}
   },
   {
     "name": "press",
     "subject": "Publishing, documentation and long reading",
     "mood": "Book page: serif reading text, oxblood links, quiet sans labels",
-    "light": {"bg": "#ffffff", "ink": "#211d1e", "muted": "#5c5557", "line": "#e0dadb", "soft": "#f5f1f1", "accent": "#9b1c31", "on": "#ffffff", "danger": "#9b1c31", "border": "#857c7e", "radius": "2px", "font": "\"Source Serif 4\", \"Iowan Old Style\", Charter, Georgia, serif", "font-display": "\"Gill Sans\", \"Gill Sans MT\", Seravek, Ubuntu, sans-serif"},
+    "light": {"bg": "#fdfbfb", "ink": "#211d1e", "muted": "#5c5557", "line": "#e0dadb", "soft": "#f5f1f1", "accent": "#9b1c31", "on": "#fffbfb", "danger": "#9b1c31", "border": "#857c7e", "radius": "2px", "font": "\"Source Serif 4\", \"Iowan Old Style\", Charter, Georgia, serif", "font-display": "\"Gill Sans\", \"Gill Sans MT\", Seravek, Ubuntu, sans-serif"},
     "dark": {"bg": "#1b1819", "ink": "#efeaea", "muted": "#bcb3b5", "line": "#3a3335", "soft": "#262123", "accent": "#ff9aa9", "on": "#1d0d11", "danger": "#ff9aa9", "border": "#928789"}
   }
 ]

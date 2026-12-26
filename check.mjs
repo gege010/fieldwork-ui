@@ -472,6 +472,16 @@ function checkCss(css, report, offset = 0) {
         break;
       }
     }
+    for (const side of ["border-left", "border-right", "border-inline-start", "border-inline-end"]) {
+      const v = decls[side] ?? "";
+      const w = decls[`${side}-width`] ?? (/^([\d.]+)(px|rem)/.exec(v)?.[0] || "");
+      const m = /^([\d.]+)(px|rem)$/.exec(w);
+      const px = m ? (m[2] === "rem" ? +m[1] * 16 : +m[1]) : 0;
+      if (px >= 2 && !/none|hidden/.test(v)) {
+        report("side-stripe", at, `${side} ${w}`);
+        break;
+      }
+    }
     if (+decls["z-index"] >= 1000)
       report("z-index-arms-race", at, `z-index ${decls["z-index"]}`);
     if (

@@ -1,12 +1,12 @@
 /* Generated from themes.json by build.mjs. Add data-ul-theme="NAME" to .ul-kit. */
 .ul-kit[data-ul-theme="fieldwork"] {
-  --ul-bg: #ffffff;
+  --ul-bg: #fbfbf8;
   --ul-ink: #1e2329;
   --ul-muted: #575f66;
   --ul-line: #d9ddd6;
   --ul-soft: #f0f2ec;
   --ul-accent: #8a4a0f;
-  --ul-on: #ffffff;
+  --ul-on: #fffdf8;
   --ul-danger: #b0243a;
   --ul-border: #7c858b;
   --ul-radius: 6px;
@@ -31,7 +31,7 @@
   --ul-line: #d3dcd6;
   --ul-soft: #edf2ee;
   --ul-accent: #1d5c43;
-  --ul-on: #ffffff;
+  --ul-on: #fbfffd;
   --ul-danger: #a3262f;
   --ul-border: #76857d;
   --ul-radius: 2px;
@@ -50,13 +50,13 @@
   --ul-border: #7f9087;
 }
 .ul-kit[data-ul-theme="clinic"] {
-  --ul-bg: #ffffff;
+  --ul-bg: #fbfcfe;
   --ul-ink: #16202c;
   --ul-muted: #4e5b6b;
   --ul-line: #d4dde8;
   --ul-soft: #eef3f9;
   --ul-accent: #0b5cad;
-  --ul-on: #ffffff;
+  --ul-on: #fbfdff;
   --ul-danger: #b3261e;
   --ul-border: #71808f;
   --ul-radius: 10px;
@@ -81,7 +81,7 @@
   --ul-line: #d6d6d1;
   --ul-soft: #ececea;
   --ul-accent: #a83800;
-  --ul-on: #ffffff;
+  --ul-on: #fffaf6;
   --ul-danger: #a8203a;
   --ul-border: #7a7c80;
   --ul-radius: 4px;
@@ -106,7 +106,7 @@
   --ul-line: #e2dfcf;
   --ul-soft: #fff4cf;
   --ul-accent: #2b45c4;
-  --ul-on: #ffffff;
+  --ul-on: #f8f9ff;
   --ul-danger: #b42318;
   --ul-border: #7a7b8c;
   --ul-radius: 14px;
@@ -125,13 +125,13 @@
   --ul-border: #8b8ca3;
 }
 .ul-kit[data-ul-theme="press"] {
-  --ul-bg: #ffffff;
+  --ul-bg: #fdfbfb;
   --ul-ink: #211d1e;
   --ul-muted: #5c5557;
   --ul-line: #e0dadb;
   --ul-soft: #f5f1f1;
   --ul-accent: #9b1c31;
-  --ul-on: #ffffff;
+  --ul-on: #fffbfb;
   --ul-danger: #9b1c31;
   --ul-border: #857c7e;
   --ul-radius: 2px;

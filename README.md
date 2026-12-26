@@ -10,7 +10,7 @@
 | --- | --- |
 | **Components** | 38 parts for data, forms, navigation, feedback and landing pages. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
 | **Themes** | Six presets for six kinds of product, exported as CSS or design tokens. Override any `--ul-*` variable to match your brand. |
-| **Check** | 38 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
+| **Check** | 39 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
 | **Agents** | One skill for Codex, Claude Code and Claude.ai that tells the agent what to deliver, what it may decide and how to verify it. |
 
 **Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
@@ -60,7 +60,7 @@ import '@gege010/ui-lib/themes.css'
 
 ## Check your interface
 
-`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 38 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels and gradient text. It needs no network, browser or API key, and it never changes files.
+`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 39 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels, gradient text and coloured side stripes. It needs no network, browser or API key, and it never changes files.
 
 ![Terminal output of the checker on a TSX file and a CSS file: two errors and two warnings, each with the rule, the line and the fix.](docs/images/check.png)
 
@@ -190,6 +190,12 @@ Fieldwork borrows ideas, not code, from these: the step and summary-list pattern
 ## Credits
 
 Fieldwork's checker rules for heavy weights, tight small text, hover scaling, layout animation, coloured glows, hype punctuation, label periods, unsourced claims and off-scale values, its 4px spacing grid and the skill's "swap the product name" test are adapted from the slop signs in [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The error-summary rule follows the [GOV.UK Design System](https://design-system.service.gov.uk/components/error-summary/). No code from either project is included.
+
+The visual direction in 1.3 follows ideas, not code, from three skills:
+
+- [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0): tinted neutrals in place of pure white, a committed accent band, a 1.25 type scale, exponential ease-out, and the side-stripe rule.
+- [taste](https://github.com/Leonxlnx/taste-skill) (MIT): a heading face with its own width, copy written before layout, and one treatment per set.
+- [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT): 44px touch targets, the 16px base and the priority order of accessibility before style.
 
 ## Names
 
