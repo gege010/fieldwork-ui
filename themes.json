@@ -3,7 +3,7 @@
     "name": "fieldwork",
     "subject": "Reports, research tools and field data",
     "mood": "Survey notebook: map ink on white, lichen grey, contour umber",
-    "light": {"bg": "#ffffff", "ink": "#1e2329", "muted": "#575f66", "line": "#d9ddd6", "soft": "#f0f2ec", "accent": "#8a4a0f", "on": "#ffffff", "danger": "#b0243a", "border": "#7c858b", "radius": "3px", "font": "Seravek, \"Gill Sans Nova\", Ubuntu, Calibri, \"DejaVu Sans\", source-sans-pro, sans-serif", "font-display": "Bahnschrift, \"DIN Alternate\", \"DIN 2014\", \"Franklin Gothic Medium\", \"Nimbus Sans Narrow\", \"Arial Narrow\", var(--ul-font)"},
+    "light": {"bg": "#ffffff", "ink": "#1e2329", "muted": "#575f66", "line": "#d9ddd6", "soft": "#f0f2ec", "accent": "#8a4a0f", "on": "#ffffff", "danger": "#b0243a", "border": "#7c858b", "radius": "6px", "font": "Seravek, \"Gill Sans Nova\", Ubuntu, Calibri, \"DejaVu Sans\", source-sans-pro, sans-serif", "font-display": "Bahnschrift, \"DIN Alternate\", \"DIN 2014\", \"Franklin Gothic Medium\", \"Nimbus Sans Narrow\", \"Arial Narrow\", var(--ul-font)"},
     "dark": {"bg": "#171a1d", "ink": "#eef0ea", "muted": "#b4bab2", "line": "#343a3e", "soft": "#23282b", "accent": "#e3a857", "on": "#1b1a17", "danger": "#ff9aa3", "border": "#868e93"}
   },
   {

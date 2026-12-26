@@ -94,6 +94,88 @@ try {
     assert.ok(await page.isChecked("#SegmentedControl label:last-child input"));
     console.log("HTML", width, "passed");
   }
+  // Rendered contrast audit: every preset, light and dark, on the real gallery.
+  await page.setViewportSize({ width: 1280, height: 850 });
+  // Reduced motion also turns off colour transitions, so values are final.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(new URL("index.html", import.meta.url).href);
+  const themes = JSON.parse(readFileSync("themes.json", "utf8"));
+  for (const theme of themes)
+    for (const mode of ["light", "dark"]) {
+      const failures = await page.evaluate(
+        ([name, dark]) => {
+          for (const kit of document.querySelectorAll(".ul-kit")) {
+            kit.dataset.ulTheme = name;
+            kit.dataset.theme = dark ? "dark" : "light";
+          }
+          const probe = document.createElement("canvas").getContext("2d");
+          const rgba = (c) => {
+            probe.clearRect(0, 0, 1, 1);
+            probe.fillStyle = "#000";
+            probe.fillStyle = c;
+            probe.fillRect(0, 0, 1, 1);
+            return [...probe.getImageData(0, 0, 1, 1).data];
+          };
+          const lum = ([r, g, b]) =>
+            [r, g, b]
+              .map((v) => v / 255)
+              .map((v) =>
+                v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+              )
+              .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+          const background = (el) => {
+            for (let n = el; n; n = n.parentElement) {
+              const c = rgba(getComputedStyle(n).backgroundColor);
+              if (c[3] > 250) return c;
+            }
+            return [255, 255, 255, 255];
+          };
+          const selectors = [
+            ".ul-button",
+            ".ul-button[data-variant=secondary]",
+            ".ul-badge[data-tone=positive]",
+            ".ul-alert[data-tone=negative] strong",
+            ".ul-alert[data-tone=negative] div",
+            ".ul-field small",
+            ".ul-tabs [aria-selected=true]",
+            ".ul-tabs [aria-selected=false]",
+            ".ul-segmented label",
+            ".ul-pages [aria-current=page]",
+            ".ul-pages a:not([aria-current])",
+            ".ul-steps li",
+            ".ul-slider output",
+            ".ul-toast strong",
+            ".ul-table th button",
+            ".ul-metric span",
+            ".ul-crumb a",
+            ".ul-avatar",
+            ".ul-cta a",
+            ".ul-hero > a",
+            ".ul-dl dt",
+            ".ul-empty div",
+          ];
+          const out = [];
+          for (const sel of selectors)
+            for (const el of document.querySelectorAll(
+              `article .ul-kit ${sel}`,
+            )) {
+              const fg = rgba(getComputedStyle(el).color);
+              const a = lum(fg),
+                b = lum(background(el));
+              const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+              if (ratio < 4.5) out.push(`${sel} ${ratio.toFixed(2)}:1`);
+            }
+          return [...new Set(out)];
+        },
+        [theme.name, mode === "dark"],
+      );
+      assert.deepEqual(failures, [], `${theme.name} ${mode}`);
+    }
+  console.log(
+    "Rendered contrast passed for",
+    themes.length,
+    "themes in light and dark",
+  );
   const table = {
     caption: "Sort cases",
     columns: ["Numeric", "Text", "Blank", "Nonfinite"],

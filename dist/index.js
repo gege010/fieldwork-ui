@@ -413,21 +413,41 @@ function TrendChart({ label, data }) {
             {
               d: `M8 ${y}h464`,
               stroke: "var(--ul-line)",
-              strokeDasharray: "3 4"
+              strokeDasharray: "2 5",
+              strokeLinecap: "round"
             },
             y
           )),
+          points.length > 1 && /* @__PURE__ */ jsx23(
+            "path",
+            {
+              className: "ul-chart-area",
+              d: `M${points[0][0]} 135L${points.map((p) => p.join(" ")).join("L")}L${last[0]} 135Z`
+            }
+          ),
           /* @__PURE__ */ jsx23(
             "polyline",
             {
               fill: "none",
               stroke: "currentColor",
-              strokeWidth: "3",
+              strokeWidth: "2.5",
               strokeLinejoin: "round",
+              strokeLinecap: "round",
               points: points.map((p) => p.join(",")).join(" ")
             }
           ),
-          /* @__PURE__ */ jsx23("circle", { cx: last[0], cy: last[1], r: "5", fill: "currentColor" })
+          /* @__PURE__ */ jsx23("circle", { className: "ul-chart-halo", cx: last[0], cy: last[1], r: "10" }),
+          /* @__PURE__ */ jsx23(
+            "circle",
+            {
+              cx: last[0],
+              cy: last[1],
+              r: "4.5",
+              fill: "currentColor",
+              stroke: "var(--ul-bg)",
+              strokeWidth: "2"
+            }
+          )
         ]
       }
     ),

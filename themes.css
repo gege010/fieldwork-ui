@@ -9,7 +9,7 @@
   --ul-on: #ffffff;
   --ul-danger: #b0243a;
   --ul-border: #7c858b;
-  --ul-radius: 3px;
+  --ul-radius: 6px;
   --ul-font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
   --ul-font-display: Bahnschrift, "DIN Alternate", "DIN 2014", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Arial Narrow", var(--ul-font);
 }
