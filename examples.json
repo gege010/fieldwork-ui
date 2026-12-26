@@ -36,6 +36,12 @@
     "example": "<Timeline events={[{date:\"09:40\",title:\"Review requested\"},{date:\"10:15\",title:\"Merged into main\"}]} />"
   },
   {
+    "name": "DescriptionList",
+    "group": "Data",
+    "when": "Show the properties of one record",
+    "example": "<DescriptionList items={[{term:\"Station\",detail:\"Ridge 4\"},{term:\"Elevation\",detail:\"1,240 m\"},{term:\"Last reading\",detail:\"Today, 06:10\"}]} />"
+  },
+  {
     "name": "Button",
     "group": "Controls",
     "when": "Trigger an action",
@@ -84,6 +90,18 @@
     "example": "<SearchList label=\"Find a section\" items={[\"Overview\",\"Changelog\",\"Reports\",\"Settings\"]} />"
   },
   {
+    "name": "SegmentedControl",
+    "group": "Controls",
+    "when": "Switch between two to five views or units",
+    "example": "<SegmentedControl label=\"Units\" options={[\"Metric\",\"Imperial\"]} />"
+  },
+  {
+    "name": "Slider",
+    "group": "Controls",
+    "when": "Pick a value in a range and see it as you drag",
+    "example": "<Slider label=\"Search radius\" unit=\" km\" min={1} max={50} defaultValue={12} />"
+  },
+  {
     "name": "Tabs",
     "group": "Navigation",
     "when": "Switch local views with arrow keys",
@@ -106,6 +124,24 @@
     "group": "Navigation",
     "when": "Reveal supporting details and FAQ",
     "example": "<Accordion title=\"Can I export my data?\">Open Reports and choose Export CSV.</Accordion>"
+  },
+  {
+    "name": "Menu",
+    "group": "Navigation",
+    "when": "Group secondary links behind one button",
+    "example": "<Menu label=\"Export\" items={[{title:\"Download CSV\",href:\"#DataTable\"},{title:\"Download PDF\",href:\"#Analytics\"}]} />"
+  },
+  {
+    "name": "Pagination",
+    "group": "Navigation",
+    "when": "Move through long result lists page by page",
+    "example": "<Pagination page={4} total={12} href={(p) => `#page-${p}`} />"
+  },
+  {
+    "name": "Steps",
+    "group": "Navigation",
+    "when": "Show progress through an ordered process",
+    "example": "<Steps label=\"Survey setup\" steps={[\"Choose area\",\"Add stations\",\"Invite team\",\"Review\"]} current={1} />"
   },
   {
     "name": "Avatar",
@@ -138,6 +174,18 @@
     "example": "<EmptyState title=\"No matching reports\">Try a wider date range.</EmptyState>"
   },
   {
+    "name": "Skeleton",
+    "group": "Feedback",
+    "when": "Hold space while content loads",
+    "example": "<Skeleton lines={3} label=\"Loading readings\" />"
+  },
+  {
+    "name": "Toast",
+    "group": "Feedback",
+    "when": "Confirm an action that finished in the background",
+    "example": "<Toast title=\"Export ready\" tone=\"positive\">Readings.csv is in your downloads.</Toast>"
+  },
+  {
     "name": "Header",
     "group": "Marketing",
     "when": "Present brand and navigation",
@@ -147,7 +195,7 @@
     "name": "Hero",
     "group": "Marketing",
     "when": "Introduce a product with one primary link",
-    "example": "<Hero title=\"A quieter place for project notes.\" description=\"Folio keeps decisions beside the drafts that led to them.\"><a href=\"#FeatureList\">Explore the workflow \u2192</a></Hero>"
+    "example": "<Hero title=\"A quieter place for project notes.\" description=\"Folio keeps decisions beside the drafts that led to them.\"><a href=\"#FeatureList\">Explore the workflow</a></Hero>"
   },
   {
     "name": "FeatureList",
@@ -171,7 +219,7 @@
     "name": "CallToAction",
     "group": "Marketing",
     "when": "Close with a specific action",
-    "example": "<CallToAction title=\"Plan your workspace\"><a href=\"#Pricing\">Compare plans \u2192</a></CallToAction>"
+    "example": "<CallToAction title=\"Plan your workspace\"><a href=\"#Pricing\">Compare plans</a></CallToAction>"
   },
   {
     "name": "Footer",

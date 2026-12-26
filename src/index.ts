@@ -1,5 +1,5 @@
-// Public entry point. One component per file in ./components; keep this list
-// in the same order as examples.json so the bundled types read top to bottom.
+// Public entry point. One component per file in ./components. The order here
+// is the order of declarations in the bundled dist/index.d.ts.
 export { Button } from "./components/Button.js";
 export { Field } from "./components/Field.js";
 export { Textarea } from "./components/Textarea.js";
@@ -10,9 +10,14 @@ export { RadioGroup } from "./components/RadioGroup.js";
 export { Badge } from "./components/Badge.js";
 export { Alert } from "./components/Alert.js";
 export { EmptyState } from "./components/EmptyState.js";
+export { Skeleton } from "./components/Skeleton.js";
+export { Toast } from "./components/Toast.js";
 export { Avatar } from "./components/Avatar.js";
 export { Progress } from "./components/Progress.js";
 export { Accordion } from "./components/Accordion.js";
+export { Menu } from "./components/Menu.js";
+export { Pagination } from "./components/Pagination.js";
+export { Steps } from "./components/Steps.js";
 export { Dialog } from "./components/Dialog.js";
 export { Tabs } from "./components/Tabs.js";
 export { Breadcrumbs } from "./components/Breadcrumbs.js";
@@ -29,4 +34,7 @@ export { Quote } from "./components/Quote.js";
 export { CallToAction } from "./components/CallToAction.js";
 export { Footer } from "./components/Footer.js";
 export { Timeline } from "./components/Timeline.js";
+export { DescriptionList } from "./components/DescriptionList.js";
 export { SearchList } from "./components/SearchList.js";
+export { SegmentedControl } from "./components/SegmentedControl.js";
+export { Slider } from "./components/Slider.js";

@@ -44,6 +44,16 @@ export declare function Alert({ title, children, tone, }: Children & {
 export declare function EmptyState({ title, children }: Children & {
     title: string;
 }): import("react").JSX.Element;
+export declare function Skeleton({ lines, label, }: {
+    lines?: number;
+    label?: string;
+}): import("react").JSX.Element;
+export declare function Toast({ title, children, tone, dismiss, onDismiss, }: Children & {
+    title: string;
+    tone?: Tone;
+    dismiss?: string;
+    onDismiss?: () => void;
+}): import("react").JSX.Element;
 export declare function Avatar({ name }: {
     name: string;
 }): import("react").JSX.Element;
@@ -53,6 +63,27 @@ export declare function Progress({ label, value }: {
 }): import("react").JSX.Element;
 export declare function Accordion({ title, children }: Children & {
     title: string;
+}): import("react").JSX.Element;
+export declare function Menu({ label, items, }: {
+    label: string;
+    items: {
+        title: string;
+        href: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function Pagination({ page, total, href, label, previous, next, }: {
+    page: number;
+    total: number;
+    href: (page: number) => string;
+    label?: string;
+    previous?: string;
+    next?: string;
+}): import("react").JSX.Element;
+export declare function Steps({ label, steps, current, done, }: {
+    label: string;
+    steps: string[];
+    current: number;
+    done?: string;
 }): import("react").JSX.Element;
 export declare function Dialog({ trigger, title, children, close, }: Children & {
     trigger: string;
@@ -127,8 +158,29 @@ export declare function Timeline({ events, }: {
         title: string;
     }[];
 }): import("react").JSX.Element;
+export declare function DescriptionList({ items, }: {
+    items: {
+        term: string;
+        detail: Node;
+    }[];
+}): import("react").JSX.Element;
 export declare function SearchList({ label, items, }: {
     label: string;
     items: string[];
+}): import("react").JSX.Element;
+export declare function SegmentedControl({ label, options, name, defaultValue, onChange, }: {
+    label: string;
+    options: string[];
+    name?: string;
+    defaultValue?: string;
+    onChange?: (value: string) => void;
+}): import("react").JSX.Element;
+export declare function Slider({ label, unit, min, max, defaultValue, onChange, ...props }: Omit<Props<"input">, "type" | "defaultValue" | "onChange"> & {
+    label: string;
+    unit?: string;
+    min?: number;
+    max?: number;
+    defaultValue?: number;
+    onChange?: (value: number) => void;
 }): import("react").JSX.Element;
 export {};

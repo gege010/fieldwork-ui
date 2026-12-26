@@ -9,7 +9,11 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./src/style.css",
-    "./catalog.json": "./catalog.json"
+    "./themes.css": "./themes.css",
+    "./themes.json": "./themes.json",
+    "./catalog.json": "./catalog.json",
+    "./guidelines.json": "./guidelines.json",
+    "./check": "./check.mjs"
   },
   "bin": {
     "ui-lib": "cli.mjs"

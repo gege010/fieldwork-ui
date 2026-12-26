@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldwork components</title><style>.ul-kit {
   /* Field-notebook palette: map ink on white, lichen grey, contour umber. */
-  --ul-bg: #fff;
+  --ul-bg: #ffffff;
   --ul-ink: #1e2329;
   --ul-muted: #575f66;
   --ul-line: #d9ddd6;
   --ul-soft: #f0f2ec;
   --ul-accent: #8a4a0f;
-  --ul-on: #fff;
+  --ul-on: #ffffff;
   --ul-danger: #b0243a;
   --ul-border: #7c858b;
   --ul-radius: 3px;
@@ -412,6 +412,267 @@
 .ul-timeline li + li {
   margin-top: 1rem;
 }
+/* Visually hidden text that screen readers still announce. */
+.ul-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ul-dl {
+  display: grid;
+  margin: 0;
+}
+.ul-dl > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 2fr;
+  gap: var(--ul-gap);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ul-line);
+}
+.ul-dl dt {
+  color: var(--ul-muted);
+}
+.ul-dl dd {
+  margin: 0;
+  font-family: var(--ul-font-display);
+}
+.ul-segmented {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.ul-segmented legend {
+  font-size: 0.92rem;
+  font-weight: 550;
+  margin-bottom: 0.4rem;
+}
+.ul-segmented > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ul-border);
+  border-radius: var(--ul-radius);
+  padding: 3px;
+  gap: 3px;
+}
+.ul-segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 0.9rem;
+  border-radius: max(0px, calc(var(--ul-radius) - 2px));
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ul-segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ul-segmented label:has(:checked) {
+  background: var(--ul-accent);
+  color: var(--ul-on);
+}
+.ul-segmented label:has(:focus-visible) {
+  outline: 3px solid var(--ul-accent);
+  outline-offset: 2px;
+}
+.ul-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+.ul-slider output {
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+}
+.ul-slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+.ul-menu {
+  position: relative;
+  display: inline-block;
+}
+.ul-menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 42px;
+  padding: 0 1em;
+  border: 1px solid var(--ul-border);
+  border-radius: var(--ul-radius);
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+}
+.ul-menu summary::-webkit-details-marker {
+  display: none;
+}
+.ul-menu summary::after {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.ul-menu[open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+.ul-menu ul {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: max(100%, 12rem);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--ul-bg);
+  border: 1px solid var(--ul-line);
+  border-radius: var(--ul-radius);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+}
+.ul-menu a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  color: var(--ul-ink);
+  text-decoration: none;
+  border-radius: max(0px, calc(var(--ul-radius) - 2px));
+}
+.ul-menu a:hover {
+  background: var(--ul-soft);
+}
+.ul-pages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ul-pages li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ul-pages :is(a, [aria-disabled]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border-radius: var(--ul-radius);
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ul-pages [aria-current="page"] {
+  background: var(--ul-accent);
+  color: var(--ul-on);
+}
+.ul-pages [aria-disabled] {
+  color: var(--ul-muted);
+}
+/* Steps sit on a line like stations on a traverse; the current one is filled. */
+.ul-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ul-steps li {
+  counter-increment: step;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--ul-line);
+  color: var(--ul-muted);
+  font-size: 0.92rem;
+}
+.ul-steps li::before {
+  content: counter(step) " ";
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+}
+.ul-steps [data-state="done"] {
+  border-top-color: var(--ul-accent);
+  color: var(--ul-ink);
+}
+.ul-steps [aria-current="step"] {
+  border-top-color: var(--ul-accent);
+  color: var(--ul-accent);
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .ul-steps {
+    grid-auto-flow: row;
+  }
+}
+.ul-skeleton {
+  display: grid;
+  gap: 0.6rem;
+}
+.ul-skeleton > span[aria-hidden] {
+  display: block;
+  height: 0.9rem;
+  border-radius: var(--ul-radius);
+  background: var(--ul-soft);
+}
+.ul-skeleton > span[aria-hidden]:last-child {
+  width: 60%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ul-skeleton > span[aria-hidden] {
+    background: linear-gradient(90deg, var(--ul-soft) 40%, var(--ul-line) 50%, var(--ul-soft) 60%) 0 0 / 300% 100%;
+    animation: ul-sweep 1.6s linear infinite;
+  }
+}
+@keyframes ul-sweep {
+  to {
+    background-position: -150% 0;
+  }
+}
+.ul-toast {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ul-gap);
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ul-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--ul-radius);
+  background: var(--ul-bg);
+  color: var(--ul-ink);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+}
+.ul-toast[hidden] {
+  display: none;
+}
+.ul-toast[data-tone="positive"] {
+  border-inline-start-color: var(--ul-accent);
+}
+.ul-toast[data-tone="negative"] {
+  border-inline-start-color: var(--ul-danger);
+}
+.ul-toast .ul-button {
+  min-height: 36px;
+  flex: none;
+}
 @media (forced-colors: active) {
   .ul-check [role="switch"] {
     appearance: auto;
@@ -420,9 +681,163 @@
     background: CanvasText;
   }
 }
+.ul-kit .ul-toast {
+  color: var(--ul-ink);
+}
+/* Generated from themes.json by build.mjs. Add data-ul-theme="NAME" to .ul-kit. */
+.ul-kit[data-ul-theme="fieldwork"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #1e2329;
+  --ul-muted: #575f66;
+  --ul-line: #d9ddd6;
+  --ul-soft: #f0f2ec;
+  --ul-accent: #8a4a0f;
+  --ul-on: #ffffff;
+  --ul-danger: #b0243a;
+  --ul-border: #7c858b;
+  --ul-radius: 3px;
+  --ul-font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --ul-font-display: Bahnschrift, "DIN Alternate", "DIN 2014", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Arial Narrow", var(--ul-font);
+}
+.ul-kit[data-ul-theme="fieldwork"][data-theme="dark"] {
+  --ul-bg: #171a1d;
+  --ul-ink: #eef0ea;
+  --ul-muted: #b4bab2;
+  --ul-line: #343a3e;
+  --ul-soft: #23282b;
+  --ul-accent: #e3a857;
+  --ul-on: #1b1a17;
+  --ul-danger: #ff9aa3;
+  --ul-border: #868e93;
+}
+.ul-kit[data-ul-theme="ledger"] {
+  --ul-bg: #fcfdfc;
+  --ul-ink: #14201b;
+  --ul-muted: #4f5d56;
+  --ul-line: #d3dcd6;
+  --ul-soft: #edf2ee;
+  --ul-accent: #1d5c43;
+  --ul-on: #ffffff;
+  --ul-danger: #a3262f;
+  --ul-border: #76857d;
+  --ul-radius: 2px;
+  --ul-font: "Segoe UI", "Helvetica Neue", "Liberation Sans", sans-serif;
+  --ul-font-display: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, "Liberation Serif", serif;
+}
+.ul-kit[data-ul-theme="ledger"][data-theme="dark"] {
+  --ul-bg: #111815;
+  --ul-ink: #e8efea;
+  --ul-muted: #a9b8b0;
+  --ul-line: #2f3a35;
+  --ul-soft: #1b2420;
+  --ul-accent: #7fcfa6;
+  --ul-on: #0f1813;
+  --ul-danger: #ff9aa1;
+  --ul-border: #7f9087;
+}
+.ul-kit[data-ul-theme="clinic"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #16202c;
+  --ul-muted: #4e5b6b;
+  --ul-line: #d4dde8;
+  --ul-soft: #eef3f9;
+  --ul-accent: #0b5cad;
+  --ul-on: #ffffff;
+  --ul-danger: #b3261e;
+  --ul-border: #71808f;
+  --ul-radius: 10px;
+  --ul-font: "Atkinson Hyperlegible", Verdana, "DejaVu Sans", sans-serif;
+  --ul-font-display: var(--ul-font);
+}
+.ul-kit[data-ul-theme="clinic"][data-theme="dark"] {
+  --ul-bg: #121821;
+  --ul-ink: #ecf1f7;
+  --ul-muted: #b0bccb;
+  --ul-line: #2e3846;
+  --ul-soft: #1c2430;
+  --ul-accent: #8cc1ff;
+  --ul-on: #0c1522;
+  --ul-danger: #ffb0a8;
+  --ul-border: #8593a4;
+}
+.ul-kit[data-ul-theme="workshop"] {
+  --ul-bg: #f7f7f5;
+  --ul-ink: #1b1c1e;
+  --ul-muted: #55585d;
+  --ul-line: #d6d6d1;
+  --ul-soft: #ececea;
+  --ul-accent: #a83800;
+  --ul-on: #ffffff;
+  --ul-danger: #a8203a;
+  --ul-border: #7a7c80;
+  --ul-radius: 4px;
+  --ul-font: "IBM Plex Sans", "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  --ul-font-display: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+}
+.ul-kit[data-ul-theme="workshop"][data-theme="dark"] {
+  --ul-bg: #1a1b1d;
+  --ul-ink: #ededea;
+  --ul-muted: #b2b4b8;
+  --ul-line: #36383b;
+  --ul-soft: #242528;
+  --ul-accent: #ff9a5c;
+  --ul-on: #1a1208;
+  --ul-danger: #ff98a8;
+  --ul-border: #8a8c90;
+}
+.ul-kit[data-ul-theme="playground"] {
+  --ul-bg: #fffdf7;
+  --ul-ink: #1c1d33;
+  --ul-muted: #53556e;
+  --ul-line: #e2dfcf;
+  --ul-soft: #fff4cf;
+  --ul-accent: #2b45c4;
+  --ul-on: #ffffff;
+  --ul-danger: #b42318;
+  --ul-border: #7a7b8c;
+  --ul-radius: 14px;
+  --ul-font: Nunito, "Varela Round", Quicksand, "Trebuchet MS", sans-serif;
+  --ul-font-display: var(--ul-font);
+}
+.ul-kit[data-ul-theme="playground"][data-theme="dark"] {
+  --ul-bg: #16172a;
+  --ul-ink: #f3f1e8;
+  --ul-muted: #bdbccd;
+  --ul-line: #33344d;
+  --ul-soft: #22233a;
+  --ul-accent: #a9b8ff;
+  --ul-on: #12142b;
+  --ul-danger: #ffaaa0;
+  --ul-border: #8b8ca3;
+}
+.ul-kit[data-ul-theme="press"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #211d1e;
+  --ul-muted: #5c5557;
+  --ul-line: #e0dadb;
+  --ul-soft: #f5f1f1;
+  --ul-accent: #9b1c31;
+  --ul-on: #ffffff;
+  --ul-danger: #9b1c31;
+  --ul-border: #857c7e;
+  --ul-radius: 2px;
+  --ul-font: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --ul-font-display: "Gill Sans", "Gill Sans MT", Seravek, Ubuntu, sans-serif;
+}
+.ul-kit[data-ul-theme="press"][data-theme="dark"] {
+  --ul-bg: #1b1819;
+  --ul-ink: #efeaea;
+  --ul-muted: #bcb3b5;
+  --ul-line: #3a3335;
+  --ul-soft: #262123;
+  --ul-accent: #ff9aa9;
+  --ul-on: #1d0d11;
+  --ul-danger: #ff9aa9;
+  --ul-border: #928789;
+}
 
-body{margin:0}main{max-width:1140px;margin:auto;padding:0 5% 6rem}.mast{padding:1.2rem 0;border-bottom:1px solid var(--ul-line)}.mark{display:inline-block;width:1.25em;height:1.25em;vertical-align:middle;margin-right:.7em;background:repeating-linear-gradient(120deg,var(--ul-accent) 0 3px,transparent 3px 5px)}.intro{padding:3rem 0;align-items:end}.intro h1{font-family:var(--ul-font-display);font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}.intro p{max-width:32ch;margin:0;color:var(--ul-muted)}.filter{display:flex;gap:1rem;padding-bottom:1.5rem;flex-wrap:wrap;align-items:end}.filter label:first-child{flex:1;min-width:min(100%,14rem)}article{display:grid;grid-template-columns:1fr 2.5fr;gap:2rem;border-top:1px solid var(--ul-line);padding:2rem 0}article[hidden]{display:none}.meta h2{font-family:var(--ul-font-display);font-weight:600;margin:.2rem 0;letter-spacing:-.01em}.meta p{font-size:.95rem;color:var(--ul-muted);margin:0}.meta small{color:var(--ul-accent);font-weight:650}.sample{min-width:0}.sample>.ul-kit{padding:clamp(1rem,3vw,2rem);border-radius:var(--ul-radius);border:1px solid var(--ul-line)}.source{margin-top:.7rem;font-size:.9rem;color:var(--ul-muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:var(--ul-soft)}@media(max-width:680px){article{grid-template-columns:100%;gap:1rem}.intro{padding:2rem 0}}</style>
-<body class="ul-kit"><main><header class="ul-row mast"><strong><span class="mark"></span>Fieldwork</strong><button class="ul-button" data-variant="secondary" id="theme">Dark mode</button></header><div class="ul-row intro"><h1>Components</h1><p>30 live examples for React and HTML. All names and data are illustrative.</p></div><div class="filter"><label class="ul-field">Search<input id="query" type="search" placeholder="Try chart, dialog or input"></label><label class="ul-field">Collection<select id="category"><option>All</option><option>Data</option><option>Controls</option><option>Navigation</option><option>Feedback</option><option>Marketing</option></select></label><output id="count"></output></div><article data-group="Data" id="Analytics"><div class="meta"><small>Data</small><h2>Analytics</h2><p>Inspect a time series and sort its raw observations</p></div><div class="sample"><div class="ul-kit"><section class="ul-stack"><div class="ul-metric"><span>Resolved tickets</span><strong>51</strong>Friday</div><figure class="ul-chart"><figcaption>Resolved tickets</figcaption><svg role="img" aria-label="Resolved tickets: 18, 32, 28, 44, 51" viewBox="0 0 480 150"><path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,135 124,84.0909090909091 240,98.63636363636363 356,40.45454545454545 472,15"></polyline><circle cx="472" cy="15" r="5" fill="currentColor"></circle></svg><div class="ul-row"><span>Min 18</span><span>Max 51</span></div></figure><div class="ul-table" role="region" aria-label="Series" tabindex="0"><table><caption>Series</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Period ↕</button></th><th scope="col" aria-sort="none"><button type="button">Resolved tickets ↕</button></th></tr></thead><tbody><tr><td>Monday</td><td>18</td></tr><tr><td>Tuesday</td><td>32</td></tr><tr><td>Wednesday</td><td>28</td></tr><tr><td>Thursday</td><td>44</td></tr><tr><td>Friday</td><td>51</td></tr></tbody></table></div></section></div><details class="source"><summary>View code</summary><pre>&lt;Analytics label="Resolved tickets" data={[{label:"Monday",value:18},{label:"Tuesday",value:32},{label:"Wednesday",value:28},{label:"Thursday",value:44},{label:"Friday",value:51}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-stack"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Resolved tickets&lt;/span&gt;&lt;strong&gt;51&lt;/strong&gt;Friday&lt;/div&gt;&lt;figure class="ul-chart"&gt;&lt;figcaption&gt;Resolved tickets&lt;/figcaption&gt;&lt;svg role="img" aria-label="Resolved tickets: 18, 32, 28, 44, 51" viewBox="0 0 480 150"&gt;&lt;path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,135 124,84.0909090909091 240,98.63636363636363 356,40.45454545454545 472,15"&gt;&lt;/polyline&gt;&lt;circle cx="472" cy="15" r="5" fill="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;div class="ul-row"&gt;&lt;span&gt;Min 18&lt;/span&gt;&lt;span&gt;Max 51&lt;/span&gt;&lt;/div&gt;&lt;/figure&gt;&lt;div class="ul-table" role="region" aria-label="Series" tabindex="0"&gt;&lt;table&gt;&lt;caption&gt;Series&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Period ↕&lt;/button&gt;&lt;/th&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Resolved tickets ↕&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tuesday&lt;/td&gt;&lt;td&gt;32&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wednesday&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Thursday&lt;/td&gt;&lt;td&gt;44&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Friday&lt;/td&gt;&lt;td&gt;51&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="TrendChart"><div class="meta"><small>Data</small><h2>TrendChart</h2><p>Show a trend over equal intervals, including negative values</p></div><div class="sample"><div class="ul-kit"><figure class="ul-chart"><figcaption>Net changes · 12 weeks</figcaption><svg role="img" aria-label="Net changes · 12 weeks: 3, 6, 4, -3, 8, 7, 12, 9, 13, 17, 14, 22" viewBox="0 0 480 150"><path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,106.19999999999999 50.18181818181818,91.8 92.36363636363636,101.4 134.54545454545456,135 176.72727272727272,82.19999999999999 218.9090909090909,87 261.0909090909091,63 303.27272727272725,77.39999999999999 345.45454545454544,58.19999999999999 387.6363636363636,38.999999999999986 429.8181818181818,53.39999999999999 472,15"></polyline><circle cx="472" cy="15" r="5" fill="currentColor"></circle></svg><div class="ul-row"><span>Min -3</span><span>Max 22</span></div></figure></div><details class="source"><summary>View code</summary><pre>&lt;TrendChart label="Net changes · 12 weeks" data={[3,6,4,-3,8,7,12,9,13,17,14,22]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;figure class="ul-chart"&gt;&lt;figcaption&gt;Net changes · 12 weeks&lt;/figcaption&gt;&lt;svg role="img" aria-label="Net changes · 12 weeks: 3, 6, 4, -3, 8, 7, 12, 9, 13, 17, 14, 22" viewBox="0 0 480 150"&gt;&lt;path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,106.19999999999999 50.18181818181818,91.8 92.36363636363636,101.4 134.54545454545456,135 176.72727272727272,82.19999999999999 218.9090909090909,87 261.0909090909091,63 303.27272727272725,77.39999999999999 345.45454545454544,58.19999999999999 387.6363636363636,38.999999999999986 429.8181818181818,53.39999999999999 472,15"&gt;&lt;/polyline&gt;&lt;circle cx="472" cy="15" r="5" fill="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;div class="ul-row"&gt;&lt;span&gt;Min -3&lt;/span&gt;&lt;span&gt;Max 22&lt;/span&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="Metric"><div class="meta"><small>Data</small><h2>Metric</h2><p>Highlight one important figure</p></div><div class="sample"><div class="ul-kit"><div class="ul-metric"><span>Median response</span><strong>4m 12s</strong>Over the last week</div></div><details class="source"><summary>View code</summary><pre>&lt;Metric label="Median response" value="4m 12s" detail="Over the last week" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Median response&lt;/span&gt;&lt;strong&gt;4m 12s&lt;/strong&gt;Over the last week&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="BarList"><div class="meta"><small>Data</small><h2>BarList</h2><p>Compare nonnegative totals by category</p></div><div class="sample"><div class="ul-kit"><div class="ul-bars"><label class="ul-field">Inbox · 74<progress max="100" value="100"></progress></label><label class="ul-field">Documentation · 52<progress max="100" value="70.27027027027027"></progress></label><label class="ul-field">API · 28<progress max="100" value="37.83783783783784"></progress></label></div></div><details class="source"><summary>View code</summary><pre>&lt;BarList items={[{label:"Inbox",value:74},{label:"Documentation",value:52},{label:"API",value:28}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-bars"&gt;&lt;label class="ul-field"&gt;Inbox · 74&lt;progress max="100" value="100"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;label class="ul-field"&gt;Documentation · 52&lt;progress max="100" value="70.27027027027027"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;label class="ul-field"&gt;API · 28&lt;progress max="100" value="37.83783783783784"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="DataTable"><div class="meta"><small>Data</small><h2>DataTable</h2><p>Sort rows by column</p></div><div class="sample"><div class="ul-kit"><div class="ul-table" role="region" aria-label="Queue" tabindex="0"><table><caption>Queue</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Team ↕</button></th><th scope="col" aria-sort="none"><button type="button">Open ↕</button></th></tr></thead><tbody><tr><td>Design</td><td>18</td></tr><tr><td>Engineering</td><td>7</td></tr><tr><td>Support</td><td>31</td></tr></tbody></table></div></div><details class="source"><summary>View code</summary><pre>&lt;DataTable caption="Queue" columns={["Team","Open"]} rows={[["Design",18],["Engineering",7],["Support",31]]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-table" role="region" aria-label="Queue" tabindex="0"&gt;&lt;table&gt;&lt;caption&gt;Queue&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Team ↕&lt;/button&gt;&lt;/th&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Open ↕&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Design&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Engineering&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Support&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="Timeline"><div class="meta"><small>Data</small><h2>Timeline</h2><p>Trace event history</p></div><div class="sample"><div class="ul-kit"><ol class="ul-timeline"><li><small>09:40</small>Review requested</li><li><small>10:15</small>Merged into main</li></ol></div><details class="source"><summary>View code</summary><pre>&lt;Timeline events={[{date:"09:40",title:"Review requested"},{date:"10:15",title:"Merged into main"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;ol class="ul-timeline"&gt;&lt;li&gt;&lt;small&gt;09:40&lt;/small&gt;Review requested&lt;/li&gt;&lt;li&gt;&lt;small&gt;10:15&lt;/small&gt;Merged into main&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Button"><div class="meta"><small>Controls</small><h2>Button</h2><p>Trigger an action</p></div><div class="sample"><div class="ul-kit"><button type="button" class="ul-button " data-variant="primary">Save changes</button></div><details class="source"><summary>View code</summary><pre>&lt;Button variant="primary"&gt;Save changes&lt;/Button&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;button type="button" class="ul-button " data-variant="primary"&gt;Save changes&lt;/button&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Field"><div class="meta"><small>Controls</small><h2>Field</h2><p>Collect and validate text input</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Work email<input type="email" placeholder="you@example.org" aria-invalid="false" aria-describedby="_FieldR_0_"/><small id="_FieldR_0_">Used for sign-in only</small></label></div><details class="source"><summary>View code</summary><pre>&lt;Field label="Work email" type="email" hint="Used for sign-in only" placeholder="you@example.org" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Work email&lt;input type="email" placeholder="you@example.org" aria-invalid="false" aria-describedby="_FieldR_0_"/&gt;&lt;small id="_FieldR_0_"&gt;Used for sign-in only&lt;/small&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Textarea"><div class="meta"><small>Controls</small><h2>Textarea</h2><p>Collect longer feedback</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Release notes<textarea rows="4"></textarea></label></div><details class="source"><summary>View code</summary><pre>&lt;Textarea label="Release notes" rows={4} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Release notes&lt;textarea rows="4"&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Select"><div class="meta"><small>Controls</small><h2>Select</h2><p>Choose one option from a list</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Time zone<select><option>Jakarta</option><option>Singapore</option><option>Tokyo</option></select></label></div><details class="source"><summary>View code</summary><pre>&lt;Select label="Time zone" options={["Jakarta","Singapore","Tokyo"]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Time zone&lt;select&gt;&lt;option&gt;Jakarta&lt;/option&gt;&lt;option&gt;Singapore&lt;/option&gt;&lt;option&gt;Tokyo&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Checkbox"><div class="meta"><small>Controls</small><h2>Checkbox</h2><p>Record explicit consent</p></div><div class="sample"><div class="ul-kit"><label class="ul-check"><input type="checkbox"/>Send me the weekly digest</label></div><details class="source"><summary>View code</summary><pre>&lt;Checkbox label="Send me the weekly digest" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-check"&gt;&lt;input type="checkbox"/&gt;Send me the weekly digest&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="RadioGroup"><div class="meta"><small>Controls</small><h2>RadioGroup</h2><p>Expose mutually exclusive choices</p></div><div class="sample"><div class="ul-kit"><fieldset class="ul-radio"><legend>Delivery</legend><label><input type="radio" name="_RadioGroupR_0_" value="Standard"/>Standard</label><label><input type="radio" name="_RadioGroupR_0_" value="Express"/>Express</label></fieldset></div><details class="source"><summary>View code</summary><pre>&lt;RadioGroup label="Delivery" options={["Standard","Express"]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;fieldset class="ul-radio"&gt;&lt;legend&gt;Delivery&lt;/legend&gt;&lt;label&gt;&lt;input type="radio" name="_RadioGroupR_0_" value="Standard"/&gt;Standard&lt;/label&gt;&lt;label&gt;&lt;input type="radio" name="_RadioGroupR_0_" value="Express"/&gt;Express&lt;/label&gt;&lt;/fieldset&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Switch"><div class="meta"><small>Controls</small><h2>Switch</h2><p>Enable a preference</p></div><div class="sample"><div class="ul-kit"><label class="ul-check"><input role="switch" type="checkbox"/>Mute notifications</label></div><details class="source"><summary>View code</summary><pre>&lt;Switch label="Mute notifications" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-check"&gt;&lt;input role="switch" type="checkbox"/&gt;Mute notifications&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="SearchList"><div class="meta"><small>Controls</small><h2>SearchList</h2><p>Filter a short local list</p></div><div class="sample"><div class="ul-kit" data-ul-search><div class="ul-stack"><label class="ul-field">Find a section<input type="search" aria-invalid="false" value=""/></label><div role="status">4 results</div><ul><li>Overview</li><li>Changelog</li><li>Reports</li><li>Settings</li></ul></div></div><details class="source"><summary>View code</summary><pre>&lt;SearchList label="Find a section" items={["Overview","Changelog","Reports","Settings"]} /&gt;</pre><pre>&lt;div class="ul-kit" data-ul-search&gt;&lt;div class="ul-stack"&gt;&lt;label class="ul-field"&gt;Find a section&lt;input type="search" aria-invalid="false" value=""/&gt;&lt;/label&gt;&lt;div role="status"&gt;4 results&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Overview&lt;/li&gt;&lt;li&gt;Changelog&lt;/li&gt;&lt;li&gt;Reports&lt;/li&gt;&lt;li&gt;Settings&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Tabs"><div class="meta"><small>Navigation</small><h2>Tabs</h2><p>Switch local views with arrow keys</p></div><div class="sample"><div class="ul-kit"><div><div class="ul-tabs" role="tablist" aria-label="Report period"><button type="button" id="_TabsR_0_0" aria-controls="_TabsR_0_p0" role="tab" tabindex="0" aria-selected="true">Week</button><button type="button" id="_TabsR_0_1" aria-controls="_TabsR_0_p1" role="tab" tabindex="-1" aria-selected="false">Month</button></div><div role="tabpanel" class="ul-panel" tabindex="0" id="_TabsR_0_p0" aria-labelledby="_TabsR_0_0">Monday to Sunday</div><div role="tabpanel" class="ul-panel" tabindex="0" hidden="" id="_TabsR_0_p1" aria-labelledby="_TabsR_0_1">First to last calendar day</div></div></div><details class="source"><summary>View code</summary><pre>&lt;Tabs label="Report period" items={[{title:"Week",body:"Monday to Sunday"},{title:"Month",body:"First to last calendar day"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div&gt;&lt;div class="ul-tabs" role="tablist" aria-label="Report period"&gt;&lt;button type="button" id="_TabsR_0_0" aria-controls="_TabsR_0_p0" role="tab" tabindex="0" aria-selected="true"&gt;Week&lt;/button&gt;&lt;button type="button" id="_TabsR_0_1" aria-controls="_TabsR_0_p1" role="tab" tabindex="-1" aria-selected="false"&gt;Month&lt;/button&gt;&lt;/div&gt;&lt;div role="tabpanel" class="ul-panel" tabindex="0" id="_TabsR_0_p0" aria-labelledby="_TabsR_0_0"&gt;Monday to Sunday&lt;/div&gt;&lt;div role="tabpanel" class="ul-panel" tabindex="0" hidden="" id="_TabsR_0_p1" aria-labelledby="_TabsR_0_1"&gt;First to last calendar day&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Breadcrumbs"><div class="meta"><small>Navigation</small><h2>Breadcrumbs</h2><p>Show the current path</p></div><div class="sample"><div class="ul-kit"><nav class="ul-crumb" aria-label="Breadcrumb"><a href="#">Library</a><a aria-current="page" href="#Navigation">Navigation</a></nav></div><details class="source"><summary>View code</summary><pre>&lt;Breadcrumbs items={[{title:"Library",href:"#"},{title:"Navigation",href:"#Navigation"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;nav class="ul-crumb" aria-label="Breadcrumb"&gt;&lt;a href="#"&gt;Library&lt;/a&gt;&lt;a aria-current="page" href="#Navigation"&gt;Navigation&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Dialog"><div class="meta"><small>Navigation</small><h2>Dialog</h2><p>Open a modal detail view</p></div><div class="sample"><div class="ul-kit"><button type="button" class="ul-button " data-variant="primary">View schedule</button><dialog class="ul-modal" aria-labelledby="_DialogR_0_"><h2 id="_DialogR_0_">Delivery schedule</h2>Sent Mondays at 08:00.<footer><button type="button" class="ul-button " data-variant="secondary">Close</button></footer></dialog></div><details class="source"><summary>View code</summary><pre>&lt;Dialog title="Delivery schedule" trigger="View schedule"&gt;Sent Mondays at 08:00.&lt;/Dialog&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;button type="button" class="ul-button " data-variant="primary"&gt;View schedule&lt;/button&gt;&lt;dialog class="ul-modal" aria-labelledby="_DialogR_0_"&gt;&lt;h2 id="_DialogR_0_"&gt;Delivery schedule&lt;/h2&gt;Sent Mondays at 08:00.&lt;footer&gt;&lt;button type="button" class="ul-button " data-variant="secondary"&gt;Close&lt;/button&gt;&lt;/footer&gt;&lt;/dialog&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Accordion"><div class="meta"><small>Navigation</small><h2>Accordion</h2><p>Reveal supporting details and FAQ</p></div><div class="sample"><div class="ul-kit"><details class="ul-fold"><summary>Can I export my data?</summary>Open Reports and choose Export CSV.</details></div><details class="source"><summary>View code</summary><pre>&lt;Accordion title="Can I export my data?"&gt;Open Reports and choose Export CSV.&lt;/Accordion&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;details class="ul-fold"&gt;&lt;summary&gt;Can I export my data?&lt;/summary&gt;Open Reports and choose Export CSV.&lt;/details&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Avatar"><div class="meta"><small>Feedback</small><h2>Avatar</h2><p>Identify a person by initials</p></div><div class="sample"><div class="ul-kit"><span class="ul-avatar" role="img" aria-label="Mira Hart">MH</span></div><details class="source"><summary>View code</summary><pre>&lt;Avatar name="Mira Hart" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;span class="ul-avatar" role="img" aria-label="Mira Hart"&gt;MH&lt;/span&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Badge"><div class="meta"><small>Feedback</small><h2>Badge</h2><p>Annotate status with text</p></div><div class="sample"><div class="ul-kit"><span class="ul-badge" data-tone="positive">Published</span></div><details class="source"><summary>View code</summary><pre>&lt;Badge tone="positive"&gt;Published&lt;/Badge&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;span class="ul-badge" data-tone="positive"&gt;Published&lt;/span&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Alert"><div class="meta"><small>Feedback</small><h2>Alert</h2><p>Explain an error and recovery</p></div><div class="sample"><div class="ul-kit"><div class="ul-alert" data-tone="negative" role="alert"><strong>Sync paused</strong><div>Reconnect to continue.</div></div></div><details class="source"><summary>View code</summary><pre>&lt;Alert title="Sync paused" tone="negative"&gt;Reconnect to continue.&lt;/Alert&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-alert" data-tone="negative" role="alert"&gt;&lt;strong&gt;Sync paused&lt;/strong&gt;&lt;div&gt;Reconnect to continue.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Progress"><div class="meta"><small>Feedback</small><h2>Progress</h2><p>Indicate task completion on a 0–100 scale</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Uploading · 62%<progress max="100" value="62"></progress></label></div><details class="source"><summary>View code</summary><pre>&lt;Progress value={62} label="Uploading · 62%" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Uploading · 62%&lt;progress max="100" value="62"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="EmptyState"><div class="meta"><small>Feedback</small><h2>EmptyState</h2><p>Explain a missing result</p></div><div class="sample"><div class="ul-kit"><div class="ul-empty"><strong>No matching reports</strong><div>Try a wider date range.</div></div></div><details class="source"><summary>View code</summary><pre>&lt;EmptyState title="No matching reports"&gt;Try a wider date range.&lt;/EmptyState&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-empty"&gt;&lt;strong&gt;No matching reports&lt;/strong&gt;&lt;div&gt;Try a wider date range.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Header"><div class="meta"><small>Marketing</small><h2>Header</h2><p>Present brand and navigation</p></div><div class="sample"><div class="ul-kit"><header class="ul-row ul-line"><strong>Folio</strong><nav class="ul-links"><a href="#Hero">Overview</a><a href="#Pricing">Plans</a></nav></header></div><details class="source"><summary>View code</summary><pre>&lt;Header brand="Folio"&gt;&lt;a href="#Hero"&gt;Overview&lt;/a&gt;&lt;a href="#Pricing"&gt;Plans&lt;/a&gt;&lt;/Header&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;header class="ul-row ul-line"&gt;&lt;strong&gt;Folio&lt;/strong&gt;&lt;nav class="ul-links"&gt;&lt;a href="#Hero"&gt;Overview&lt;/a&gt;&lt;a href="#Pricing"&gt;Plans&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Hero"><div class="meta"><small>Marketing</small><h2>Hero</h2><p>Introduce a product with one primary link</p></div><div class="sample"><div class="ul-kit"><section class="ul-hero"><h1>A quieter place for project notes.</h1><p>Folio keeps decisions beside the drafts that led to them.</p><a href="#FeatureList">Explore the workflow →</a></section></div><details class="source"><summary>View code</summary><pre>&lt;Hero title="A quieter place for project notes." description="Folio keeps decisions beside the drafts that led to them."&gt;&lt;a href="#FeatureList"&gt;Explore the workflow →&lt;/a&gt;&lt;/Hero&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-hero"&gt;&lt;h1&gt;A quieter place for project notes.&lt;/h1&gt;&lt;p&gt;Folio keeps decisions beside the drafts that led to them.&lt;/p&gt;&lt;a href="#FeatureList"&gt;Explore the workflow →&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="FeatureList"><div class="meta"><small>Marketing</small><h2>FeatureList</h2><p>Explain product capabilities</p></div><div class="sample"><div class="ul-kit"><dl class="ul-features"><div><dt>Collect</dt><dd>Save research beside drafts.</dd></div><div><dt>Review</dt><dd>Resolve comments before publishing.</dd></div></dl></div><details class="source"><summary>View code</summary><pre>&lt;FeatureList items={[{title:"Collect",description:"Save research beside drafts."},{title:"Review",description:"Resolve comments before publishing."}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;dl class="ul-features"&gt;&lt;div&gt;&lt;dt&gt;Collect&lt;/dt&gt;&lt;dd&gt;Save research beside drafts.&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Review&lt;/dt&gt;&lt;dd&gt;Resolve comments before publishing.&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Pricing"><div class="meta"><small>Marketing</small><h2>Pricing</h2><p>Explain a plan and its limits</p></div><div class="sample"><div class="ul-kit"><section class="ul-plan"><div class="ul-metric"><span>Personal</span><strong>Free</strong></div><ul><li>One workspace</li><li>Local exports</li></ul><a href="#Hero">Review product</a></section></div><details class="source"><summary>View code</summary><pre>&lt;Pricing title="Personal" price="Free" features={["One workspace","Local exports"]}&gt;&lt;a href="#Hero"&gt;Review product&lt;/a&gt;&lt;/Pricing&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-plan"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Personal&lt;/span&gt;&lt;strong&gt;Free&lt;/strong&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;One workspace&lt;/li&gt;&lt;li&gt;Local exports&lt;/li&gt;&lt;/ul&gt;&lt;a href="#Hero"&gt;Review product&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Quote"><div class="meta"><small>Marketing</small><h2>Quote</h2><p>Attribute a quote to its speaker</p></div><div class="sample"><div class="ul-kit"><figure class="ul-quote"><blockquote>A useful draft records the reasons, not just the decision.</blockquote><figcaption>Example attribution</figcaption></figure></div><details class="source"><summary>View code</summary><pre>&lt;Quote author="Example attribution"&gt;A useful draft records the reasons, not just the decision.&lt;/Quote&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;figure class="ul-quote"&gt;&lt;blockquote&gt;A useful draft records the reasons, not just the decision.&lt;/blockquote&gt;&lt;figcaption&gt;Example attribution&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="CallToAction"><div class="meta"><small>Marketing</small><h2>CallToAction</h2><p>Close with a specific action</p></div><div class="sample"><div class="ul-kit"><section class="ul-row ul-cta"><h2>Plan your workspace</h2><a href="#Pricing">Compare plans →</a></section></div><details class="source"><summary>View code</summary><pre>&lt;CallToAction title="Plan your workspace"&gt;&lt;a href="#Pricing"&gt;Compare plans →&lt;/a&gt;&lt;/CallToAction&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-row ul-cta"&gt;&lt;h2&gt;Plan your workspace&lt;/h2&gt;&lt;a href="#Pricing"&gt;Compare plans →&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Footer"><div class="meta"><small>Marketing</small><h2>Footer</h2><p>Close the page with utility links</p></div><div class="sample"><div class="ul-kit"><footer class="ul-row ul-line"><small>Folio</small><div class="ul-links"><a href="#Header">Back to top ↑</a></div></footer></div><details class="source"><summary>View code</summary><pre>&lt;Footer credit="Folio"&gt;&lt;a href="#Header"&gt;Back to top ↑&lt;/a&gt;&lt;/Footer&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;footer class="ul-row ul-line"&gt;&lt;small&gt;Folio&lt;/small&gt;&lt;div class="ul-links"&gt;&lt;a href="#Header"&gt;Back to top ↑&lt;/a&gt;&lt;/div&gt;&lt;/footer&gt;&lt;/div&gt;</pre></details></div></article></main><script>
+body{margin:0}main{max-width:1140px;margin:auto;padding:0 5% 6rem}.mast{padding:1.2rem 0;border-bottom:1px solid var(--ul-line)}.mood{grid-template-columns:auto auto;align-items:center}.mark{display:inline-block;width:1.25em;height:1.25em;vertical-align:middle;margin-right:.7em;background:repeating-linear-gradient(120deg,var(--ul-accent) 0 3px,transparent 3px 5px)}.intro{padding:3rem 0;align-items:end}.intro h1{font-family:var(--ul-font-display);font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}.intro p{max-width:32ch;margin:0;color:var(--ul-muted)}.filter{display:flex;gap:1rem;padding-bottom:1.5rem;flex-wrap:wrap;align-items:end}.filter label:first-child{flex:1;min-width:min(100%,14rem)}article{display:grid;grid-template-columns:1fr 2.5fr;gap:2rem;border-top:1px solid var(--ul-line);padding:2rem 0}article[hidden]{display:none}.meta h2{font-family:var(--ul-font-display);font-weight:600;margin:.2rem 0;letter-spacing:-.01em}.meta p{font-size:.95rem;color:var(--ul-muted);margin:0}.meta small{color:var(--ul-accent);font-weight:650}.sample{min-width:0}.sample>.ul-kit{padding:clamp(1rem,3vw,2rem);border-radius:var(--ul-radius);border:1px solid var(--ul-line)}.source{margin-top:.7rem;font-size:.9rem;color:var(--ul-muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:var(--ul-soft)}@media(max-width:680px){article{grid-template-columns:100%;gap:1rem}.intro{padding:2rem 0}}</style>
+<body class="ul-kit"><main><header class="ul-row mast"><strong><span class="mark"></span>Fieldwork</strong><div class="ul-row"><label class="ul-field mood">Theme<select id="preset"><option value="fieldwork">fieldwork</option><option value="ledger">ledger</option><option value="clinic">clinic</option><option value="workshop">workshop</option><option value="playground">playground</option><option value="press">press</option></select></label><button type="button" class="ul-button" data-variant="secondary" id="theme">Dark mode</button></div></header><div class="ul-row intro"><h1>Components</h1><p>38 live examples for React and HTML. All names and data are illustrative.</p></div><div class="filter"><label class="ul-field">Search<input id="query" type="search" placeholder="Try chart, dialog or input"></label><label class="ul-field">Collection<select id="category"><option>All</option><option>Data</option><option>Controls</option><option>Navigation</option><option>Feedback</option><option>Marketing</option></select></label><output id="count"></output></div><article data-group="Data" id="Analytics"><div class="meta"><small>Data</small><h2>Analytics</h2><p>Inspect a time series and sort its raw observations</p></div><div class="sample"><div class="ul-kit"><section class="ul-stack"><div class="ul-metric"><span>Resolved tickets</span><strong>51</strong>Friday</div><figure class="ul-chart"><figcaption>Resolved tickets</figcaption><svg role="img" aria-label="Resolved tickets: 18, 32, 28, 44, 51" viewBox="0 0 480 150"><path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,135 124,84.0909090909091 240,98.63636363636363 356,40.45454545454545 472,15"></polyline><circle cx="472" cy="15" r="5" fill="currentColor"></circle></svg><div class="ul-row"><span>Min 18</span><span>Max 51</span></div></figure><div class="ul-table" role="region" aria-label="Series" tabindex="0"><table><caption>Series</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Period <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button">Resolved tickets <span aria-hidden="true">↕</span></button></th></tr></thead><tbody><tr><td>Monday</td><td>18</td></tr><tr><td>Tuesday</td><td>32</td></tr><tr><td>Wednesday</td><td>28</td></tr><tr><td>Thursday</td><td>44</td></tr><tr><td>Friday</td><td>51</td></tr></tbody></table></div></section></div><details class="source"><summary>View code</summary><pre>&lt;Analytics label="Resolved tickets" data={[{label:"Monday",value:18},{label:"Tuesday",value:32},{label:"Wednesday",value:28},{label:"Thursday",value:44},{label:"Friday",value:51}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-stack"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Resolved tickets&lt;/span&gt;&lt;strong&gt;51&lt;/strong&gt;Friday&lt;/div&gt;&lt;figure class="ul-chart"&gt;&lt;figcaption&gt;Resolved tickets&lt;/figcaption&gt;&lt;svg role="img" aria-label="Resolved tickets: 18, 32, 28, 44, 51" viewBox="0 0 480 150"&gt;&lt;path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,135 124,84.0909090909091 240,98.63636363636363 356,40.45454545454545 472,15"&gt;&lt;/polyline&gt;&lt;circle cx="472" cy="15" r="5" fill="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;div class="ul-row"&gt;&lt;span&gt;Min 18&lt;/span&gt;&lt;span&gt;Max 51&lt;/span&gt;&lt;/div&gt;&lt;/figure&gt;&lt;div class="ul-table" role="region" aria-label="Series" tabindex="0"&gt;&lt;table&gt;&lt;caption&gt;Series&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Period &lt;span aria-hidden="true"&gt;↕&lt;/span&gt;&lt;/button&gt;&lt;/th&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Resolved tickets &lt;span aria-hidden="true"&gt;↕&lt;/span&gt;&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tuesday&lt;/td&gt;&lt;td&gt;32&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Wednesday&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Thursday&lt;/td&gt;&lt;td&gt;44&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Friday&lt;/td&gt;&lt;td&gt;51&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="TrendChart"><div class="meta"><small>Data</small><h2>TrendChart</h2><p>Show a trend over equal intervals, including negative values</p></div><div class="sample"><div class="ul-kit"><figure class="ul-chart"><figcaption>Net changes · 12 weeks</figcaption><svg role="img" aria-label="Net changes · 12 weeks: 3, 6, 4, -3, 8, 7, 12, 9, 13, 17, 14, 22" viewBox="0 0 480 150"><path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"></path><polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,106.19999999999999 50.18181818181818,91.8 92.36363636363636,101.4 134.54545454545456,135 176.72727272727272,82.19999999999999 218.9090909090909,87 261.0909090909091,63 303.27272727272725,77.39999999999999 345.45454545454544,58.19999999999999 387.6363636363636,38.999999999999986 429.8181818181818,53.39999999999999 472,15"></polyline><circle cx="472" cy="15" r="5" fill="currentColor"></circle></svg><div class="ul-row"><span>Min -3</span><span>Max 22</span></div></figure></div><details class="source"><summary>View code</summary><pre>&lt;TrendChart label="Net changes · 12 weeks" data={[3,6,4,-3,8,7,12,9,13,17,14,22]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;figure class="ul-chart"&gt;&lt;figcaption&gt;Net changes · 12 weeks&lt;/figcaption&gt;&lt;svg role="img" aria-label="Net changes · 12 weeks: 3, 6, 4, -3, 8, 7, 12, 9, 13, 17, 14, 22" viewBox="0 0 480 150"&gt;&lt;path d="M8 15h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 55h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 95h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;path d="M8 135h464" stroke="var(--ul-line)" stroke-dasharray="3 4"&gt;&lt;/path&gt;&lt;polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="8,106.19999999999999 50.18181818181818,91.8 92.36363636363636,101.4 134.54545454545456,135 176.72727272727272,82.19999999999999 218.9090909090909,87 261.0909090909091,63 303.27272727272725,77.39999999999999 345.45454545454544,58.19999999999999 387.6363636363636,38.999999999999986 429.8181818181818,53.39999999999999 472,15"&gt;&lt;/polyline&gt;&lt;circle cx="472" cy="15" r="5" fill="currentColor"&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;div class="ul-row"&gt;&lt;span&gt;Min -3&lt;/span&gt;&lt;span&gt;Max 22&lt;/span&gt;&lt;/div&gt;&lt;/figure&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="Metric"><div class="meta"><small>Data</small><h2>Metric</h2><p>Highlight one important figure</p></div><div class="sample"><div class="ul-kit"><div class="ul-metric"><span>Median response</span><strong>4m 12s</strong>Over the last week</div></div><details class="source"><summary>View code</summary><pre>&lt;Metric label="Median response" value="4m 12s" detail="Over the last week" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Median response&lt;/span&gt;&lt;strong&gt;4m 12s&lt;/strong&gt;Over the last week&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="BarList"><div class="meta"><small>Data</small><h2>BarList</h2><p>Compare nonnegative totals by category</p></div><div class="sample"><div class="ul-kit"><div class="ul-bars"><label class="ul-field">Inbox · 74<progress max="100" value="100"></progress></label><label class="ul-field">Documentation · 52<progress max="100" value="70.27027027027027"></progress></label><label class="ul-field">API · 28<progress max="100" value="37.83783783783784"></progress></label></div></div><details class="source"><summary>View code</summary><pre>&lt;BarList items={[{label:"Inbox",value:74},{label:"Documentation",value:52},{label:"API",value:28}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-bars"&gt;&lt;label class="ul-field"&gt;Inbox · 74&lt;progress max="100" value="100"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;label class="ul-field"&gt;Documentation · 52&lt;progress max="100" value="70.27027027027027"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;label class="ul-field"&gt;API · 28&lt;progress max="100" value="37.83783783783784"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="DataTable"><div class="meta"><small>Data</small><h2>DataTable</h2><p>Sort rows by column</p></div><div class="sample"><div class="ul-kit"><div class="ul-table" role="region" aria-label="Queue" tabindex="0"><table><caption>Queue</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Team <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button">Open <span aria-hidden="true">↕</span></button></th></tr></thead><tbody><tr><td>Design</td><td>18</td></tr><tr><td>Engineering</td><td>7</td></tr><tr><td>Support</td><td>31</td></tr></tbody></table></div></div><details class="source"><summary>View code</summary><pre>&lt;DataTable caption="Queue" columns={["Team","Open"]} rows={[["Design",18],["Engineering",7],["Support",31]]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-table" role="region" aria-label="Queue" tabindex="0"&gt;&lt;table&gt;&lt;caption&gt;Queue&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Team &lt;span aria-hidden="true"&gt;↕&lt;/span&gt;&lt;/button&gt;&lt;/th&gt;&lt;th scope="col" aria-sort="none"&gt;&lt;button type="button"&gt;Open &lt;span aria-hidden="true"&gt;↕&lt;/span&gt;&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Design&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Engineering&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Support&lt;/td&gt;&lt;td&gt;31&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="Timeline"><div class="meta"><small>Data</small><h2>Timeline</h2><p>Trace event history</p></div><div class="sample"><div class="ul-kit"><ol class="ul-timeline"><li><small>09:40</small>Review requested</li><li><small>10:15</small>Merged into main</li></ol></div><details class="source"><summary>View code</summary><pre>&lt;Timeline events={[{date:"09:40",title:"Review requested"},{date:"10:15",title:"Merged into main"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;ol class="ul-timeline"&gt;&lt;li&gt;&lt;small&gt;09:40&lt;/small&gt;Review requested&lt;/li&gt;&lt;li&gt;&lt;small&gt;10:15&lt;/small&gt;Merged into main&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Data" id="DescriptionList"><div class="meta"><small>Data</small><h2>DescriptionList</h2><p>Show the properties of one record</p></div><div class="sample"><div class="ul-kit"><dl class="ul-dl"><div><dt>Station</dt><dd>Ridge 4</dd></div><div><dt>Elevation</dt><dd>1,240 m</dd></div><div><dt>Last reading</dt><dd>Today, 06:10</dd></div></dl></div><details class="source"><summary>View code</summary><pre>&lt;DescriptionList items={[{term:"Station",detail:"Ridge 4"},{term:"Elevation",detail:"1,240 m"},{term:"Last reading",detail:"Today, 06:10"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;dl class="ul-dl"&gt;&lt;div&gt;&lt;dt&gt;Station&lt;/dt&gt;&lt;dd&gt;Ridge 4&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Elevation&lt;/dt&gt;&lt;dd&gt;1,240 m&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Last reading&lt;/dt&gt;&lt;dd&gt;Today, 06:10&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Button"><div class="meta"><small>Controls</small><h2>Button</h2><p>Trigger an action</p></div><div class="sample"><div class="ul-kit"><button type="button" class="ul-button " data-variant="primary">Save changes</button></div><details class="source"><summary>View code</summary><pre>&lt;Button variant="primary"&gt;Save changes&lt;/Button&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;button type="button" class="ul-button " data-variant="primary"&gt;Save changes&lt;/button&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Field"><div class="meta"><small>Controls</small><h2>Field</h2><p>Collect and validate text input</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Work email<input type="email" placeholder="you@example.org" aria-invalid="false" aria-describedby="_FieldR_0_"/><small id="_FieldR_0_">Used for sign-in only</small></label></div><details class="source"><summary>View code</summary><pre>&lt;Field label="Work email" type="email" hint="Used for sign-in only" placeholder="you@example.org" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Work email&lt;input type="email" placeholder="you@example.org" aria-invalid="false" aria-describedby="_FieldR_0_"/&gt;&lt;small id="_FieldR_0_"&gt;Used for sign-in only&lt;/small&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Textarea"><div class="meta"><small>Controls</small><h2>Textarea</h2><p>Collect longer feedback</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Release notes<textarea rows="4"></textarea></label></div><details class="source"><summary>View code</summary><pre>&lt;Textarea label="Release notes" rows={4} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Release notes&lt;textarea rows="4"&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Select"><div class="meta"><small>Controls</small><h2>Select</h2><p>Choose one option from a list</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Time zone<select><option>Jakarta</option><option>Singapore</option><option>Tokyo</option></select></label></div><details class="source"><summary>View code</summary><pre>&lt;Select label="Time zone" options={["Jakarta","Singapore","Tokyo"]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Time zone&lt;select&gt;&lt;option&gt;Jakarta&lt;/option&gt;&lt;option&gt;Singapore&lt;/option&gt;&lt;option&gt;Tokyo&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Checkbox"><div class="meta"><small>Controls</small><h2>Checkbox</h2><p>Record explicit consent</p></div><div class="sample"><div class="ul-kit"><label class="ul-check"><input type="checkbox"/>Send me the weekly digest</label></div><details class="source"><summary>View code</summary><pre>&lt;Checkbox label="Send me the weekly digest" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-check"&gt;&lt;input type="checkbox"/&gt;Send me the weekly digest&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="RadioGroup"><div class="meta"><small>Controls</small><h2>RadioGroup</h2><p>Expose mutually exclusive choices</p></div><div class="sample"><div class="ul-kit"><fieldset class="ul-radio"><legend>Delivery</legend><label><input type="radio" name="_RadioGroupR_0_" value="Standard"/>Standard</label><label><input type="radio" name="_RadioGroupR_0_" value="Express"/>Express</label></fieldset></div><details class="source"><summary>View code</summary><pre>&lt;RadioGroup label="Delivery" options={["Standard","Express"]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;fieldset class="ul-radio"&gt;&lt;legend&gt;Delivery&lt;/legend&gt;&lt;label&gt;&lt;input type="radio" name="_RadioGroupR_0_" value="Standard"/&gt;Standard&lt;/label&gt;&lt;label&gt;&lt;input type="radio" name="_RadioGroupR_0_" value="Express"/&gt;Express&lt;/label&gt;&lt;/fieldset&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Switch"><div class="meta"><small>Controls</small><h2>Switch</h2><p>Enable a preference</p></div><div class="sample"><div class="ul-kit"><label class="ul-check"><input role="switch" type="checkbox"/>Mute notifications</label></div><details class="source"><summary>View code</summary><pre>&lt;Switch label="Mute notifications" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-check"&gt;&lt;input role="switch" type="checkbox"/&gt;Mute notifications&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="SearchList"><div class="meta"><small>Controls</small><h2>SearchList</h2><p>Filter a short local list</p></div><div class="sample"><div class="ul-kit" data-ul-search><div class="ul-stack"><label class="ul-field">Find a section<input type="search" aria-invalid="false" value=""/></label><div role="status">4 results</div><ul><li>Overview</li><li>Changelog</li><li>Reports</li><li>Settings</li></ul></div></div><details class="source"><summary>View code</summary><pre>&lt;SearchList label="Find a section" items={["Overview","Changelog","Reports","Settings"]} /&gt;</pre><pre>&lt;div class="ul-kit" data-ul-search&gt;&lt;div class="ul-stack"&gt;&lt;label class="ul-field"&gt;Find a section&lt;input type="search" aria-invalid="false" value=""/&gt;&lt;/label&gt;&lt;div role="status"&gt;4 results&lt;/div&gt;&lt;ul&gt;&lt;li&gt;Overview&lt;/li&gt;&lt;li&gt;Changelog&lt;/li&gt;&lt;li&gt;Reports&lt;/li&gt;&lt;li&gt;Settings&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="SegmentedControl"><div class="meta"><small>Controls</small><h2>SegmentedControl</h2><p>Switch between two to five views or units</p></div><div class="sample"><div class="ul-kit"><fieldset class="ul-segmented"><legend>Units</legend><div><label><input type="radio" name="_SegmentedControlR_0_" checked="" value="Metric"/>Metric</label><label><input type="radio" name="_SegmentedControlR_0_" value="Imperial"/>Imperial</label></div></fieldset></div><details class="source"><summary>View code</summary><pre>&lt;SegmentedControl label="Units" options={["Metric","Imperial"]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;fieldset class="ul-segmented"&gt;&lt;legend&gt;Units&lt;/legend&gt;&lt;div&gt;&lt;label&gt;&lt;input type="radio" name="_SegmentedControlR_0_" checked="" value="Metric"/&gt;Metric&lt;/label&gt;&lt;label&gt;&lt;input type="radio" name="_SegmentedControlR_0_" value="Imperial"/&gt;Imperial&lt;/label&gt;&lt;/div&gt;&lt;/fieldset&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Controls" id="Slider"><div class="meta"><small>Controls</small><h2>Slider</h2><p>Pick a value in a range and see it as you drag</p></div><div class="sample"><div class="ul-kit"><div class="ul-slider" data-ul-slider="true"><label for="_SliderR_0_">Search radius</label><output for="_SliderR_0_" data-unit=" km">12 km</output><input id="_SliderR_0_" type="range" min="1" max="50" value="12"/></div></div><details class="source"><summary>View code</summary><pre>&lt;Slider label="Search radius" unit=" km" min={1} max={50} defaultValue={12} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-slider" data-ul-slider="true"&gt;&lt;label for="_SliderR_0_"&gt;Search radius&lt;/label&gt;&lt;output for="_SliderR_0_" data-unit=" km"&gt;12 km&lt;/output&gt;&lt;input id="_SliderR_0_" type="range" min="1" max="50" value="12"/&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Tabs"><div class="meta"><small>Navigation</small><h2>Tabs</h2><p>Switch local views with arrow keys</p></div><div class="sample"><div class="ul-kit"><div><div class="ul-tabs" role="tablist" aria-label="Report period"><button type="button" id="_TabsR_0_0" aria-controls="_TabsR_0_p0" role="tab" tabindex="0" aria-selected="true">Week</button><button type="button" id="_TabsR_0_1" aria-controls="_TabsR_0_p1" role="tab" tabindex="-1" aria-selected="false">Month</button></div><div role="tabpanel" class="ul-panel" tabindex="0" id="_TabsR_0_p0" aria-labelledby="_TabsR_0_0">Monday to Sunday</div><div role="tabpanel" class="ul-panel" tabindex="0" hidden="" id="_TabsR_0_p1" aria-labelledby="_TabsR_0_1">First to last calendar day</div></div></div><details class="source"><summary>View code</summary><pre>&lt;Tabs label="Report period" items={[{title:"Week",body:"Monday to Sunday"},{title:"Month",body:"First to last calendar day"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div&gt;&lt;div class="ul-tabs" role="tablist" aria-label="Report period"&gt;&lt;button type="button" id="_TabsR_0_0" aria-controls="_TabsR_0_p0" role="tab" tabindex="0" aria-selected="true"&gt;Week&lt;/button&gt;&lt;button type="button" id="_TabsR_0_1" aria-controls="_TabsR_0_p1" role="tab" tabindex="-1" aria-selected="false"&gt;Month&lt;/button&gt;&lt;/div&gt;&lt;div role="tabpanel" class="ul-panel" tabindex="0" id="_TabsR_0_p0" aria-labelledby="_TabsR_0_0"&gt;Monday to Sunday&lt;/div&gt;&lt;div role="tabpanel" class="ul-panel" tabindex="0" hidden="" id="_TabsR_0_p1" aria-labelledby="_TabsR_0_1"&gt;First to last calendar day&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Breadcrumbs"><div class="meta"><small>Navigation</small><h2>Breadcrumbs</h2><p>Show the current path</p></div><div class="sample"><div class="ul-kit"><nav class="ul-crumb" aria-label="Breadcrumb"><a href="#">Library</a><a aria-current="page" href="#Navigation">Navigation</a></nav></div><details class="source"><summary>View code</summary><pre>&lt;Breadcrumbs items={[{title:"Library",href:"#"},{title:"Navigation",href:"#Navigation"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;nav class="ul-crumb" aria-label="Breadcrumb"&gt;&lt;a href="#"&gt;Library&lt;/a&gt;&lt;a aria-current="page" href="#Navigation"&gt;Navigation&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Dialog"><div class="meta"><small>Navigation</small><h2>Dialog</h2><p>Open a modal detail view</p></div><div class="sample"><div class="ul-kit"><button type="button" class="ul-button " data-variant="primary">View schedule</button><dialog class="ul-modal" aria-labelledby="_DialogR_0_"><h2 id="_DialogR_0_">Delivery schedule</h2>Sent Mondays at 08:00.<footer><button type="button" class="ul-button " data-variant="secondary">Close</button></footer></dialog></div><details class="source"><summary>View code</summary><pre>&lt;Dialog title="Delivery schedule" trigger="View schedule"&gt;Sent Mondays at 08:00.&lt;/Dialog&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;button type="button" class="ul-button " data-variant="primary"&gt;View schedule&lt;/button&gt;&lt;dialog class="ul-modal" aria-labelledby="_DialogR_0_"&gt;&lt;h2 id="_DialogR_0_"&gt;Delivery schedule&lt;/h2&gt;Sent Mondays at 08:00.&lt;footer&gt;&lt;button type="button" class="ul-button " data-variant="secondary"&gt;Close&lt;/button&gt;&lt;/footer&gt;&lt;/dialog&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Accordion"><div class="meta"><small>Navigation</small><h2>Accordion</h2><p>Reveal supporting details and FAQ</p></div><div class="sample"><div class="ul-kit"><details class="ul-fold"><summary>Can I export my data?</summary>Open Reports and choose Export CSV.</details></div><details class="source"><summary>View code</summary><pre>&lt;Accordion title="Can I export my data?"&gt;Open Reports and choose Export CSV.&lt;/Accordion&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;details class="ul-fold"&gt;&lt;summary&gt;Can I export my data?&lt;/summary&gt;Open Reports and choose Export CSV.&lt;/details&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Menu"><div class="meta"><small>Navigation</small><h2>Menu</h2><p>Group secondary links behind one button</p></div><div class="sample"><div class="ul-kit"><details class="ul-menu"><summary>Export</summary><ul><li><a href="#DataTable">Download CSV</a></li><li><a href="#Analytics">Download PDF</a></li></ul></details></div><details class="source"><summary>View code</summary><pre>&lt;Menu label="Export" items={[{title:"Download CSV",href:"#DataTable"},{title:"Download PDF",href:"#Analytics"}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;details class="ul-menu"&gt;&lt;summary&gt;Export&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#DataTable"&gt;Download CSV&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#Analytics"&gt;Download PDF&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Pagination"><div class="meta"><small>Navigation</small><h2>Pagination</h2><p>Move through long result lists page by page</p></div><div class="sample"><div class="ul-kit"><nav class="ul-pages" aria-label="Pages"><ul><li><a href="#page-3">Previous</a></li><li><a href="#page-1">1</a></li><li><span aria-hidden="true">…</span><a href="#page-3">3</a></li><li><a href="#page-4" aria-current="page">4</a></li><li><a href="#page-5">5</a></li><li><span aria-hidden="true">…</span><a href="#page-12">12</a></li><li><a href="#page-5">Next</a></li></ul></nav></div><details class="source"><summary>View code</summary><pre>&lt;Pagination page={4} total={12} href={(p) =&gt; `#page-${p}`} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;nav class="ul-pages" aria-label="Pages"&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#page-3"&gt;Previous&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#page-1"&gt;1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden="true"&gt;…&lt;/span&gt;&lt;a href="#page-3"&gt;3&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#page-4" aria-current="page"&gt;4&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#page-5"&gt;5&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;span aria-hidden="true"&gt;…&lt;/span&gt;&lt;a href="#page-12"&gt;12&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#page-5"&gt;Next&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Navigation" id="Steps"><div class="meta"><small>Navigation</small><h2>Steps</h2><p>Show progress through an ordered process</p></div><div class="sample"><div class="ul-kit"><ol class="ul-steps" aria-label="Survey setup"><li data-state="done"><span class="ul-sr">Completed: </span>Choose area</li><li data-state="current" aria-current="step">Add stations</li><li data-state="upcoming">Invite team</li><li data-state="upcoming">Review</li></ol></div><details class="source"><summary>View code</summary><pre>&lt;Steps label="Survey setup" steps={["Choose area","Add stations","Invite team","Review"]} current={1} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;ol class="ul-steps" aria-label="Survey setup"&gt;&lt;li data-state="done"&gt;&lt;span class="ul-sr"&gt;Completed: &lt;/span&gt;Choose area&lt;/li&gt;&lt;li data-state="current" aria-current="step"&gt;Add stations&lt;/li&gt;&lt;li data-state="upcoming"&gt;Invite team&lt;/li&gt;&lt;li data-state="upcoming"&gt;Review&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Avatar"><div class="meta"><small>Feedback</small><h2>Avatar</h2><p>Identify a person by initials</p></div><div class="sample"><div class="ul-kit"><span class="ul-avatar" role="img" aria-label="Mira Hart">MH</span></div><details class="source"><summary>View code</summary><pre>&lt;Avatar name="Mira Hart" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;span class="ul-avatar" role="img" aria-label="Mira Hart"&gt;MH&lt;/span&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Badge"><div class="meta"><small>Feedback</small><h2>Badge</h2><p>Annotate status with text</p></div><div class="sample"><div class="ul-kit"><span class="ul-badge" data-tone="positive">Published</span></div><details class="source"><summary>View code</summary><pre>&lt;Badge tone="positive"&gt;Published&lt;/Badge&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;span class="ul-badge" data-tone="positive"&gt;Published&lt;/span&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Alert"><div class="meta"><small>Feedback</small><h2>Alert</h2><p>Explain an error and recovery</p></div><div class="sample"><div class="ul-kit"><div class="ul-alert" data-tone="negative" role="alert"><strong>Sync paused</strong><div>Reconnect to continue.</div></div></div><details class="source"><summary>View code</summary><pre>&lt;Alert title="Sync paused" tone="negative"&gt;Reconnect to continue.&lt;/Alert&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-alert" data-tone="negative" role="alert"&gt;&lt;strong&gt;Sync paused&lt;/strong&gt;&lt;div&gt;Reconnect to continue.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Progress"><div class="meta"><small>Feedback</small><h2>Progress</h2><p>Indicate task completion on a 0–100 scale</p></div><div class="sample"><div class="ul-kit"><label class="ul-field">Uploading · 62%<progress max="100" value="62"></progress></label></div><details class="source"><summary>View code</summary><pre>&lt;Progress value={62} label="Uploading · 62%" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;label class="ul-field"&gt;Uploading · 62%&lt;progress max="100" value="62"&gt;&lt;/progress&gt;&lt;/label&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="EmptyState"><div class="meta"><small>Feedback</small><h2>EmptyState</h2><p>Explain a missing result</p></div><div class="sample"><div class="ul-kit"><div class="ul-empty"><strong>No matching reports</strong><div>Try a wider date range.</div></div></div><details class="source"><summary>View code</summary><pre>&lt;EmptyState title="No matching reports"&gt;Try a wider date range.&lt;/EmptyState&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-empty"&gt;&lt;strong&gt;No matching reports&lt;/strong&gt;&lt;div&gt;Try a wider date range.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Skeleton"><div class="meta"><small>Feedback</small><h2>Skeleton</h2><p>Hold space while content loads</p></div><div class="sample"><div class="ul-kit"><div class="ul-skeleton" role="status" aria-live="polite"><span class="ul-sr">Loading readings</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div><details class="source"><summary>View code</summary><pre>&lt;Skeleton lines={3} label="Loading readings" /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-skeleton" role="status" aria-live="polite"&gt;&lt;span class="ul-sr"&gt;Loading readings&lt;/span&gt;&lt;span aria-hidden="true"&gt;&lt;/span&gt;&lt;span aria-hidden="true"&gt;&lt;/span&gt;&lt;span aria-hidden="true"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Feedback" id="Toast"><div class="meta"><small>Feedback</small><h2>Toast</h2><p>Confirm an action that finished in the background</p></div><div class="sample"><div class="ul-kit"><div class="ul-toast" data-tone="positive" role="status" aria-live="polite"><div><strong>Export ready</strong><div>Readings.csv is in your downloads.</div></div><button type="button" class="ul-button" data-variant="quiet">Dismiss</button></div></div><details class="source"><summary>View code</summary><pre>&lt;Toast title="Export ready" tone="positive"&gt;Readings.csv is in your downloads.&lt;/Toast&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;div class="ul-toast" data-tone="positive" role="status" aria-live="polite"&gt;&lt;div&gt;&lt;strong&gt;Export ready&lt;/strong&gt;&lt;div&gt;Readings.csv is in your downloads.&lt;/div&gt;&lt;/div&gt;&lt;button type="button" class="ul-button" data-variant="quiet"&gt;Dismiss&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Header"><div class="meta"><small>Marketing</small><h2>Header</h2><p>Present brand and navigation</p></div><div class="sample"><div class="ul-kit"><header class="ul-row ul-line"><strong>Folio</strong><nav class="ul-links"><a href="#Hero">Overview</a><a href="#Pricing">Plans</a></nav></header></div><details class="source"><summary>View code</summary><pre>&lt;Header brand="Folio"&gt;&lt;a href="#Hero"&gt;Overview&lt;/a&gt;&lt;a href="#Pricing"&gt;Plans&lt;/a&gt;&lt;/Header&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;header class="ul-row ul-line"&gt;&lt;strong&gt;Folio&lt;/strong&gt;&lt;nav class="ul-links"&gt;&lt;a href="#Hero"&gt;Overview&lt;/a&gt;&lt;a href="#Pricing"&gt;Plans&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Hero"><div class="meta"><small>Marketing</small><h2>Hero</h2><p>Introduce a product with one primary link</p></div><div class="sample"><div class="ul-kit"><section class="ul-hero"><h1>A quieter place for project notes.</h1><p>Folio keeps decisions beside the drafts that led to them.</p><a href="#FeatureList">Explore the workflow</a></section></div><details class="source"><summary>View code</summary><pre>&lt;Hero title="A quieter place for project notes." description="Folio keeps decisions beside the drafts that led to them."&gt;&lt;a href="#FeatureList"&gt;Explore the workflow&lt;/a&gt;&lt;/Hero&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-hero"&gt;&lt;h1&gt;A quieter place for project notes.&lt;/h1&gt;&lt;p&gt;Folio keeps decisions beside the drafts that led to them.&lt;/p&gt;&lt;a href="#FeatureList"&gt;Explore the workflow&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="FeatureList"><div class="meta"><small>Marketing</small><h2>FeatureList</h2><p>Explain product capabilities</p></div><div class="sample"><div class="ul-kit"><dl class="ul-features"><div><dt>Collect</dt><dd>Save research beside drafts.</dd></div><div><dt>Review</dt><dd>Resolve comments before publishing.</dd></div></dl></div><details class="source"><summary>View code</summary><pre>&lt;FeatureList items={[{title:"Collect",description:"Save research beside drafts."},{title:"Review",description:"Resolve comments before publishing."}]} /&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;dl class="ul-features"&gt;&lt;div&gt;&lt;dt&gt;Collect&lt;/dt&gt;&lt;dd&gt;Save research beside drafts.&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Review&lt;/dt&gt;&lt;dd&gt;Resolve comments before publishing.&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Pricing"><div class="meta"><small>Marketing</small><h2>Pricing</h2><p>Explain a plan and its limits</p></div><div class="sample"><div class="ul-kit"><section class="ul-plan"><div class="ul-metric"><span>Personal</span><strong>Free</strong></div><ul><li>One workspace</li><li>Local exports</li></ul><a href="#Hero">Review product</a></section></div><details class="source"><summary>View code</summary><pre>&lt;Pricing title="Personal" price="Free" features={["One workspace","Local exports"]}&gt;&lt;a href="#Hero"&gt;Review product&lt;/a&gt;&lt;/Pricing&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-plan"&gt;&lt;div class="ul-metric"&gt;&lt;span&gt;Personal&lt;/span&gt;&lt;strong&gt;Free&lt;/strong&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;One workspace&lt;/li&gt;&lt;li&gt;Local exports&lt;/li&gt;&lt;/ul&gt;&lt;a href="#Hero"&gt;Review product&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Quote"><div class="meta"><small>Marketing</small><h2>Quote</h2><p>Attribute a quote to its speaker</p></div><div class="sample"><div class="ul-kit"><figure class="ul-quote"><blockquote>A useful draft records the reasons, not just the decision.</blockquote><figcaption>Example attribution</figcaption></figure></div><details class="source"><summary>View code</summary><pre>&lt;Quote author="Example attribution"&gt;A useful draft records the reasons, not just the decision.&lt;/Quote&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;figure class="ul-quote"&gt;&lt;blockquote&gt;A useful draft records the reasons, not just the decision.&lt;/blockquote&gt;&lt;figcaption&gt;Example attribution&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="CallToAction"><div class="meta"><small>Marketing</small><h2>CallToAction</h2><p>Close with a specific action</p></div><div class="sample"><div class="ul-kit"><section class="ul-row ul-cta"><h2>Plan your workspace</h2><a href="#Pricing">Compare plans</a></section></div><details class="source"><summary>View code</summary><pre>&lt;CallToAction title="Plan your workspace"&gt;&lt;a href="#Pricing"&gt;Compare plans&lt;/a&gt;&lt;/CallToAction&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;section class="ul-row ul-cta"&gt;&lt;h2&gt;Plan your workspace&lt;/h2&gt;&lt;a href="#Pricing"&gt;Compare plans&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;</pre></details></div></article><article data-group="Marketing" id="Footer"><div class="meta"><small>Marketing</small><h2>Footer</h2><p>Close the page with utility links</p></div><div class="sample"><div class="ul-kit"><footer class="ul-row ul-line"><small>Folio</small><div class="ul-links"><a href="#Header">Back to top ↑</a></div></footer></div><details class="source"><summary>View code</summary><pre>&lt;Footer credit="Folio"&gt;&lt;a href="#Header"&gt;Back to top ↑&lt;/a&gt;&lt;/Footer&gt;</pre><pre>&lt;div class="ul-kit"&gt;&lt;footer class="ul-row ul-line"&gt;&lt;small&gt;Folio&lt;/small&gt;&lt;div class="ul-links"&gt;&lt;a href="#Header"&gt;Back to top ↑&lt;/a&gt;&lt;/div&gt;&lt;/footer&gt;&lt;/div&gt;</pre></details></div></article></main><script>
 // Optional progressive enhancement for the static examples only.
 (() => {
   document.addEventListener("click", (e) => {
@@ -447,11 +862,10 @@ body{margin:0}main{max-width:1140px;margin:auto;padding:0 5% 6rem}.mast{padding:
       for (const h of th.parentElement.cells)
         h.setAttribute("aria-sort", "none");
       th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-      for (const h of th.parentElement.cells)
-        h.firstElementChild.textContent = h.textContent.replace(
-          /[↕↑↓]$/,
-          h === th ? (asc ? "↑" : "↓") : "↕",
-        );
+      for (const h of th.parentElement.cells) {
+        const mark = h.querySelector("[aria-hidden]");
+        if (mark) mark.textContent = h === th ? (asc ? "↑" : "↓") : "↕";
+      }
       const rows = Array.from(body.rows);
       const value = (row) => row.cells[j].textContent;
       const numeric = rows.every(
@@ -500,6 +914,29 @@ body{margin:0}main{max-width:1140px;margin:auto;padding:0 5% 6rem}.mast{padding:
     box.querySelector("[role=status]").textContent = count + " results";
   });
 })();
+// Slider value, menu outside-click and toast dismissal for the static fragments.
+(() => {
+  document.addEventListener("input", (e) => {
+    const box = e.target.closest(".ul-kit [data-ul-slider]");
+    if (!box) return;
+    const out = box.querySelector("output");
+    out.textContent = e.target.value + (out.dataset.unit || "");
+  });
+  document.addEventListener("click", (e) => {
+    for (const menu of document.querySelectorAll(".ul-kit .ul-menu[open]"))
+      if (!menu.contains(e.target)) menu.open = false;
+    const b = e.target.closest(".ul-kit .ul-toast > button");
+    if (b) b.parentElement.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const menu = e.target.closest?.(".ul-kit .ul-menu[open]");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+})();
 
-const $=s=>document.querySelector(s);function filter(){let count=0;for(const a of document.querySelectorAll('article')){a.hidden=!a.querySelector('.meta').textContent.toLowerCase().includes($('#query').value.toLowerCase().trim())||($('#category').value!=='All'&&a.dataset.group!==$('#category').value);if(!a.hidden)count++}$('#count').textContent=count+' results'}$('#query').oninput=$('#category').onchange=filter;filter();$('#theme').onclick=()=>{const dark=document.body.dataset.theme!=='dark';for(const t of document.querySelectorAll('.ul-kit'))t.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'Light mode':'Dark mode'}
+const $=s=>document.querySelector(s);function filter(){let count=0;for(const a of document.querySelectorAll('article')){a.hidden=!a.querySelector('.meta').textContent.toLowerCase().includes($('#query').value.toLowerCase().trim())||($('#category').value!=='All'&&a.dataset.group!==$('#category').value);if(!a.hidden)count++}$('#count').textContent=count+' results'}$('#query').oninput=$('#category').onchange=filter;filter();$('#preset').onchange=()=>{for(const t of document.querySelectorAll('.ul-kit'))t.dataset.ulTheme=$('#preset').value};$('#theme').onclick=()=>{const dark=document.body.dataset.theme!=='dark';for(const t of document.querySelectorAll('.ul-kit'))t.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'Light mode':'Dark mode'}
 </script></body></html>

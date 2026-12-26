@@ -22,11 +22,10 @@
       for (const h of th.parentElement.cells)
         h.setAttribute("aria-sort", "none");
       th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-      for (const h of th.parentElement.cells)
-        h.firstElementChild.textContent = h.textContent.replace(
-          /[↕↑↓]$/,
-          h === th ? (asc ? "↑" : "↓") : "↕",
-        );
+      for (const h of th.parentElement.cells) {
+        const mark = h.querySelector("[aria-hidden]");
+        if (mark) mark.textContent = h === th ? (asc ? "↑" : "↓") : "↕";
+      }
       const rows = Array.from(body.rows);
       const value = (row) => row.cells[j].textContent;
       const numeric = rows.every(
@@ -73,5 +72,28 @@
       if (!li.hidden) count++;
     }
     box.querySelector("[role=status]").textContent = count + " results";
+  });
+})();
+// Slider value, menu outside-click and toast dismissal for the static fragments.
+(() => {
+  document.addEventListener("input", (e) => {
+    const box = e.target.closest(".ul-kit [data-ul-slider]");
+    if (!box) return;
+    const out = box.querySelector("output");
+    out.textContent = e.target.value + (out.dataset.unit || "");
+  });
+  document.addEventListener("click", (e) => {
+    for (const menu of document.querySelectorAll(".ul-kit .ul-menu[open]"))
+      if (!menu.contains(e.target)) menu.open = false;
+    const b = e.target.closest(".ul-kit .ul-toast > button");
+    if (b) b.parentElement.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const menu = e.target.closest?.(".ul-kit .ul-menu[open]");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
   });
 })();

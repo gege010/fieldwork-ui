@@ -52,7 +52,10 @@ export function DataTable({
                   type="button"
                   onClick={() => set({ i, dir: sort.i === i ? -sort.dir : 1 })}
                 >
-                  {c} {sort.i === i ? (sort.dir === 1 ? "↑" : "↓") : "↕"}
+                  {c}{" "}
+                  <span aria-hidden="true">
+                    {sort.i === i ? (sort.dir === 1 ? "↑" : "↓") : "↕"}
+                  </span>
                 </button>
               </th>
             ))}

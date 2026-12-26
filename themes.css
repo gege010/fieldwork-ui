@@ -1,0 +1,151 @@
+/* Generated from themes.json by build.mjs. Add data-ul-theme="NAME" to .ul-kit. */
+.ul-kit[data-ul-theme="fieldwork"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #1e2329;
+  --ul-muted: #575f66;
+  --ul-line: #d9ddd6;
+  --ul-soft: #f0f2ec;
+  --ul-accent: #8a4a0f;
+  --ul-on: #ffffff;
+  --ul-danger: #b0243a;
+  --ul-border: #7c858b;
+  --ul-radius: 3px;
+  --ul-font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --ul-font-display: Bahnschrift, "DIN Alternate", "DIN 2014", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Arial Narrow", var(--ul-font);
+}
+.ul-kit[data-ul-theme="fieldwork"][data-theme="dark"] {
+  --ul-bg: #171a1d;
+  --ul-ink: #eef0ea;
+  --ul-muted: #b4bab2;
+  --ul-line: #343a3e;
+  --ul-soft: #23282b;
+  --ul-accent: #e3a857;
+  --ul-on: #1b1a17;
+  --ul-danger: #ff9aa3;
+  --ul-border: #868e93;
+}
+.ul-kit[data-ul-theme="ledger"] {
+  --ul-bg: #fcfdfc;
+  --ul-ink: #14201b;
+  --ul-muted: #4f5d56;
+  --ul-line: #d3dcd6;
+  --ul-soft: #edf2ee;
+  --ul-accent: #1d5c43;
+  --ul-on: #ffffff;
+  --ul-danger: #a3262f;
+  --ul-border: #76857d;
+  --ul-radius: 2px;
+  --ul-font: "Segoe UI", "Helvetica Neue", "Liberation Sans", sans-serif;
+  --ul-font-display: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, "Liberation Serif", serif;
+}
+.ul-kit[data-ul-theme="ledger"][data-theme="dark"] {
+  --ul-bg: #111815;
+  --ul-ink: #e8efea;
+  --ul-muted: #a9b8b0;
+  --ul-line: #2f3a35;
+  --ul-soft: #1b2420;
+  --ul-accent: #7fcfa6;
+  --ul-on: #0f1813;
+  --ul-danger: #ff9aa1;
+  --ul-border: #7f9087;
+}
+.ul-kit[data-ul-theme="clinic"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #16202c;
+  --ul-muted: #4e5b6b;
+  --ul-line: #d4dde8;
+  --ul-soft: #eef3f9;
+  --ul-accent: #0b5cad;
+  --ul-on: #ffffff;
+  --ul-danger: #b3261e;
+  --ul-border: #71808f;
+  --ul-radius: 10px;
+  --ul-font: "Atkinson Hyperlegible", Verdana, "DejaVu Sans", sans-serif;
+  --ul-font-display: var(--ul-font);
+}
+.ul-kit[data-ul-theme="clinic"][data-theme="dark"] {
+  --ul-bg: #121821;
+  --ul-ink: #ecf1f7;
+  --ul-muted: #b0bccb;
+  --ul-line: #2e3846;
+  --ul-soft: #1c2430;
+  --ul-accent: #8cc1ff;
+  --ul-on: #0c1522;
+  --ul-danger: #ffb0a8;
+  --ul-border: #8593a4;
+}
+.ul-kit[data-ul-theme="workshop"] {
+  --ul-bg: #f7f7f5;
+  --ul-ink: #1b1c1e;
+  --ul-muted: #55585d;
+  --ul-line: #d6d6d1;
+  --ul-soft: #ececea;
+  --ul-accent: #a83800;
+  --ul-on: #ffffff;
+  --ul-danger: #a8203a;
+  --ul-border: #7a7c80;
+  --ul-radius: 4px;
+  --ul-font: "IBM Plex Sans", "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  --ul-font-display: "IBM Plex Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+}
+.ul-kit[data-ul-theme="workshop"][data-theme="dark"] {
+  --ul-bg: #1a1b1d;
+  --ul-ink: #ededea;
+  --ul-muted: #b2b4b8;
+  --ul-line: #36383b;
+  --ul-soft: #242528;
+  --ul-accent: #ff9a5c;
+  --ul-on: #1a1208;
+  --ul-danger: #ff98a8;
+  --ul-border: #8a8c90;
+}
+.ul-kit[data-ul-theme="playground"] {
+  --ul-bg: #fffdf7;
+  --ul-ink: #1c1d33;
+  --ul-muted: #53556e;
+  --ul-line: #e2dfcf;
+  --ul-soft: #fff4cf;
+  --ul-accent: #2b45c4;
+  --ul-on: #ffffff;
+  --ul-danger: #b42318;
+  --ul-border: #7a7b8c;
+  --ul-radius: 14px;
+  --ul-font: Nunito, "Varela Round", Quicksand, "Trebuchet MS", sans-serif;
+  --ul-font-display: var(--ul-font);
+}
+.ul-kit[data-ul-theme="playground"][data-theme="dark"] {
+  --ul-bg: #16172a;
+  --ul-ink: #f3f1e8;
+  --ul-muted: #bdbccd;
+  --ul-line: #33344d;
+  --ul-soft: #22233a;
+  --ul-accent: #a9b8ff;
+  --ul-on: #12142b;
+  --ul-danger: #ffaaa0;
+  --ul-border: #8b8ca3;
+}
+.ul-kit[data-ul-theme="press"] {
+  --ul-bg: #ffffff;
+  --ul-ink: #211d1e;
+  --ul-muted: #5c5557;
+  --ul-line: #e0dadb;
+  --ul-soft: #f5f1f1;
+  --ul-accent: #9b1c31;
+  --ul-on: #ffffff;
+  --ul-danger: #9b1c31;
+  --ul-border: #857c7e;
+  --ul-radius: 2px;
+  --ul-font: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --ul-font-display: "Gill Sans", "Gill Sans MT", Seravek, Ubuntu, sans-serif;
+}
+.ul-kit[data-ul-theme="press"][data-theme="dark"] {
+  --ul-bg: #1b1819;
+  --ul-ink: #efeaea;
+  --ul-muted: #bcb3b5;
+  --ul-line: #3a3335;
+  --ul-soft: #262123;
+  --ul-accent: #ff9aa9;
+  --ul-on: #1d0d11;
+  --ul-danger: #ff9aa9;
+  --ul-border: #928789;
+}

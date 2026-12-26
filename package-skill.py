@@ -3,7 +3,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 root = Path(__file__).resolve().parent
-files = ['AGENTS.md', 'llms.txt', 'catalog.json', 'examples.json', 'cli.mjs',
+files = ['AGENTS.md', 'llms.txt', 'catalog.json', 'examples.json', 'cli.mjs', 'check.mjs',
+         'guidelines.json', 'themes.json', 'themes.css',
          'html-behavior.js', 'src/style.css', 'src/index.ts', 'dist/index.d.ts']
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'src/components').glob('*.ts*')))
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'html').glob('*.html')))

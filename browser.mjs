@@ -5,7 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
 import { DataTable } from "./dist/index.js";
+const { components } = JSON.parse(readFileSync("catalog.json", "utf8"));
+const inGroup = (g) => components.filter((c) => c.group === g).length;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/google-chrome",
 });
@@ -20,7 +23,10 @@ try {
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto(new URL("index.html", import.meta.url).href);
-    assert.equal(await page.locator("article:visible").count(), 30);
+    assert.equal(
+      await page.locator("article:visible").count(),
+      components.length,
+    );
     assert.equal(await page.locator("svg polyline").count(), 2);
     assert.ok(
       await page.evaluate(
@@ -36,7 +42,10 @@ try {
     assert.ok(!(await page.isVisible("dialog")));
     await page.fill("#query", "");
     await page.selectOption("#category", "Data");
-    assert.equal(await page.locator("article:visible").count(), 6);
+    assert.equal(
+      await page.locator("article:visible").count(),
+      inGroup("Data"),
+    );
     await page.selectOption("#category", "All");
     await page.click("#theme");
     assert.equal(
@@ -56,6 +65,33 @@ try {
       await page.innerText("#DataTable tbody tr:first-child td:last-child"),
       "7",
     );
+    await page.selectOption("#preset", "clinic");
+    assert.equal(
+      await page.locator("#Hero .ul-kit").getAttribute("data-ul-theme"),
+      "clinic",
+    );
+    assert.equal(
+      await page.evaluate(() =>
+        getComputedStyle(document.querySelector("#Button .ul-kit"))
+          .getPropertyValue("--ul-radius")
+          .trim(),
+      ),
+      "10px",
+    );
+    await page.selectOption("#preset", "fieldwork");
+    await page.fill("#Slider input", "30");
+    assert.equal(await page.innerText("#Slider output"), "30 km");
+    await page.click("#Menu summary");
+    assert.ok(await page.isVisible("#Menu .ul-menu ul"));
+    await page.keyboard.press("Escape");
+    assert.ok(!(await page.isVisible("#Menu .ul-menu ul")));
+    await page.click("#Menu summary");
+    await page.click("#Hero h1");
+    assert.ok(!(await page.isVisible("#Menu .ul-menu ul")));
+    await page.click("#Toast button");
+    assert.ok(!(await page.isVisible("#Toast .ul-toast")));
+    await page.click("#SegmentedControl label:last-child");
+    assert.ok(await page.isChecked("#SegmentedControl label:last-child input"));
     console.log("HTML", width, "passed");
   }
   const table = {
