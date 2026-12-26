@@ -4,6 +4,16 @@
 
 [Gallery](#browse-the-gallery) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai) · [React](#react) · [HTML](#html) · [CLI](#cli)
 
+Fieldwork is the kit's name. The install identifiers below keep their original spelling so existing commands keep working:
+
+| Where | Identifier |
+| --- | --- |
+| npm package | `@gege010/ui-lib` |
+| GitHub repository | `gege010/ui-lib` |
+| Plugin marketplace (Codex and Claude Code) | `gege010-ui` |
+| Plugin | `fieldwork` |
+| Agent skill | `ui-lib` |
+
 ![Fieldwork sample report: a two-week request trend in light mode and a channel breakdown with a switch and export button in dark mode.](docs/images/fieldwork.png)
 
 ## Browse the gallery
@@ -82,7 +92,7 @@ export function Report({series, refresh}: {series: {label:string; value:number}[
 }
 ```
 
-Import the stylesheet once. Remove `data-theme="dark"` for light mode. Override `--ul-accent`, `--ul-on`, `--ul-radius`, `--ul-gap` and `--ul-font` on `.ul-kit` to match your design. Check contrast in both themes.
+Import the stylesheet once. Remove `data-theme="dark"` for light mode. Override `--ul-accent`, `--ul-on`, `--ul-radius`, `--ul-gap`, `--ul-font` (body text) and `--ul-font-display` (headings, buttons and figures) on `.ul-kit` to match your design. The default theme uses only fonts already on the device. Check contrast in both themes.
 
 <details>
 <summary>React compatibility and data requirements</summary>
@@ -132,9 +142,9 @@ Use Node 22, npm, Python 3 and Chrome. Set `CHROME` if the executable is outside
 npm ci
 npm test
 npm run browser
-python3 package-skill.py
+python3 package-skill.py   # optional: builds ui-lib.zip locally
 ```
 
-`npm test` rebuilds the package, fragments, gallery and catalog. Review changes to [examples.json](examples.json) before building: the build runs its JSX. Browser tests cover layout, sorting, keyboard tabs, filtering, dialogs and themes in Chrome. They do not certify accessibility or cross-browser support.
+Each component lives in `src/components/<Name>.tsx` and is exported from `src/index.ts`. `npm test` type-checks the sources, bundles them into `dist/index.js` and a single `dist/index.d.ts`, rebuilds the fragments, gallery and catalog, and checks theme contrast. Commit the regenerated `dist`, `html`, `index.html` and `catalog.json`: the plugin, CLI, gallery and git-tag installs use them without a build, and CI fails if they are out of date. `ui-lib.zip` is not committed. Pushing a `v*` tag runs the tests and attaches a fresh `ui-lib.zip` to the GitHub release. Review changes to [examples.json](examples.json) before building: the build runs its JSX. Browser tests cover layout, sorting, keyboard tabs, filtering, dialogs and themes in Chrome. They do not certify accessibility or cross-browser support.
 
 [Agent instructions](AGENTS.md) · [CLI reference](llms.txt) · [Catalog](catalog.json) · [Releases](https://github.com/gege010/ui-lib/releases)
