@@ -5,10 +5,10 @@
     "target": "ES2022",
     "jsx": "react-jsx",
     "declaration": true,
-    "outDir": "dist",
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "build/types",
     "skipLibCheck": true
   },
-  "include": [
-    "src/*.tsx"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

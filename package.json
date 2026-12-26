@@ -18,7 +18,7 @@
     "react": ">=18.3 <20"
   },
   "scripts": {
-    "build": "tsc && node build.mjs",
+    "build": "tsc && node bundle.mjs && node build.mjs",
     "test": "npm run build && node --test test.mjs",
     "browser": "node browser.mjs"
   },

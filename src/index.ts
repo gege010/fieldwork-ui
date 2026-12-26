@@ -1,0 +1,32 @@
+// Public entry point. One component per file in ./components; keep this list
+// in the same order as examples.json so the bundled types read top to bottom.
+export { Button } from "./components/Button.js";
+export { Field } from "./components/Field.js";
+export { Textarea } from "./components/Textarea.js";
+export { Select } from "./components/Select.js";
+export { Checkbox } from "./components/Checkbox.js";
+export { Switch } from "./components/Switch.js";
+export { RadioGroup } from "./components/RadioGroup.js";
+export { Badge } from "./components/Badge.js";
+export { Alert } from "./components/Alert.js";
+export { EmptyState } from "./components/EmptyState.js";
+export { Avatar } from "./components/Avatar.js";
+export { Progress } from "./components/Progress.js";
+export { Accordion } from "./components/Accordion.js";
+export { Dialog } from "./components/Dialog.js";
+export { Tabs } from "./components/Tabs.js";
+export { Breadcrumbs } from "./components/Breadcrumbs.js";
+export { Metric } from "./components/Metric.js";
+export { TrendChart } from "./components/TrendChart.js";
+export { BarList } from "./components/BarList.js";
+export { DataTable } from "./components/DataTable.js";
+export { Analytics } from "./components/Analytics.js";
+export { Header } from "./components/Header.js";
+export { Hero } from "./components/Hero.js";
+export { FeatureList } from "./components/FeatureList.js";
+export { Pricing } from "./components/Pricing.js";
+export { Quote } from "./components/Quote.js";
+export { CallToAction } from "./components/CallToAction.js";
+export { Footer } from "./components/Footer.js";
+export { Timeline } from "./components/Timeline.js";
+export { SearchList } from "./components/SearchList.js";

@@ -3,6 +3,10 @@ type Children = {
     children: Node;
 };
 type Tone = "neutral" | "positive" | "negative";
+type Datum = {
+    label: string;
+    value: number;
+};
 export declare function Button({ variant, busy, disabled, children, className, ...props }: Props<"button"> & {
     variant?: "primary" | "secondary" | "danger" | "quiet";
     busy?: boolean;
@@ -69,10 +73,6 @@ export declare function Breadcrumbs({ items, label, }: {
     }[];
     label?: string;
 }): import("react").JSX.Element;
-type Datum = {
-    label: string;
-    value: number;
-};
 export declare function Metric({ label, value, detail, }: {
     label: string;
     value: Node;
