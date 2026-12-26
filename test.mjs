@@ -109,3 +109,67 @@ test("Claude and Codex ship one portable skill and matching versions", () => {
     /\$ui-lib/,
   );
 });
+test("theme tokens keep WCAG AA contrast in light and dark", () => {
+  const css = readFileSync("src/style.css", "utf8");
+  const tokens = (selector) => {
+    const block = css.slice(css.indexOf(selector + " {"));
+    return Object.fromEntries(
+      [
+        ...block
+          .slice(0, block.indexOf("}"))
+          .matchAll(/--ul-(\w+):\s*(#[0-9a-f]{3,6})/gi),
+      ].map(([, k, v]) => [
+        k,
+        v.length === 4 ? "#" + [...v.slice(1)].map((c) => c + c).join("") : v,
+      ]),
+    );
+  };
+  const light = tokens(".ul-kit");
+  const dark = { ...light, ...tokens('.ul-kit[data-theme="dark"]') };
+  const lum = (hex) =>
+    [16, 8, 0]
+      .map((s) => ((parseInt(hex.slice(1), 16) >> s) & 255) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  for (const [name, t] of Object.entries({ light, dark })) {
+    for (const [fg, bg, min] of [
+      ["ink", "bg", 4.5],
+      ["ink", "soft", 4.5],
+      ["muted", "bg", 4.5],
+      ["muted", "soft", 4.5],
+      ["accent", "bg", 4.5],
+      ["accent", "soft", 4.5],
+      ["on", "accent", 4.5],
+      ["danger", "bg", 4.5],
+      ["danger", "soft", 4.5],
+      ["on", "danger", 4.5],
+      ["border", "bg", 3],
+      ["accent", "bg", 3],
+    ]) {
+      assert.ok(
+        ratio(t[fg], t[bg]) >= min,
+        `${name}: ${fg} on ${bg} is ${ratio(t[fg], t[bg]).toFixed(2)}:1`,
+      );
+    }
+  }
+});
+test("user-facing labels use the one display name", () => {
+  const load = (p) => JSON.parse(readFileSync(p, "utf8"));
+  assert.equal(
+    load("plugin.json").extensions["com.openai"].interface.displayName,
+    "Fieldwork",
+  );
+  assert.equal(
+    load(".agents/plugins/marketplace.json").interface.displayName,
+    "Fieldwork",
+  );
+  assert.match(
+    readFileSync("skills/ui-lib/agents/openai.yaml", "utf8"),
+    /display_name: "Fieldwork"/,
+  );
+  assert.match(readFileSync("README.md", "utf8"), /^# Fieldwork\n/);
+});

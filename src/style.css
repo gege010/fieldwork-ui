@@ -1,16 +1,19 @@
 .ul-kit {
+  /* Field-notebook palette: map ink on white, lichen grey, contour umber. */
   --ul-bg: #fff;
-  --ul-ink: #182326;
-  --ul-muted: #526168;
-  --ul-line: #d6dfe1;
-  --ul-soft: #eff4f5;
-  --ul-accent: #006556;
+  --ul-ink: #1e2329;
+  --ul-muted: #575f66;
+  --ul-line: #d9ddd6;
+  --ul-soft: #f0f2ec;
+  --ul-accent: #8a4a0f;
   --ul-on: #fff;
-  --ul-danger: #af273c;
-  --ul-border: #78868c;
-  --ul-radius: 7px;
+  --ul-danger: #b0243a;
+  --ul-border: #7c858b;
+  --ul-radius: 3px;
   --ul-gap: 1rem;
-  --ul-font: system-ui, sans-serif;
+  /* Humanist text, instrument-style (DIN-like) figures and headings. Local fonts only. */
+  --ul-font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --ul-font-display: Bahnschrift, "DIN Alternate", "DIN 2014", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Arial Narrow", var(--ul-font);
   color-scheme: light;
   background: var(--ul-bg);
   color: var(--ul-ink);
@@ -20,15 +23,15 @@
   font-variant-numeric: tabular-nums;
 }
 .ul-kit[data-theme="dark"] {
-  --ul-bg: #121a1c;
-  --ul-ink: #f0f5f5;
-  --ul-muted: #b3c4c9;
-  --ul-soft: #223034;
-  --ul-line: #36464b;
-  --ul-accent: #7ce5c8;
-  --ul-on: #111b1b;
+  --ul-bg: #171a1d;
+  --ul-ink: #eef0ea;
+  --ul-muted: #b4bab2;
+  --ul-soft: #23282b;
+  --ul-line: #343a3e;
+  --ul-accent: #e3a857;
+  --ul-on: #1b1a17;
   --ul-danger: #ff9aa3;
-  --ul-border: #879ca2;
+  --ul-border: #868e93;
   color-scheme: dark;
 }
 .ul-kit * {
@@ -67,8 +70,10 @@
   color: var(--ul-on);
   border-radius: var(--ul-radius);
   border: 1px solid transparent;
-  font-size: 0.93rem;
+  font-family: var(--ul-font-display);
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .ul-button[data-variant="danger"] {
   background: var(--ul-danger);
@@ -175,10 +180,15 @@
   font-size: 0.85rem;
   font-weight: 600;
 }
+.ul-badge {
+  border: 1px solid var(--ul-line);
+}
 .ul-avatar {
   width: 3rem;
   height: 3rem;
   border-radius: 50%;
+  font-family: var(--ul-font-display);
+  letter-spacing: 0.04em;
 }
 .ul-alert,
 .ul-empty {
@@ -186,10 +196,16 @@
   border-inline-start: 3px solid currentColor;
   background: var(--ul-soft);
 }
+/* Empty results read like unsurveyed ground on a map: hatched, not blank. */
 .ul-empty {
   text-align: center;
   border: 1px dashed var(--ul-border);
   padding: 2rem;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ul-bg) 0 7px,
+    var(--ul-soft) 7px 9px
+  );
 }
 .ul-fold {
   border-bottom: 1px solid var(--ul-line);
@@ -232,11 +248,17 @@
   background: none;
   border: none;
   padding: 0.7rem 0;
+  font-family: var(--ul-font-display);
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ul-muted);
 }
+.ul-tabs button {
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
 .ul-tabs [aria-selected="true"] {
-  border-bottom: 2px solid currentColor;
+  border-bottom-color: currentColor;
   color: var(--ul-accent);
 }
 .ul-panel,
@@ -245,6 +267,8 @@
 }
 .ul-crumb a + a:before {
   content: "/";
+  display: inline-block;
+  text-decoration: none;
   margin-right: 1em;
   color: var(--ul-muted);
 }
@@ -259,10 +283,12 @@
 }
 .ul-metric strong {
   display: block;
-  font-size: 2.45rem;
-  letter-spacing: -0.045em;
+  font-family: var(--ul-font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ul-ink);
-  line-height: 1.3;
+  line-height: 1.2;
 }
 .ul-chart svg {
   display: block;
@@ -301,10 +327,12 @@
   padding: clamp(1rem, 6vw, 5rem) 0;
 }
 .ul-hero h1 {
+  font-family: var(--ul-font-display);
   font-size: clamp(2.35rem, 6vw, 5rem);
+  font-weight: 600;
   max-width: 18ch;
   line-height: 1.03;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
   margin: 0;
   text-wrap: balance;
 }
@@ -330,8 +358,19 @@
 .ul-plan,
 .ul-cta {
   padding: 1.5rem;
-  background: var(--ul-soft);
   border-radius: var(--ul-radius);
+}
+.ul-plan {
+  border: 1px solid var(--ul-border);
+}
+.ul-cta {
+  background: var(--ul-soft);
+}
+.ul-cta h2,
+.ul-modal h2 {
+  font-family: var(--ul-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .ul-plan ul {
   padding-inline-start: 1.2em;
@@ -341,18 +380,34 @@
   margin: 0;
 }
 .ul-quote blockquote {
-  font:
-    1.8rem/1.3 Georgia,
-    serif;
+  font-size: 1.7rem;
+  line-height: 1.3;
   margin-bottom: 1rem;
+  max-width: 34ch;
 }
 .ul-timeline {
   list-style: none;
   border-inline-start: 2px solid var(--ul-line);
   padding-inline-start: 1rem;
 }
+/* Each event is a survey station: a small triangle set on the line. */
+.ul-timeline li {
+  position: relative;
+}
+.ul-timeline li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1rem - 6px);
+  top: 0.35em;
+  width: 10px;
+  height: 9px;
+  background: var(--ul-accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
 .ul-timeline small {
   display: block;
+  font-family: var(--ul-font-display);
+  letter-spacing: 0.02em;
 }
 .ul-timeline li + li {
   margin-top: 1rem;
@@ -360,5 +415,8 @@
 @media (forced-colors: active) {
   .ul-check [role="switch"] {
     appearance: auto;
+  }
+  .ul-timeline li::before {
+    background: CanvasText;
   }
 }
