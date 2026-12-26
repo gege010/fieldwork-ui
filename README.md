@@ -1,8 +1,37 @@
-# Fieldwork · ui-lib
+# Fieldwork
 
-A small, source-owned interface kit for applications, data views and product pages. **30 local React components with TypeScript declarations and HTML examples**. No Tailwind, API key, MCP server or CSS reset required. Open `index.html` directly for a searchable offline gallery with both themes and example code. Data and copy there are fixtures.
+30 React components with TypeScript types and matching HTML examples. Browse them offline, copy a snippet, or let Codex and Claude find the right component for your project.
 
-## Codex
+[Gallery](#browse-the-gallery) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai) · [React](#react) · [HTML](#html) · [CLI](#cli)
+
+![Fieldwork sample report: a two-week request trend in light mode and a channel breakdown with a switch and export button in dark mode.](docs/images/fieldwork.png)
+
+## Browse the gallery
+
+[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.2.0.zip), unzip it and open `index.html` in your browser. Search by task, switch themes and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
+
+| Collection | Components |
+| --- | --- |
+| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [BarList](html/BarList.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html) |
+| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html) |
+| Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Accordion](html/Accordion.html) |
+| Feedback | [Avatar](html/Avatar.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html) |
+| Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html) |
+
+<details>
+<summary>Preview the gallery: find an email field and inspect its code</summary>
+
+![Gallery filtered to text controls, with the JSX and HTML for a work email field expanded.](docs/images/gallery.png)
+
+</details>
+
+## Use with an agent
+
+The [shared skill](skills/ui-lib/SKILL.md) helps agents choose components that fit your existing styles. The plugins need no MCP server or separate API key. They do **not** install the React package in your app.
+
+### Codex
+
+Run in your terminal:
 
 ```sh
 codex plugin marketplace add gege010/ui-lib
@@ -10,13 +39,13 @@ codex plugin add fieldwork@gege010-ui
 codex plugin list --marketplace gege010-ui --json
 ```
 
-In a new Codex session select the `ui-lib` skill from the `$` picker. Example: `$ui-lib Add a sortable orders table using existing tokens. Verify negative totals, empty results and mobile layout.` No MCP server, hooks or API key required by the plugin. This is a repository marketplace, not a listing in the public plugin directory.
+Start a new session and select `ui-lib` from the `$` picker. Try:
 
-## Agent compatibility
+```text
+$ui-lib Add a sortable orders table. Check negative totals, empty results and mobile layout.
+```
 
-Codex and Claude Code use one portable `skills/ui-lib/SKILL.md`. Project goals and observable acceptance checks take precedence over example styling. This follows [GPT-6.3 Astra guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) on avoiding broad design rules. [Opus 5.6 guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) distinguishes API prompts from Claude Code. This kit does not override host prompts, model choice, effort, caching or reasoning settings. Compatibility is tested at the plugin and component level, not a model quality benchmark.
-
-## Claude Code
+### Claude Code
 
 Run these commands inside Claude Code, then start a fresh session or reload plugins:
 
@@ -25,15 +54,17 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 /plugin install fieldwork@gege010-ui
 ```
 
-Invoke `/fieldwork:ui-lib Build a responsive weekly report with an accessible table.` The plugin includes an offline skill, not a server. No hooks or API keys. When developing this repository directly, `.claude/CLAUDE.md` imports the local agent guide. The plugin does not install React in your app.
+```text
+/fieldwork:ui-lib Build a weekly report with a trend chart and a sortable table.
+```
 
-## Claude.ai
+### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.2.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required. Rebuild with `python3 package-skill.py` after `npm test`.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.2.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
-## React installation
+## Use in your app
 
-In a React app:
+### React
 
 ```sh
 npm install git+https://github.com/gege010/ui-lib.git#v1.2.0
@@ -51,12 +82,36 @@ export function Report({series, refresh}: {series: {label:string; value:number}[
 }
 ```
 
-ESM. Use a client boundary for callbacks in server-component frameworks; import CSS once in your app entry. React 19 tested; React 18.3 is a peer target. Override `--ul-accent`, `--ul-on`, `--ul-radius`, `--ul-gap`, `--ul-font` on your scope and check contrast in both themes. Pass trusted destinations only. Supply ordered, equally spaced finite observations for trend charts, nonnegative values for bars and matching row widths for tables. Tables sort client-side; not virtualized. Localize built-in English fallback strings in source as needed.
+Import the stylesheet once. Remove `data-theme="dark"` for light mode. Override `--ul-accent`, `--ul-on`, `--ul-radius`, `--ul-gap` and `--ul-font` on `.ul-kit` to match your design. Check contrast in both themes.
 
-## Agent workflow
+<details>
+<summary>React compatibility and data requirements</summary>
+
+- ESM, tested with React 19. React 18.3 is a peer target. Keep callbacks inside a client boundary in server-component frameworks.
+- Use equally spaced, ordered, finite observations for trends and nonnegative values for bars. Match row widths to table headers. Tables sort in the browser without virtualization.
+- Use trusted link destinations. Edit English fallback strings in source if needed. See the [type declarations](dist/index.d.ts) for all props.
+
+</details>
+
+### HTML
+
+Copy [style.css](src/style.css) and a [fragment](html/) into your site. For dialogs, tabs, sortable tables and search, load [html-behavior.js](html-behavior.js) once. Skip this script on React components.
+
+```html
+<link rel="stylesheet" href="./style.css">
+<div class="ul-kit">
+  <button class="ul-button" type="submit">Save changes</button>
+</div>
+```
+
+Wire actions to your app. When repeating fragments, update IDs and their ARIA references. Give each radio group its own `name`.
+
+### CLI
+
+With Node 22, run the CLI in a clone without installing dependencies:
 
 ```sh
-gh repo clone gege010/ui-lib
+git clone https://github.com/gege010/ui-lib.git
 cd ui-lib
 node cli.mjs search analytics
 node cli.mjs show Dialog
@@ -65,30 +120,21 @@ node cli.mjs refs tremor chart
 node cli.mjs refs tailark hero
 ```
 
-No install for the CLI in a clone. Inside a consuming app use `./node_modules/.bin/ui-lib` instead of `node cli.mjs`. See [AGENTS.md](AGENTS.md), [llms.txt](llms.txt), [skill](skills/ui-lib/SKILL.md) and [types](dist/index.d.ts). No credentials belong in prompts.
+In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-**HTML:** copy `src/style.css` and a fragment from `html/`. Include `html-behavior.js` once for dialog, tabs, table sorting and search. No React needed. Regenerate unique IDs and corresponding ARIA references when repeating the same snippet. For repeated static `RadioGroup` fragments, give each group a unique `name` shared by all radios within that group. Fragments are sample markup, not data bindings. Do not load this script over React.
-
-## Composition guide
-
-| Task | Local building blocks | Optional external source |
-|---|---|---|
-| Settings | Field, Switch, Select, Dialog, Alert | [Coss UI](https://coss.com/ui) |
-| Product page | Header, Hero, FeatureList, Pricing, Accordion, Footer | [Tailark OSS](https://tailark.com/docs/quick-setup) |
-| Analysis | Analytics, Metric, TrendChart, DataTable, BarList | [Tremor](https://www.tremor.so/docs/getting-started/installation) |
-| Custom application | Tabs, Breadcrumbs, SearchList, EmptyState | [shadcn/ui](https://ui.shadcn.com/docs/components) |
-| Static sites | HTML fragments and native controls | [Basecoat](https://basecoatui.com/) |
-
-`references.json` indexes 388 external entries: Coss 56, Tailark OSS 160, Tremor 40, shadcn 66 and Basecoat 66. These are discovery links, not redistributed implementations. Some docs cover multiple variants. Artifact URLs may point to a different variant (shadcn new-york-v4 vs Base docs), need extra files or change upstream. Check source, license and compatibility before reuse. No upstream code or paid assets are bundled. No external item is needed to run this kit.
+`search`, `show` and `html` use the 30 local components. `refs` searches **388 external references**: [Tailark OSS](https://tailark.com/docs/quick-setup) (160), [shadcn/ui](https://ui.shadcn.com/docs/components) (66), [Basecoat](https://basecoatui.com/) (66), [Coss UI](https://coss.com/ui) (56) and [Tremor](https://www.tremor.so/docs/getting-started/installation) (40). These are links, not bundled components. Check each source's license, variant and dependencies before use.
 
 ## Development
 
-Node 22, npm and Chrome (`CHROME=/path/to/chrome` if not `/usr/bin/google-chrome`).
+Use Node 22, npm, Python 3 and Chrome. Set `CHROME` if the executable is outside `/usr/bin/google-chrome`.
 
 ```sh
 npm ci
 npm test
 npm run browser
+python3 package-skill.py
 ```
 
-Tests build the ESM package, HTML fragments, offline gallery and catalog. Chrome smoke tests cover responsive layout, sorting, keyboard tabs, filtering, dialogs and theme switching. Not a full accessibility or cross-browser certification. Source maintained in `src/`; registry metadata and trusted JSX examples are build inputs. Public GitHub source; the npm private flag prevents accidental publishing. External licenses are separate.
+`npm test` rebuilds the package, fragments, gallery and catalog. Review changes to [examples.json](examples.json) before building: the build runs its JSX. Browser tests cover layout, sorting, keyboard tabs, filtering, dialogs and themes in Chrome. They do not certify accessibility or cross-browser support.
+
+[Agent instructions](AGENTS.md) · [CLI reference](llms.txt) · [Catalog](catalog.json) · [Releases](https://github.com/gege010/ui-lib/releases)
