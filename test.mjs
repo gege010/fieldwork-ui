@@ -52,7 +52,7 @@ test("chart handles flat, empty and negative values", async () => {
 test("all entries have searchable examples and offline HTML", () => {
   assert.ok(existsSync("catalog.json"));
   const cat = JSON.parse(readFileSync("catalog.json"));
-  assert.equal(new Set(cat.references.map((x) => x.source)).size, 5);
+  assert.equal(new Set(cat.references.map((x) => x.source)).size, 8);
   assert.ok(cat.components.length >= 30);
   for (const c of cat.components) {
     assert.ok(c.example.includes("<" + c.name));

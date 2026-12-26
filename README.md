@@ -36,7 +36,7 @@
 
 ## Themes
 
-Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark (a test enforces it).
+Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark. Two tests enforce it: one checks the token pairs, and one renders every component in all six presets and both modes in Chrome and measures the text it actually draws.
 
 ![The six presets side by side, alternating light and dark: fieldwork, ledger, clinic, workshop, playground and press, each with a figure, a primary button and a status badge.](docs/images/themes.png)
 
@@ -172,7 +172,20 @@ node cli.mjs check html/
 
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-`search`, `show` and `html` use the 38 local components. `refs` searches **388 external references**: [Tailark OSS](https://tailark.com/docs/quick-setup) (160), [shadcn/ui](https://ui.shadcn.com/docs/components) (66), [Basecoat](https://basecoatui.com/) (66), [Coss UI](https://coss.com/ui) (56) and [Tremor](https://www.tremor.so/docs/getting-started/installation) (40). These are links, not bundled components. Check each source's license, variant and dependencies before use.
+`search`, `show` and `html` use the 38 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+
+| Source | Entries | Best for | License |
+| --- | --- | --- | --- |
+| [Tailark OSS](https://tailark.com/docs/quick-setup) | 160 | Marketing sections | See source |
+| [shadcn/ui](https://ui.shadcn.com/docs/components) | 66 | React and Tailwind app parts | See source |
+| [Basecoat](https://basecoatui.com/) | 66 | shadcn-style parts without React | See source |
+| [Coss UI](https://coss.com/ui) | 56 | Base UI based app parts | See source |
+| [Tremor](https://www.tremor.so/docs/getting-started/installation) | 40 | Charts and dashboards | See source |
+| [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) | 30 | Keyboard and focus behaviour for complex widgets | MIT |
+| [GOV.UK Design System](https://design-system.service.gov.uk/components/) | 37 | Forms, errors and plain-language patterns tested with users | MIT code, OGL content |
+| [U.S. Web Design System](https://designsystem.digital.gov/components/overview/) | 47 | Accessible public-service components | CC0 code |
+
+Fieldwork borrows ideas, not code, from these: the step and summary-list patterns echo GOV.UK and USWDS, the segmented control follows the radio-group semantics Radix documents, and the error-summary rule comes from GOV.UK.
 
 ## Names
 
