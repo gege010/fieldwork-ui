@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Committed build output is current
+        run: |
+          git diff --exit-code -- dist html index.html catalog.json || {
+            echo "::error::Run npm test and commit dist, html, index.html and catalog.json"
+            exit 1
+          }
+      - run: npm run browser
+        env:
+          CHROME: /usr/bin/google-chrome
+      - run: python3 package-skill.py

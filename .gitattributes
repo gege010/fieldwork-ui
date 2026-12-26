@@ -1,0 +1,6 @@
+# Build output kept in git so the plugin, CLI, gallery and git-tag installs work
+# without a build step. Collapsed in GitHub diffs; regenerate with npm test.
+dist/** linguist-generated=true
+html/** linguist-generated=true
+index.html linguist-generated=true
+catalog.json linguist-generated=true
