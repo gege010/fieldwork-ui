@@ -1,0 +1,17 @@
+{
+  "name": "fieldwork",
+  "version": "1.1.0",
+  "description": "Build and review React and HTML interfaces with Fieldwork components and an offline catalog.",
+  "author": {
+    "name": "gege010"
+  },
+  "homepage": "https://github.com/gege010/ui-lib",
+  "repository": "https://github.com/gege010/ui-lib",
+  "keywords": [
+    "ui",
+    "design",
+    "react",
+    "html",
+    "components"
+  ]
+}

@@ -2,12 +2,27 @@
 
 A small, source-owned interface kit for applications, data views and product pages. **30 local React components with TypeScript declarations and HTML examples**. No Tailwind, API key, MCP server or CSS reset required. Open `index.html` directly for a searchable offline gallery with both themes and example code. Data and copy there are fixtures.
 
-## Use from a private GitHub account
+## Claude Code
 
-With existing repository access and Git authentication, in a React app:
+Run these commands inside Claude Code, then start a fresh session or reload plugins:
+
+```text
+/plugin marketplace add gege010/ui-lib
+/plugin install fieldwork@gege010-ui
+```
+
+Invoke `/fieldwork:ui-lib Build a responsive weekly report with an accessible table.` The plugin includes an offline skill, not a server. No hooks or API keys. When developing this repository directly, `.claude/CLAUDE.md` imports the local agent guide. The plugin does not install React in your app.
+
+## Claude.ai
+
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.1.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required. Rebuild with `python3 package-skill.py` after `npm test`.
+
+## React installation
+
+In a React app:
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.0.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.1.0
 ```
 
 ```tsx
@@ -36,7 +51,7 @@ node cli.mjs refs tremor chart
 node cli.mjs refs tailark hero
 ```
 
-No install for the CLI in a clone. Inside a consuming app use `./node_modules/.bin/ui-lib` instead of `node cli.mjs`. See [AGENTS.md](AGENTS.md), [llms.txt](llms.txt), [skill](skills/ui-lib/SKILL.md) and [types](dist/index.d.ts). Agents need permission to clone this private repository. No credentials belong in prompts.
+No install for the CLI in a clone. Inside a consuming app use `./node_modules/.bin/ui-lib` instead of `node cli.mjs`. See [AGENTS.md](AGENTS.md), [llms.txt](llms.txt), [skill](skills/ui-lib/SKILL.md) and [types](dist/index.d.ts). No credentials belong in prompts.
 
 **HTML:** copy `src/style.css` and a fragment from `html/`. Include `html-behavior.js` once for dialog, tabs, table sorting and search. No React needed. Regenerate unique IDs and corresponding ARIA references when repeating the same snippet. For repeated static `RadioGroup` fragments, give each group a unique `name` shared by all radios within that group. Fragments are sample markup, not data bindings. Do not load this script over React.
 
@@ -62,4 +77,4 @@ npm test
 npm run browser
 ```
 
-Tests build the ESM package, HTML fragments, offline gallery and catalog. Chrome smoke tests cover responsive layout, sorting, keyboard tabs, filtering, dialogs and theme switching. Not a full accessibility or cross-browser certification. Source maintained in `src/`; registry metadata and trusted JSX examples are build inputs. Repository is private; external licenses are separate.
+Tests build the ESM package, HTML fragments, offline gallery and catalog. Chrome smoke tests cover responsive layout, sorting, keyboard tabs, filtering, dialogs and theme switching. Not a full accessibility or cross-browser certification. Source maintained in `src/`; registry metadata and trusted JSX examples are build inputs. Public GitHub source; the npm private flag prevents accidental publishing. External licenses are separate.

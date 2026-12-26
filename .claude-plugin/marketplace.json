@@ -1,0 +1,14 @@
+{
+  "name": "gege010-ui",
+  "metadata": {"description": "Fieldwork UI design tools by gege010"},
+  "owner": {
+    "name": "gege010"
+  },
+  "plugins": [
+    {
+      "name": "fieldwork",
+      "source": "./",
+      "description": "Build and review React and HTML interfaces with Fieldwork components and an offline catalog."
+    }
+  ]
+}
