@@ -7,9 +7,6 @@ files = ['AGENTS.md', 'llms.txt', 'catalog.json', 'examples.json', 'cli.mjs',
          'html-behavior.js', 'src/style.css', 'src/index.tsx', 'dist/index.d.ts']
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'html').glob('*.html')))
 skill = (root/'skills/ui-lib/SKILL.md').read_text()
-start = skill.index('Use the plugin root')
-end = skill.index('Use the smallest keyword', start)
-skill = skill[:start] + 'Use the directory containing SKILL.md as the kit root. Run `node cli.mjs search <keyword>` from it if available. ' + skill[end:]
 archive = root/'ui-lib.zip'
 with ZipFile(archive, 'w') as z:
     for name in ['SKILL.md', *files]:

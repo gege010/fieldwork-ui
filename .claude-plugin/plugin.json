@@ -1,6 +1,6 @@
 {
   "name": "fieldwork",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Build and review React and HTML interfaces with Fieldwork components and an offline catalog.",
   "author": {
     "name": "gege010"

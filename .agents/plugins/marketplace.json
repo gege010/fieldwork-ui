@@ -1,0 +1,20 @@
+{
+  "name": "gege010-ui",
+  "interface": {
+    "displayName": "Fieldwork UI"
+  },
+  "plugins": [
+    {
+      "name": "fieldwork",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

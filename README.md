@@ -2,6 +2,20 @@
 
 A small, source-owned interface kit for applications, data views and product pages. **30 local React components with TypeScript declarations and HTML examples**. No Tailwind, API key, MCP server or CSS reset required. Open `index.html` directly for a searchable offline gallery with both themes and example code. Data and copy there are fixtures.
 
+## Codex
+
+```sh
+codex plugin marketplace add gege010/ui-lib
+codex plugin add fieldwork@gege010-ui
+codex plugin list --marketplace gege010-ui --json
+```
+
+In a new Codex session select the `ui-lib` skill from the `$` picker. Example: `$ui-lib Add a sortable orders table using existing tokens. Verify negative totals, empty results and mobile layout.` No MCP server, hooks or API key required by the plugin. This is a repository marketplace, not a listing in the public plugin directory.
+
+## Agent compatibility
+
+Codex and Claude Code use one portable `skills/ui-lib/SKILL.md`. Project goals and observable acceptance checks take precedence over example styling. This follows [GPT-6.3 Astra guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) on avoiding broad design rules. [Opus 5.6 guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) distinguishes API prompts from Claude Code. This kit does not override host prompts, model choice, effort, caching or reasoning settings. Compatibility is tested at the plugin and component level, not a model quality benchmark.
+
 ## Claude Code
 
 Run these commands inside Claude Code, then start a fresh session or reload plugins:
@@ -15,14 +29,14 @@ Invoke `/fieldwork:ui-lib Build a responsive weekly report with an accessible ta
 
 ## Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.1.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required. Rebuild with `python3 package-skill.py` after `npm test`.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.2.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required. Rebuild with `python3 package-skill.py` after `npm test`.
 
 ## React installation
 
 In a React app:
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.1.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.2.0
 ```
 
 ```tsx

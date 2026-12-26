@@ -90,3 +90,22 @@ test("source discovery returns official artifacts, never executes them", () => {
     );
   }
 });
+test("Claude and Codex ship one portable skill and matching versions", () => {
+  const load = (p) => JSON.parse(readFileSync(p, "utf8"));
+  const pkg = load("package.json");
+  const plugin = load("plugin.json");
+  for (const dir of [".claude-plugin", ".agents/plugins"]) {
+    const market = load(dir + "/marketplace.json");
+    assert.equal(market.name, "gege010-ui");
+    assert.equal(market.plugins[0].name, plugin.name);
+  }
+  assert.equal(plugin.version, pkg.version);
+  assert.equal(plugin.version, load(".claude-plugin/plugin.json").version);
+  const skill = readFileSync("skills/ui-lib/SKILL.md", "utf8");
+  assert.doesNotMatch(skill, /CLAUDE_PLUGIN_ROOT|CODEX_HOME/);
+  assert.match(skill, /name: ui-lib/);
+  assert.match(
+    readFileSync("skills/ui-lib/agents/openai.yaml", "utf8"),
+    /\$ui-lib/,
+  );
+});

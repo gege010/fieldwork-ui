@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fieldwork",
+  "version": "1.2.0",
+  "description": "Build and review React and HTML interfaces with Fieldwork components and an offline catalog.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fieldwork UI",
+        "shortDescription": "Build accessible React and HTML interfaces from local recipes.",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

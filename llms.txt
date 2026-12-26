@@ -1,8 +1,8 @@
 # @gege010/ui-lib — Fieldwork
-Read AGENTS.md for design rules. Node 22+, offline JSON CLI, no service or keys.
+Node 22+, offline JSON CLI, no service or keys.
 - node cli.mjs search [term] — built-in React/HTML examples. Try analytics, controls, marketing, feedback, navigation.
 - node cli.mjs show TrendChart — one JSX recipe. Import its named export and @gege010/ui-lib/style.css; wrap in .ul-kit.
 - node cli.mjs html Accordion — static fragment; use src/style.css and optional html-behavior.js once.
 - node cli.mjs refs tailark hero — external only. Other providers: coss, tremor, shadcn, basecoat. URL is documentation; optional artifact is a candidate source, not audited or installed.
 - catalog.json — components[{name,group,when,example}], references[{source,name,url,artifact?}]. dist/index.d.ts — exact TypeScript contract.
-- README.md — integration and limitations. index.html — offline gallery.
+- In the full repository: README.md — integration and limitations. index.html — offline gallery.
