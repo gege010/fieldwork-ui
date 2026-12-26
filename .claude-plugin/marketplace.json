@@ -8,7 +8,7 @@
     {
       "name": "fieldwork",
       "source": "./",
-      "description": "Build and review React and HTML interfaces with Fieldwork components and an offline catalog."
+      "description": "Build, theme and check React and HTML interfaces with Fieldwork components, presets and an offline design checker."
     }
   ]
 }
