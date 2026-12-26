@@ -1,20 +1,19 @@
 # Fieldwork
 
-38 React components with TypeScript types and matching HTML examples, six theme presets, and a static checker for accessibility and design problems. Browse them offline, copy a snippet, or let Codex and Claude build with them and check the result.
+**A component kit, theme set and design checker that people and coding agents can share.**
 
-[Gallery](#browse-the-gallery) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai) · [React](#react) · [HTML](#html) · [Themes](#themes) · [Check](#check-your-interface) · [CLI](#cli)
+38 accessible React components with matching HTML, six theme presets that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
 
-Fieldwork is the kit's name. The install identifiers below keep their original spelling so existing commands keep working:
+![A field report built with Fieldwork: survey steps, a weekly figure and a 14-day trend in the light theme, and a station breakdown with a range switch and an export notice in the dark theme.](docs/images/fieldwork.png)
 
-| Where | Identifier |
+| | What you get |
 | --- | --- |
-| npm package | `@gege010/ui-lib` |
-| GitHub repository | `gege010/ui-lib` |
-| Plugin marketplace (Codex and Claude Code) | `gege010-ui` |
-| Plugin | `fieldwork` |
-| Agent skill | `ui-lib` |
+| **Components** | 38 parts for data, forms, navigation, feedback and landing pages. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Themes** | Six presets for six kinds of product, exported as CSS or design tokens. Override any `--ul-*` variable to match your brand. |
+| **Check** | 29 automated rules plus 7 manual checks, with text, JSON, SARIF and GitHub output for CI. |
+| **Agents** | One skill for Codex, Claude Code and Claude.ai that tells the agent what to deliver, what it may decide and how to verify it. |
 
-![Fieldwork sample report: a two-week request trend in light mode and a channel breakdown with a switch and export button in dark mode.](docs/images/fieldwork.png)
+**Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
 
 ## Browse the gallery
 
@@ -29,15 +28,54 @@ Fieldwork is the kit's name. The install identifiers below keep their original s
 | Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html) |
 
 <details>
-<summary>Preview the gallery: find an email field and inspect its code</summary>
+<summary>Preview the gallery: the clinic preset, filtered to the slider, with its code open</summary>
 
-![Gallery filtered to text controls, with the JSX and HTML for a work email field expanded.](docs/images/gallery.png)
+![The gallery in the clinic theme, filtered to the Slider component with its JSX and HTML expanded.](docs/images/gallery.png)
 
 </details>
 
+## Themes
+
+Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark (a test enforces it).
+
+![The six presets side by side, alternating light and dark: fieldwork, ledger, clinic, workshop, playground and press, each with a figure, a primary button and a status badge.](docs/images/themes.png)
+
+| Preset | Made for |
+| --- | --- |
+| `fieldwork` (default) | Reports, research tools and field data |
+| `ledger` | Finance, invoicing and back-office tables |
+| `clinic` | Health, booking and public services |
+| `workshop` | Developer tools, admin consoles and build dashboards |
+| `playground` | Learning, family and community apps |
+| `press` | Publishing, documentation and long reading |
+
+```tsx
+import '@gege010/ui-lib/style.css'
+import '@gege010/ui-lib/themes.css'
+
+<main className="ul-kit" data-ul-theme="clinic" data-theme="dark">…</main>
+```
+
+`node cli.mjs themes clinic --css` prints the tokens to paste into your own stylesheet, and `--json` prints them in the Design Tokens Community Group (DTCG) JSON format. Presets use fonts already on the device and fall back cleanly when a family is missing.
+
+## Check your interface
+
+`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 29 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels and gradient text. It needs no network, browser or API key, and it never changes files.
+
+![Terminal output of the checker on a TSX file and a CSS file: two errors and two warnings, each with the rule, the line and the fix.](docs/images/check.png)
+
+```sh
+node cli.mjs check src/                 # text report
+node cli.mjs check src/ --format=sarif  # GitHub code scanning
+node cli.mjs check src/ --format=github # inline annotations in Actions
+node cli.mjs rules manual               # what to verify by hand
+```
+
+It exits with 0 when clean, 2 when it finds errors or warnings (change with `--fail-on`), and 1 when a path cannot be read. Silence one finding with a `ui-lib-ignore RULE` comment on the line or the line before. Each finding names the fix and the WCAG criterion or reason. A clean run does not prove a page is accessible: it cannot test focus order, screen reader output or layouts at real widths, so `rules manual` lists those checks.
+
 ## Use with an agent
 
-The [shared skill](skills/ui-lib/SKILL.md) helps agents choose components that fit your existing styles. The plugins need no MCP server or separate API key. They do **not** install the React package in your app.
+The [shared skill](skills/ui-lib/SKILL.md) tells agents what to deliver, which choices they can make on their own (components, theme, tokens, copy) and how to verify the work with `check` before they report back. The plugins need no MCP server or separate API key. They do **not** install the React package in your app.
 
 ### Codex
 
@@ -116,42 +154,7 @@ Copy [style.css](src/style.css) and a [fragment](html/) into your site. For dial
 
 Wire actions to your app. When repeating fragments, update IDs and their ARIA references. Give each radio group its own `name`.
 
-## Themes
-
-Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark (a test enforces it).
-
-| Preset | Made for |
-| --- | --- |
-| `fieldwork` (default) | Reports, research tools and field data |
-| `ledger` | Finance, invoicing and back-office tables |
-| `clinic` | Health, booking and public services |
-| `workshop` | Developer tools, admin consoles and build dashboards |
-| `playground` | Learning, family and community apps |
-| `press` | Publishing, documentation and long reading |
-
-```tsx
-import '@gege010/ui-lib/style.css'
-import '@gege010/ui-lib/themes.css'
-
-<main className="ul-kit" data-ul-theme="clinic" data-theme="dark">…</main>
-```
-
-`node cli.mjs themes clinic --css` prints the tokens to paste into your own stylesheet, and `--json` prints them in the Design Tokens Community Group (DTCG) JSON format. Presets use fonts already on the device and fall back cleanly when a family is missing.
-
-## Check your interface
-
-`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 29 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels and gradient text. It needs no network, browser or API key, and it never changes files.
-
-```sh
-node cli.mjs check src/                 # text report
-node cli.mjs check src/ --format=sarif  # GitHub code scanning
-node cli.mjs check src/ --format=github # inline annotations in Actions
-node cli.mjs rules manual               # what to verify by hand
-```
-
-It exits with 0 when clean, 2 when it finds errors or warnings (change with `--fail-on`), and 1 when a path cannot be read. Silence one finding with a `ui-lib-ignore RULE` comment on the line or the line before. Each finding names the fix and the WCAG criterion or reason. A clean run does not prove a page is accessible: it cannot test focus order, screen reader output or layouts at real widths, so `rules manual` lists those checks.
-
-### CLI
+## CLI
 
 With Node 22, run the CLI in a clone without installing dependencies:
 
@@ -170,6 +173,18 @@ node cli.mjs check html/
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
 `search`, `show` and `html` use the 38 local components. `refs` searches **388 external references**: [Tailark OSS](https://tailark.com/docs/quick-setup) (160), [shadcn/ui](https://ui.shadcn.com/docs/components) (66), [Basecoat](https://basecoatui.com/) (66), [Coss UI](https://coss.com/ui) (56) and [Tremor](https://www.tremor.so/docs/getting-started/installation) (40). These are links, not bundled components. Check each source's license, variant and dependencies before use.
+
+## Names
+
+Fieldwork is the kit's name. The install identifiers below keep their original spelling so existing commands keep working:
+
+| Where | Identifier |
+| --- | --- |
+| npm package | `@gege010/ui-lib` |
+| GitHub repository | `gege010/ui-lib` |
+| Plugin marketplace (Codex and Claude Code) | `gege010-ui` |
+| Plugin | `fieldwork` |
+| Agent skill | `ui-lib` |
 
 ## Development
 
