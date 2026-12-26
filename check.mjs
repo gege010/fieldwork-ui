@@ -194,6 +194,8 @@ const NON_INTERACTIVE = new Set([
   "main",
 ]);
 const EMOJI = /\p{Extended_Pictographic}/u;
+const CLAIM = /\b(trusted|loved|used|chosen) by (over |more than )?[\d][\d,.]*\s*(k|m|million|thousand)?\+?/i;
+const ARBITRARY = /(^|\s)[\w:-]*-\[-?\d+(\.\d+)?px\]/;
 
 function checkMarkup(src, ext, report) {
   const jsx = JSX.has(ext);
@@ -213,6 +215,7 @@ function checkMarkup(src, ext, report) {
       continue;
     }
     if (t.type === "text") {
+      if (CLAIM.test(t.value)) report("unsourced-claim", t.at, `"${t.value.trim().slice(0, 50)}"`);
       if (stack.some((s) => s.hidden)) continue; // aria-hidden text is not announced
       for (const s of stack) if (s.collect) s.text += t.value;
       continue;
@@ -241,6 +244,8 @@ function checkMarkup(src, ext, report) {
         report("duplicate-id", t.at, `id "${a.id}" is used more than once`);
       ids.set(a.id, t.at);
     }
+    if (ARBITRARY.test(literal(a.class) || ""))
+      report("arbitrary-value", t.at, `class "${literal(a.class).match(ARBITRARY)[0].trim()}"`);
     const tabindex = Number(literal(a.tabindex));
     if (tabindex > 0) report("positive-tabindex", t.at);
     const focusable =
@@ -334,6 +339,10 @@ function checkMarkup(src, ext, report) {
       report("emoji-icon", s.at, `"${text.slice(0, 40)}"`);
     if ((s.tag === "button" || s.tag === "a") && /→\s*$/.test(text))
       report("arrow-cta", s.at, `"${text.slice(0, 40)}"`);
+    if (s.collect && /!\s*$/.test(text))
+      report("exclamation-copy", s.at, `"${text.slice(0, 40)}"`);
+    if ((s.tag === "button" || s.tag === "a") && /[^.]\.\s*$/.test(text) && text.split(" ").length <= 5)
+      report("label-period", s.at, `"${text.slice(0, 40)}"`);
     if (s.svgImg && !s.named && !has(s.attrs, "aria-label", "aria-labelledby"))
       report("svg-name", s.at);
     if (s.tag === "table" && !s.th) report("table-headers", s.at);
@@ -440,6 +449,29 @@ function checkCss(css, report, offset = 0) {
       (decls["animation-name"] && decls["animation-name"] !== "none") ||
       (transition && !/^none/.test(transition));
     if (animated && motionAt < 0) motionAt = at;
+    const selector = block[1].trim();
+    if (/^(800|900|bolder)$/.test(decls["font-weight"] || ""))
+      report("heavy-weight", at, `font-weight ${decls["font-weight"]}`);
+    const sizePx = (() => {
+      const m = /^([\d.]+)(px|rem|em)$/.exec(decls["font-size"] || "");
+      return m ? (m[2] === "px" ? +m[1] : +m[1] * 16) : null;
+    })();
+    if (sizePx !== null && sizePx <= 14 && parseFloat(decls["letter-spacing"]) < 0)
+      report("tight-small-text", at, `letter-spacing ${decls["letter-spacing"]} at ${decls["font-size"]}`);
+    if (/:hover/.test(selector) && /scale\(/.test(decls.transform || "") ) report("hover-scale", at);
+    if (transition && /\b(width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)\b/.test(transition))
+      report("layout-animation", at, `transition ${transition}`);
+    const shadow = decls["box-shadow"] || decls["text-shadow"] || "";
+    for (const part of shadow.split(/,(?![^(]*\))/)) {
+      const color = /(#[0-9a-f]{3,6}\b|rgba?\([^)]*\))/i.exec(part)?.[1];
+      const lengths = part.replace(color || "", "").replace(/inset/, "").match(/-?[\d.]+(px|rem|em)?/g) || [];
+      const blur = parseFloat(lengths[2] || "0") * (/(r?em)$/.test(lengths[2] || "") ? 16 : 1);
+      const rgb = color && parseColor(color.replace(/\s*[,/]\s*[\d.]+%?\s*\)$/, ")").replace(/^rgba/, "rgb"), vars);
+      if (rgb && blur >= 8 && Math.max(...rgb) - Math.min(...rgb) >= 60) {
+        report("colored-glow", at, part.trim().slice(0, 50));
+        break;
+      }
+    }
     if (+decls["z-index"] >= 1000)
       report("z-index-arms-race", at, `z-index ${decls["z-index"]}`);
     if (

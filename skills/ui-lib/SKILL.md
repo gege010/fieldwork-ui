@@ -11,7 +11,7 @@ Use the directory containing this SKILL.md if it contains cli.mjs (standalone ZI
 ## The result to deliver
 A working interface for the user's task, in their stack, with their real copy and data, that passes `node cli.mjs check` on the files you changed and works at narrow and wide widths, with the keyboard, and in light and dark themes when the project has both.
 
-When the user asks for something new and gives no visual direction, make it look finished rather than minimal: pick a theme that fits the subject, give the main element real hierarchy, and design the empty, loading and error states.
+When the user asks for something new and gives no visual direction, make it look finished rather than minimal: pick a theme that fits the subject, give the main element real hierarchy, and design the empty, loading and error states. Spend the visual richness on one or two content moments and keep the surrounding chrome quiet. Before you finish, swap another product's name into the screen: if it still fits, push the direction further from this product's own world.
 
 ## Decisions you can make
 - Which components, layout and theme to use. `node cli.mjs search <words>` finds recipes, `show NAME` returns JSX, `html NAME` returns markup, `themes` lists presets by subject and `themes NAME --css` prints tokens.

@@ -10,7 +10,7 @@
 | --- | --- |
 | **Components** | 38 parts for data, forms, navigation, feedback and landing pages. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
 | **Themes** | Six presets for six kinds of product, exported as CSS or design tokens. Override any `--ul-*` variable to match your brand. |
-| **Check** | 29 automated rules plus 7 manual checks, with text, JSON, SARIF and GitHub output for CI. |
+| **Check** | 38 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
 | **Agents** | One skill for Codex, Claude Code and Claude.ai that tells the agent what to deliver, what it may decide and how to verify it. |
 
 **Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
@@ -60,7 +60,7 @@ import '@gege010/ui-lib/themes.css'
 
 ## Check your interface
 
-`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 29 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels and gradient text. It needs no network, browser or API key, and it never changes files.
+`check` reads HTML, JSX/TSX, Vue, Svelte, Astro and CSS files and reports 38 rules: missing labels and alt text, icon-only buttons, clickable divs, removed focus outlines, low contrast in CSS, blocked zoom, skipped headings, animation without reduced-motion handling, and common template tells such as tracked all-caps labels and gradient text. It needs no network, browser or API key, and it never changes files.
 
 ![Terminal output of the checker on a TSX file and a CSS file: two errors and two warnings, each with the rule, the line and the fix.](docs/images/check.png)
 
@@ -186,6 +186,10 @@ In an app with the package installed, replace `node cli.mjs` with `./node_module
 | [U.S. Web Design System](https://designsystem.digital.gov/components/overview/) | 47 | Accessible public-service components | CC0 code |
 
 Fieldwork borrows ideas, not code, from these: the step and summary-list patterns echo GOV.UK and USWDS, the segmented control follows the radio-group semantics Radix documents, and the error-summary rule comes from GOV.UK.
+
+## Credits
+
+Fieldwork's checker rules for heavy weights, tight small text, hover scaling, layout animation, coloured glows, hype punctuation, label periods, unsourced claims and off-scale values, its 4px spacing grid and the skill's "swap the product name" test are adapted from the slop signs in [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The error-summary rule follows the [GOV.UK Design System](https://design-system.service.gov.uk/components/error-summary/). No code from either project is included.
 
 ## Names
 

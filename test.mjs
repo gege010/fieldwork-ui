@@ -318,3 +318,15 @@ test("new components render accessible markup", async () => {
     1,
   );
 });
+test("spacing stays on a 4px grid with 2px half steps", () => {
+  const css = readFileSync("src/style.css", "utf8");
+  const off = [];
+  for (const m of css.matchAll(
+    /^\s+((?:padding|margin|gap|row-gap|column-gap)[\w-]*)\s*:\s*([^;]+);/gm,
+  ))
+    for (const v of m[2].matchAll(/(?<![\w.-])(\d*\.?\d+)(rem|em|px)\b/g)) {
+      const px = v[2] === "px" ? +v[1] : +v[1] * 16;
+      if (px % 2 && !(v[2] === "px" && px === 1)) off.push(`${m[1]}: ${m[2]}`);
+    }
+  assert.deepEqual(off, []);
+});
