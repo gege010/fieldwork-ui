@@ -1,7 +1,7 @@
 {
   "name": "gege010-ui",
   "interface": {
-    "displayName": "Fieldwork UI"
+    "displayName": "Fieldwork"
   },
   "plugins": [
     {

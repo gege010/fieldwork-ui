@@ -6,7 +6,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Fieldwork UI",
+        "displayName": "Fieldwork",
         "shortDescription": "Build accessible React and HTML interfaces from local recipes.",
         "category": "Developer Tools"
       }

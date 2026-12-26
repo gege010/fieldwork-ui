@@ -1,4 +1,4 @@
 interface:
-  display_name: "Fieldwork UI"
+  display_name: "Fieldwork"
   short_description: "Compose and test React or HTML interfaces"
   default_prompt: "Use $ui-lib to implement the requested interface in this project's style and verify its primary flow."

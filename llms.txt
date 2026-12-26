@@ -1,4 +1,4 @@
-# @gege010/ui-lib — Fieldwork
+# Fieldwork (npm package @gege010/ui-lib)
 Node 22+, offline JSON CLI, no service or keys.
 - node cli.mjs search [term] — built-in React/HTML examples. Try analytics, controls, marketing, feedback, navigation.
 - node cli.mjs show TrendChart — one JSX recipe. Import its named export and @gege010/ui-lib/style.css; wrap in .ul-kit.
