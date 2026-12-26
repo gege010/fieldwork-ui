@@ -2,43 +2,68 @@
 
 **A component kit, theme set and design checker that people and coding agents can share.**
 
-38 accessible React components with matching HTML, six theme presets that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
+49 accessible React components with matching HTML, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
 
-![A field report built with Fieldwork: survey steps, a weekly figure and a 14-day trend in the light theme, and a station breakdown with a range switch and an export notice in the dark theme.](docs/images/fieldwork.png)
+![The same dashboard in all six styles: Field, Studio, Soft, Bold, Editorial and Playful. Each changes the type, shapes, depth and surfaces, not only the colours.](docs/images/styles.png)
 
 | | What you get |
 | --- | --- |
-| **Components** | 38 parts for data, forms, navigation, feedback and landing pages. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
-| **Themes** | Six presets for six kinds of product, exported as CSS or design tokens. Override any `--ul-*` variable to match your brand. |
+| **Components** | 49 parts for dashboards, forms, navigation, overlays, feedback and landing pages, including a combobox, command palette, date picker, drawer and file upload. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Styles** | Six looks (Field, Studio, Soft, Bold, Editorial, Playful) that change type, radius, borders, shadows, surfaces and motion. Five open-licence fonts are bundled. |
+| **Themes** | Nine colour presets, exported as CSS or design tokens. Any style works with any theme. Override any `--ul-*` variable to match your brand. |
 | **Check** | 39 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
 | **Agents** | One skill for Codex, Claude Code and Claude.ai that tells the agent what to deliver, what it may decide and how to verify it. |
 
-**Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
+**Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a style](#styles) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
 
 ## Browse the gallery
 
-[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.3.0.zip), unzip it and open `index.html` in your browser. Search by task, switch theme presets and dark mode, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
+[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.4.0.zip), unzip it and open `index.html` in your browser. It opens on a small dashboard built from the kit. Switch between the six styles, colour themes and dark mode, search by task, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
 
 | Collection | Components |
 | --- | --- |
-| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [BarList](html/BarList.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html) |
-| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html) |
-| Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Accordion](html/Accordion.html), [Menu](html/Menu.html), [Pagination](html/Pagination.html), [Steps](html/Steps.html) |
-| Feedback | [Avatar](html/Avatar.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html), [Skeleton](html/Skeleton.html), [Toast](html/Toast.html) |
+| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [StatCard](html/StatCard.html), [BarList](html/BarList.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html) |
+| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html), [Combobox](html/Combobox.html), [DatePicker](html/DatePicker.html), [FileUpload](html/FileUpload.html) |
+| Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Drawer](html/Drawer.html), [Popover](html/Popover.html), [Tooltip](html/Tooltip.html), [Accordion](html/Accordion.html), [Menu](html/Menu.html), [Pagination](html/Pagination.html), [Steps](html/Steps.html), [Sidebar](html/Sidebar.html), [CommandPalette](html/CommandPalette.html) |
+| Feedback | [Avatar](html/Avatar.html), [AvatarGroup](html/AvatarGroup.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html), [Skeleton](html/Skeleton.html), [Toast](html/Toast.html) |
+| Layout | [Card](html/Card.html) |
 | Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html) |
 
 <details>
-<summary>Preview the gallery: the clinic preset, filtered to the slider, with its code open</summary>
+<summary>Preview the gallery: the Studio style, filtered to the date picker with its calendar open</summary>
 
-![The gallery in the clinic theme, filtered to the Slider component with its JSX and HTML expanded.](docs/images/gallery.png)
+![The gallery in the Studio style: the bottom of the opening dashboard, then the catalogue filtered to DatePicker with its December calendar open.](docs/images/gallery.png)
 
 </details>
 
+## Styles
+
+A style decides how the kit feels: the typefaces, how round the corners are, whether panels have borders, rings or hard shadows, how surfaces are layered and how controls move. A theme only decides colour, so every style works with every theme.
+
+| Style | Feels like | Pairs with |
+| --- | --- | --- |
+| `field` (default) | Survey notebook. Condensed instrument headings, ruled data, hatched empty states. | `fieldwork` |
+| `studio` | Quiet product UI. Geist, hairline rings instead of borders, graphite buttons, pill tabs. | `studio` |
+| `soft` | Frosted layers over a light haze. Rounded pills, diffuse tinted shadows, Plus Jakarta Sans. | `aurora` |
+| `bold` | Poster print. Thick ink outlines, hard offset shadows, signal yellow highlights, Space Grotesk. | `poster` |
+| `editorial` | Magazine page. Fraunces headlines over Geist text, fine rules, no shadows. | `press` |
+| `playful` | Chunky and friendly. Pressable buttons with a solid base, big radii, Bricolage Grotesque. | `playground` |
+
+```tsx
+import '@gege010/ui-lib/style.css'
+import '@gege010/ui-lib/themes.css'
+import '@gege010/ui-lib/styles.css'
+
+<main className="ul-kit" data-ul-style="bold" data-ul-theme="poster">…</main>
+```
+
+Load the three stylesheets in that order. `styles.css` loads its fonts from `fonts/`, so copy that folder next to `src/` when you serve the CSS yourself. Each style is a set of tokens such as `--ul-stroke`, `--ul-radius-lg`, `--ul-surface`, `--ul-blur`, `--ul-button-fill` and `--ul-press`, plus a few rules for parts that change shape. Override any of them on `.ul-kit`. `node cli.mjs styles` lists the styles and `node cli.mjs styles soft` shows one with its markup.
+
 ## Themes
 
-Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark. Two tests enforce it: one checks the token pairs, and one renders every component in all six presets and both modes in Chrome and measures the text it actually draws.
+Each preset is a set of `--ul-*` colour tokens chosen for a kind of product, and every one passes WCAG AA contrast in light and dark. Two tests enforce it: one checks the token pairs, and one renders every component in every style, every preset and both modes in Chrome (108 combinations) and measures the text it actually draws.
 
-![The six presets side by side, alternating light and dark: fieldwork, ledger, clinic, workshop, playground and press, each with a figure, a primary button and a status badge.](docs/images/themes.png)
+![The nine presets in a grid, alternating light and dark: fieldwork, ledger, clinic, workshop, playground, press, studio, aurora and poster, each with a figure, a primary button and a status badge.](docs/images/themes.png)
 
 | Preset | Made for |
 | --- | --- |
@@ -48,6 +73,9 @@ Each preset is a set of `--ul-*` tokens chosen for a kind of product, and every 
 | `workshop` | Developer tools, admin consoles and build dashboards |
 | `playground` | Learning, family and community apps |
 | `press` | Publishing, documentation and long reading |
+| `studio` | Developer tools, admin panels and SaaS dashboards |
+| `aurora` | Consumer apps, wellness and creative tools |
+| `poster` | Launches, portfolios and campaign pages |
 
 ```tsx
 import '@gege010/ui-lib/style.css'
@@ -108,14 +136,14 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.3.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.4.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Use in your app
 
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.3.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.4.0
 ```
 
 ```tsx
@@ -167,12 +195,13 @@ node cli.mjs html Accordion
 node cli.mjs refs tremor chart
 node cli.mjs refs tailark hero
 node cli.mjs themes ledger --css
+node cli.mjs styles soft
 node cli.mjs check html/
 ```
 
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-`search`, `show` and `html` use the 38 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+`search`, `show` and `html` use the 49 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
 
 | Source | Entries | Best for | License |
 | --- | --- | --- | --- |
@@ -196,6 +225,8 @@ The visual direction in 1.3 follows ideas, not code, from three skills:
 - [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0): tinted neutrals in place of pure white, a committed accent band, a 1.25 type scale, exponential ease-out, and the side-stripe rule.
 - [taste](https://github.com/Leonxlnx/taste-skill) (MIT): a heading face with its own width, copy written before layout, and one treatment per set.
 - [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT): 44px touch targets, the 16px base and the priority order of accessibility before style.
+
+The styles in 1.4 bundle five fonts under the [SIL Open Font License 1.1](https://openfontlicense.org/), each with its licence file in `fonts/`: [Geist](https://github.com/vercel/geist-font), [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), [Space Grotesk](https://github.com/floriankarsten/space-grotesk), [Fraunces](https://github.com/undercasetype/Fraunces) and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage). The files come from the Fontsource packages.
 
 ## Names
 

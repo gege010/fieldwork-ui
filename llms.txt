@@ -1,11 +1,12 @@
 # Fieldwork (npm package @gege010/ui-lib)
 Node 22+, offline CLI, no service or keys. Every command is read-only.
-- node cli.mjs search [term] — 38 built-in React/HTML components. Try analytics, controls, navigation, feedback, marketing.
+- node cli.mjs search [term] — 49 built-in React/HTML components. Try analytics, controls, navigation, feedback, layout, marketing.
 - node cli.mjs show TrendChart — one JSX recipe. Import its named export and @gege010/ui-lib/style.css; wrap in .ul-kit.
 - node cli.mjs html Accordion — static fragment; use src/style.css and optional html-behavior.js once.
-- node cli.mjs themes — presets by subject (fieldwork, ledger, clinic, workshop, playground, press). themes NAME --css prints tokens; --json prints DTCG tokens. Use with themes.css and data-ul-theme="NAME".
+- node cli.mjs styles [NAME] — visual styles (field, studio, soft, bold, editorial, playful) that change type, shape, depth and motion. Load src/styles.css after themes.css and set data-ul-style="NAME"; fonts are in fonts/.
+- node cli.mjs themes — colour presets by subject (fieldwork, ledger, clinic, workshop, playground, press, studio, aurora, poster). themes NAME --css prints tokens; --json prints DTCG tokens. Use with themes.css and data-ul-theme="NAME".
 - node cli.mjs check PATH... — static accessibility and design checks for HTML, JSX/TSX, Vue, Svelte, Astro and CSS. --format=text|json|sarif|github, --fail-on=error|warning|info. Exit 0 clean, 2 findings, 1 unreadable path.
 - node cli.mjs rules [term|manual] — the rules behind check, plus the manual checks it cannot prove.
 - node cli.mjs refs tailark hero — external only. Other providers: coss, tremor, shadcn, basecoat, radix, govuk, uswds. URL is documentation; optional artifact is a candidate source, not audited or installed.
-- catalog.json — components[{name,group,when,example}], references[{source,name,url,artifact?}]. themes.json, guidelines.json. dist/index.d.ts — exact TypeScript contract.
+- catalog.json — components[{name,group,when,example}], references[{source,name,url,artifact?}]. themes.json, styles.json, guidelines.json. dist/index.d.ts — exact TypeScript contract.
 - In the full repository: README.md — integration and limitations. index.html — offline gallery.

@@ -149,3 +149,84 @@
   --ul-danger: #ff9aa9;
   --ul-border: #928789;
 }
+.ul-kit[data-ul-theme="studio"] {
+  --ul-bg: #fcfcfd;
+  --ul-ink: #111318;
+  --ul-muted: #5a606c;
+  --ul-line: #e3e5ea;
+  --ul-soft: #f2f3f6;
+  --ul-accent: #3553c9;
+  --ul-on: #fcfcff;
+  --ul-danger: #c22a3a;
+  --ul-border: #7d8390;
+  --ul-radius: 8px;
+  --ul-font: Geist, "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --ul-font-display: var(--ul-font);
+}
+.ul-kit[data-ul-theme="studio"][data-theme="dark"] {
+  --ul-bg: #0f1115;
+  --ul-ink: #eceef2;
+  --ul-muted: #a3a9b5;
+  --ul-line: #262a32;
+  --ul-soft: #181b21;
+  --ul-accent: #8ea2ff;
+  --ul-on: #0f1115;
+  --ul-danger: #ff8f9b;
+  --ul-border: #7c8391;
+}
+.ul-kit[data-ul-theme="aurora"] {
+  --ul-bg: #f7f6fc;
+  --ul-ink: #1d1b2e;
+  --ul-muted: #565370;
+  --ul-line: #e2dff0;
+  --ul-soft: #eeebf9;
+  --ul-accent: #5b32d6;
+  --ul-on: #fdfcff;
+  --ul-danger: #b4234a;
+  --ul-border: #807d98;
+  --ul-radius: 16px;
+  --ul-font: "Plus Jakarta Sans", "Avenir Next", Avenir, system-ui, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-pop: #efe7ff;
+}
+.ul-kit[data-ul-theme="aurora"][data-theme="dark"] {
+  --ul-bg: #13111d;
+  --ul-ink: #efedf8;
+  --ul-muted: #afabc6;
+  --ul-line: #2c2840;
+  --ul-soft: #1c1929;
+  --ul-accent: #b9a3ff;
+  --ul-on: #15122a;
+  --ul-danger: #ff98b1;
+  --ul-border: #8a86a3;
+  --ul-pop: #2d2350;
+}
+.ul-kit[data-ul-theme="poster"] {
+  --ul-bg: #f4f2ff;
+  --ul-ink: #0d0d12;
+  --ul-muted: #4a4958;
+  --ul-line: #0d0d12;
+  --ul-soft: #e7e4fb;
+  --ul-accent: #1f3be0;
+  --ul-on: #ffffff;
+  --ul-danger: #c4102b;
+  --ul-border: #0d0d12;
+  --ul-radius: 6px;
+  --ul-font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-pop: #ffd23f;
+  --ul-pop-ink: #0d0d12;
+}
+.ul-kit[data-ul-theme="poster"][data-theme="dark"] {
+  --ul-bg: #101014;
+  --ul-ink: #f4f4f0;
+  --ul-muted: #b9b8c4;
+  --ul-line: #f4f4f0;
+  --ul-soft: #1c1b22;
+  --ul-accent: #93a4ff;
+  --ul-on: #0d0d12;
+  --ul-danger: #ff8a9a;
+  --ul-border: #f4f4f0;
+  --ul-pop: #ffd23f;
+  --ul-pop-ink: #0d0d12;
+}

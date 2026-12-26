@@ -330,3 +330,60 @@ test("spacing stays on a 4px grid with 2px half steps", () => {
     }
   assert.deepEqual(off, []);
 });
+test("every style is defined, paired with a theme and ships its fonts", () => {
+  const styles = JSON.parse(readFileSync("styles.json", "utf8"));
+  const themes = JSON.parse(readFileSync("themes.json", "utf8")).map((t) => t.name);
+  const css = readFileSync("src/styles.css", "utf8");
+  assert.ok(styles.length >= 6);
+  for (const s of styles) {
+    assert.ok(themes.includes(s.theme), `${s.name} pairs with unknown theme ${s.theme}`);
+    if (s.name !== "field")
+      assert.match(css, new RegExp(`\\.ul-kit\\[data-ul-style="${s.name}"\\] \\{`));
+    for (const f of s.fonts) assert.match(css, new RegExp(`font-family: "?${f}"?;`));
+  }
+  for (const [, file] of css.matchAll(/url\("\.\.\/fonts\/([\w-]+\.woff2)"\)/g)) {
+    assert.ok(readFileSync(`fonts/${file}`).length > 10000, file);
+    readFileSync(`fonts/${file.replace(".woff2", "-OFL.txt")}`, "utf8");
+  }
+});
+test("highlight colours keep AA contrast with their ink", async () => {
+  const { contrast } = await import("./check.mjs");
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  for (const t of JSON.parse(readFileSync("themes.json", "utf8")))
+    for (const [mode, k] of [["light", t.light], ["dark", { ...t.light, ...t.dark }]]) {
+      if (!k.pop) continue;
+      const r = contrast(hex(k["pop-ink"] || k.ink), hex(k.pop));
+      assert.ok(r >= 4.5, `${t.name} ${mode}: pop ink ${r.toFixed(2)}:1`);
+    }
+});
+test("1.4 components render accessible markup", async () => {
+  const ui = await import("./dist/index.js");
+  const combo = render(h(ui.Combobox, { label: "Station", options: ["A", "B"] }));
+  assert.match(combo, /role="combobox"/);
+  assert.match(combo, /aria-controls="[^"]+"/);
+  assert.match(combo, /role="listbox"[^>]*hidden/);
+  const date = render(h(ui.DatePicker, { label: "Date", value: "2026-02-10" }));
+  assert.match(date, /aria-label="February 2026"/);
+  assert.equal((date.match(/data-date=/g) || []).length, 28);
+  assert.match(date, /aria-pressed="true"[^>]*aria-label="10 February 2026"/);
+  assert.match(
+    render(h(ui.StatCard, { label: "Sales", value: "9", delta: "2%", trend: "down" })),
+    /data-tone="negative"/,
+  );
+  assert.match(
+    render(h(ui.AvatarGroup, { label: "Team", names: ["A B", "C D", "E F"], max: 2 })),
+    /aria-label="1 more"/,
+  );
+  assert.match(
+    render(h(ui.Tooltip, { tip: "Hint" }, h("button", null, "Go"))),
+    /aria-describedby="([^"]+)".*role="tooltip" id="\1"/s,
+  );
+  assert.match(
+    render(h(ui.Sidebar, { label: "App", sections: [{ title: "Main", items: [{ title: "Home", href: "/", current: true }] }] })),
+    /aria-current="page"/,
+  );
+  assert.match(render(h(ui.CommandPalette, { label: "Search", groups: [] })), /<kbd>Ctrl K<\/kbd>/);
+  assert.match(render(h(ui.Drawer, { trigger: "Open", title: "Filters" }, "x")), /class="ul-modal ul-drawer"/);
+  assert.match(render(h(ui.FileUpload, { label: "Drop" })), /type="file"/);
+  assert.match(render(h(ui.Card, { title: "T", href: "/t" })), /<h3><a href="\/t">T<\/a><\/h3>/);
+});

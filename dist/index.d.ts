@@ -57,6 +57,11 @@ export declare function Toast({ title, children, tone, dismiss, onDismiss, }: Ch
 export declare function Avatar({ name }: {
     name: string;
 }): import("react").JSX.Element;
+export declare function AvatarGroup({ label, names, max, }: {
+    label: string;
+    names: string[];
+    max?: number;
+}): import("react").JSX.Element;
 export declare function Progress({ label, value }: {
     label: string;
     value: number;
@@ -85,10 +90,55 @@ export declare function Steps({ label, steps, current, done, }: {
     current: number;
     done?: string;
 }): import("react").JSX.Element;
+export declare function Sidebar({ label, sections, }: {
+    label: string;
+    sections: {
+        title: string;
+        items: {
+            title: string;
+            href: string;
+            count?: number;
+            current?: boolean;
+        }[];
+    }[];
+}): import("react").JSX.Element;
+export declare function CommandPalette({ label, groups, onSelect, }: {
+    label: string;
+    groups: {
+        title: string;
+        items: string[];
+    }[];
+    onSelect?: (command: string) => void;
+}): import("react").JSX.Element;
 export declare function Dialog({ trigger, title, children, close, }: Children & {
     trigger: string;
     title: string;
     close?: string;
+}): import("react").JSX.Element;
+export declare function Drawer({ trigger, title, children, close, side, }: Children & {
+    trigger: string;
+    title: string;
+    close?: string;
+    side?: "start" | "end";
+}): import("react").JSX.Element;
+export declare function Popover({ label, title, children, }: {
+    label: string;
+    title: string;
+    children: Node;
+}): import("react").JSX.Element;
+export declare function Tooltip({ tip, children, }: {
+    tip: string;
+    children: ReactElement<HTMLAttributes<HTMLElement>>;
+}): import("react").JSX.Element;
+export declare function Card({ title, description, meta, media, footer, href, variant, children, }: {
+    title: string;
+    description?: Node;
+    meta?: Node;
+    media?: Node;
+    footer?: Node;
+    href?: string;
+    variant?: "outline" | "raised" | "tint" | "ghost";
+    children?: Node;
 }): import("react").JSX.Element;
 export declare function Tabs({ label, items, }: {
     label: string;
@@ -107,6 +157,15 @@ export declare function Breadcrumbs({ items, label, }: {
 export declare function Metric({ label, value, detail, }: {
     label: string;
     value: Node;
+    detail?: Node;
+}): import("react").JSX.Element;
+export declare function StatCard({ label, value, delta, trend, good, data, detail, }: {
+    label: string;
+    value: Node;
+    delta?: string;
+    trend?: "up" | "down";
+    good?: boolean;
+    data?: number[];
     detail?: Node;
 }): import("react").JSX.Element;
 export declare function TrendChart({ label, data }: {
@@ -182,5 +241,26 @@ export declare function Slider({ label, unit, min, max, defaultValue, onChange, 
     max?: number;
     defaultValue?: number;
     onChange?: (value: number) => void;
+}): import("react").JSX.Element;
+export declare function Combobox({ label, options, hint, placeholder, onSelect, }: {
+    label: string;
+    options: string[];
+    hint?: string;
+    placeholder?: string;
+    onSelect?: (value: string) => void;
+}): import("react").JSX.Element;
+export declare function DatePicker({ label, value: initial, hint, onChange, }: {
+    label: string;
+    value?: string;
+    hint?: string;
+    onChange?: (value: string) => void;
+}): import("react").JSX.Element;
+export declare function FileUpload({ label, hint, files: initial, ...props }: Props<"input"> & {
+    label: string;
+    hint?: string;
+    files?: {
+        name: string;
+        size: number;
+    }[];
 }): import("react").JSX.Element;
 export {};

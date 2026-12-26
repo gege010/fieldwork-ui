@@ -21,6 +21,7 @@ const usage = `ui-lib search [words]                 local components
 ui-lib show NAME | html NAME           one JSX recipe or static fragment
 ui-lib refs [words]                    external references (links only)
 ui-lib themes [NAME] [--css | --json]  theme presets and their tokens
+ui-lib styles [NAME]                   visual styles: type, shape, depth, motion
 ui-lib rules [words | manual]          design and accessibility rules
 ui-lib check PATH... [--format=text|json|sarif|github] [--fail-on=error|warning|info]`;
 
@@ -90,6 +91,23 @@ if (["search", "refs", "show", "html"].includes(cmd)) {
       ),
     );
   } else console.log(JSON.stringify(theme, null, 2));
+} else if (cmd === "styles") {
+  const styles = JSON.parse(read("styles.json"));
+  const style = styles.find((s) => s.name === query);
+  if (!terms.length) console.log(JSON.stringify(styles, null, 2));
+  else if (!style) fail();
+  else
+    console.log(
+      JSON.stringify(
+        {
+          ...style,
+          usage: `<main class="ul-kit" data-ul-style="${style.name}" data-ul-theme="${style.theme}">`,
+          css: ["style.css", "themes.css", "styles.css"],
+        },
+        null,
+        2,
+      ),
+    );
 } else if (cmd === "rules") {
   const { guidelines } = await import("./check.mjs");
   const rows =

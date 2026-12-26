@@ -1,0 +1,44 @@
+[
+  {
+    "name": "field",
+    "label": "Field",
+    "theme": "fieldwork",
+    "summary": "Survey notebook. Condensed instrument headings, ruled data, hatched empty states.",
+    "fonts": []
+  },
+  {
+    "name": "studio",
+    "label": "Studio",
+    "theme": "studio",
+    "summary": "Quiet product UI. Geist, hairline rings instead of borders, graphite buttons and pill tabs.",
+    "fonts": ["Geist"]
+  },
+  {
+    "name": "soft",
+    "label": "Soft",
+    "theme": "aurora",
+    "summary": "Frosted layers over a light haze. Rounded pills, diffuse tinted shadows, Plus Jakarta Sans.",
+    "fonts": ["Plus Jakarta Sans"]
+  },
+  {
+    "name": "bold",
+    "label": "Bold",
+    "theme": "poster",
+    "summary": "Poster print. Thick ink outlines, hard offset shadows, signal yellow highlights, Space Grotesk.",
+    "fonts": ["Space Grotesk"]
+  },
+  {
+    "name": "editorial",
+    "label": "Editorial",
+    "theme": "press",
+    "summary": "Magazine page. Fraunces headlines over Geist text, fine rules, no shadows.",
+    "fonts": ["Fraunces", "Geist"]
+  },
+  {
+    "name": "playful",
+    "label": "Playful",
+    "theme": "playground",
+    "summary": "Chunky and friendly. Pressable buttons with a solid base, big radii, Bricolage Grotesque.",
+    "fonts": ["Bricolage Grotesque"]
+  }
+]

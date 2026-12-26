@@ -19,6 +19,12 @@
       "example": "<Metric label=\"Median response\" value=\"4m 12s\" detail=\"Over the last week\" />"
     },
     {
+      "name": "StatCard",
+      "group": "Data",
+      "when": "Show a key figure with its change and a small trend",
+      "example": "<StatCard label=\"Active stations\" value=\"128\" delta=\"12% vs last week\" trend=\"up\" data={[82,90,88,97,104,111,128]} detail=\"6 came online on Friday\" />"
+    },
+    {
       "name": "BarList",
       "group": "Data",
       "when": "Compare nonnegative totals by category",
@@ -103,6 +109,24 @@
       "example": "<Slider label=\"Search radius\" unit=\" km\" min={1} max={50} defaultValue={12} />"
     },
     {
+      "name": "Combobox",
+      "group": "Controls",
+      "when": "Pick one value from a long list by typing",
+      "example": "<Combobox label=\"Station\" placeholder=\"Start typing a name\" hint=\"Use the arrow keys to move through matches\" options={[\"Ridge 4\",\"Ridge 7\",\"Creek bed\",\"North slope\",\"South saddle\",\"Weir gauge\"]} />"
+    },
+    {
+      "name": "DatePicker",
+      "group": "Controls",
+      "when": "Enter a date by typing or choosing it on a calendar",
+      "example": "<DatePicker label=\"Survey date\" value=\"2026-12-18\" />"
+    },
+    {
+      "name": "FileUpload",
+      "group": "Controls",
+      "when": "Attach one or more files by dropping or browsing",
+      "example": "<FileUpload label=\"Drop readings here or browse\" hint=\"CSV or XLSX, up to 10 MB each\" accept=\".csv,.xlsx\" multiple files={[{name:\"ridge-4-december.csv\",size:48211},{name:\"creek-bed-weir.xlsx\",size:1830400}]} />"
+    },
+    {
       "name": "Tabs",
       "group": "Navigation",
       "when": "Switch local views with arrow keys",
@@ -119,6 +143,24 @@
       "group": "Navigation",
       "when": "Open a modal detail view",
       "example": "<Dialog title=\"Delivery schedule\" trigger=\"View schedule\">Sent Mondays at 08:00.</Dialog>"
+    },
+    {
+      "name": "Drawer",
+      "group": "Navigation",
+      "when": "Show filters or details beside the page without leaving it",
+      "example": "<Drawer trigger=\"Filter stations\" title=\"Filter stations\"><Checkbox label=\"Only stations with alerts\" /><Checkbox label=\"Include archived\" /></Drawer>"
+    },
+    {
+      "name": "Popover",
+      "group": "Navigation",
+      "when": "Offer a few settings next to the control they change",
+      "example": "<Popover label=\"Display\" title=\"Display options\"><Switch label=\"Show gridlines\" defaultChecked /><Switch label=\"Smooth the trend\" /></Popover>"
+    },
+    {
+      "name": "Tooltip",
+      "group": "Navigation",
+      "when": "Explain a control in a few words on hover or focus",
+      "example": "<Tooltip tip=\"Copies a link anyone on the team can open\"><Button variant=\"secondary\">Copy link</Button></Tooltip>"
     },
     {
       "name": "Accordion",
@@ -145,10 +187,28 @@
       "example": "<Steps label=\"Survey setup\" steps={[\"Choose area\",\"Add stations\",\"Invite team\",\"Review\"]} current={1} />"
     },
     {
+      "name": "Sidebar",
+      "group": "Navigation",
+      "when": "Move between the main areas of an app",
+      "example": "<Sidebar label=\"Workspace\" sections={[{title:\"Survey\",items:[{title:\"Overview\",href:\"#overview\",current:true},{title:\"Stations\",href:\"#stations\",count:24},{title:\"Readings\",href:\"#readings\",count:1284}]},{title:\"Team\",items:[{title:\"People\",href:\"#people\"},{title:\"Settings\",href:\"#settings\"}]}]} />"
+    },
+    {
+      "name": "CommandPalette",
+      "group": "Navigation",
+      "when": "Jump to any page or action from the keyboard",
+      "example": "<CommandPalette label=\"Search commands\" groups={[{title:\"Reports\",items:[\"New report\",\"Export readings as CSV\",\"Share with the team\"]},{title:\"Go to\",items:[\"Stations\",\"Readings\",\"Settings\"]}]} />"
+    },
+    {
       "name": "Avatar",
       "group": "Feedback",
       "when": "Identify a person by initials",
       "example": "<Avatar name=\"Mira Hart\" />"
+    },
+    {
+      "name": "AvatarGroup",
+      "group": "Feedback",
+      "when": "Show who is involved without listing every name",
+      "example": "<AvatarGroup label=\"Field team\" names={[\"Ana Ruiz\",\"Tomas Berg\",\"Wen Li\",\"Kofi Mensah\",\"Ida Holm\",\"Ravi Nair\"]} />"
     },
     {
       "name": "Badge",
@@ -185,6 +245,12 @@
       "group": "Feedback",
       "when": "Confirm an action that finished in the background",
       "example": "<Toast title=\"Export ready\" tone=\"positive\">Readings.csv is in your downloads.</Toast>"
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "when": "Group a title, summary and action that belong together",
+      "example": "<div className=\"ul-grid\"><Card variant=\"raised\" title=\"Ridge 4\" meta=\"Updated 09:40\" description=\"Soil moisture is back within range after the weekend rain.\" footer={<Button variant=\"secondary\">Open station</Button>} /><Card variant=\"tint\" title=\"Creek bed\" meta=\"Needs review\" description=\"Two readings on Thursday look like sensor drift.\" footer={<Button>Review readings</Button>} /><Card variant=\"outline\" href=\"#north-slope\" title=\"North slope\" meta=\"Archived\" description=\"Closed for the winter on 30 November.\" /></div>"
     },
     {
       "name": "Header",

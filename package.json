@@ -1,6 +1,6 @@
 {
   "name": "@gege010/ui-lib",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,9 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./src/style.css",
+    "./styles.css": "./src/styles.css",
+    "./styles.json": "./styles.json",
+    "./fonts/*": "./fonts/*",
     "./themes.css": "./themes.css",
     "./themes.json": "./themes.json",
     "./catalog.json": "./catalog.json",

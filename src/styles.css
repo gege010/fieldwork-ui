@@ -1,0 +1,579 @@
+/* Fieldwork styles. Load after style.css and themes.css, then add
+   data-ul-style="NAME" to .ul-kit. A theme sets colour; a style sets type,
+   shape, depth, surface and motion, so any style works with any theme.
+   "field" is the default look in style.css and needs no rules here.
+   Fonts are bundled under ../fonts (SIL Open Font License 1.1). */
+
+@font-face {
+  font-family: Geist;
+  src: url("../fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ===================== Studio: quiet product UI ===================== */
+.ul-kit[data-ul-style="studio"] {
+  --ul-font: Geist, "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-radius: 8px;
+  --ul-radius-sm: 8px;
+  --ul-radius-md: 10px;
+  --ul-radius-lg: 14px;
+  --ul-heading-weight: 600;
+  --ul-heading-tracking: -0.03em;
+  --ul-display-stretch: normal;
+  --ul-button-fill: var(--ul-ink);
+  --ul-button-ink: var(--ul-bg);
+  --ul-button-weight: 500;
+  --ul-button-hover: color-mix(in srgb, var(--ul-ink) 82%, var(--ul-bg));
+  --ul-panel-line: transparent;
+  --ul-shadow-sm: 0 0 0 1px rgb(15 17 21 / 0.08), 0 1px 2px rgb(15 17 21 / 0.06);
+  --ul-shadow: 0 0 0 1px rgb(15 17 21 / 0.08), 0 1px 2px rgb(15 17 21 / 0.04), 0 8px 24px -8px rgb(15 17 21 / 0.12);
+  --ul-shadow-lg: 0 0 0 1px rgb(15 17 21 / 0.08), 0 4px 8px -2px rgb(15 17 21 / 0.06), 0 24px 48px -12px rgb(15 17 21 / 0.24);
+  --ul-panel-shadow: var(--ul-shadow);
+  --ul-highlight: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --ul-ring: 0 0 0 3px color-mix(in srgb, var(--ul-accent) 30%, transparent);
+  --ul-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ul-speed: 150ms;
+  letter-spacing: -0.006em;
+}
+.ul-kit[data-ul-style="studio"][data-theme="dark"] {
+  --ul-shadow-sm: 0 0 0 1px rgb(255 255 255 / 0.09), 0 1px 2px rgb(0 0 0 / 0.4);
+  --ul-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --ul-shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.1), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  --ul-button-hover: color-mix(in srgb, var(--ul-ink) 84%, var(--ul-bg));
+}
+.ul-kit[data-ul-style="studio"] :where(.ul-table, .ul-alert, .ul-toast, .ul-menu ul, .ul-popover > div, .ul-files li, .ul-card, .ul-modal) {
+  box-shadow: var(--ul-shadow);
+}
+.ul-kit[data-ul-style="studio"] .ul-card[data-variant="tint"] {
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="studio"] .ul-button[data-variant="secondary"] {
+  border-color: transparent;
+}
+.ul-kit[data-ul-style="studio"] .ul-metric {
+  padding-top: 0;
+  border-top: 0;
+}
+.ul-kit[data-ul-style="studio"] .ul-metric strong {
+  letter-spacing: -0.04em;
+}
+.ul-kit[data-ul-style="studio"] .ul-badge {
+  border-radius: 6px;
+  font-weight: 500;
+}
+.ul-kit[data-ul-style="studio"] .ul-hero h1 {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.ul-kit[data-ul-style="studio"] .ul-chart .ul-chart-area {
+  fill-opacity: 0.08;
+}
+.ul-kit[data-ul-style="studio"] .ul-sidebar a[aria-current="page"] {
+  background: var(--ul-soft);
+  box-shadow: var(--ul-shadow-sm);
+}
+
+/* Pill tabs, shared by Studio, Soft and Playful. */
+.ul-kit:is([data-ul-style="studio"], [data-ul-style="soft"], [data-ul-style="playful"]) .ul-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-bottom: 0;
+  border-radius: calc(var(--ul-radius-button) + 4px);
+  background: var(--ul-soft);
+}
+.ul-kit:is([data-ul-style="studio"], [data-ul-style="soft"], [data-ul-style="playful"]) .ul-tabs button {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--ul-radius-button);
+}
+.ul-kit:is([data-ul-style="studio"], [data-ul-style="soft"]) .ul-tabs [aria-selected="true"] {
+  background: var(--ul-bg);
+  color: var(--ul-ink);
+  box-shadow: var(--ul-shadow-sm);
+}
+
+/* ===================== Soft: frosted layers ===================== */
+.ul-kit[data-ul-style="soft"] {
+  --ul-font: "Plus Jakarta Sans", "Avenir Next", Avenir, system-ui, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-radius: 14px;
+  --ul-radius-sm: 12px;
+  --ul-radius-md: 18px;
+  --ul-radius-lg: 24px;
+  --ul-radius-button: 999px;
+  --ul-heading-weight: 700;
+  --ul-heading-tracking: -0.03em;
+  --ul-display-stretch: normal;
+  --ul-glow-a: color-mix(in srgb, var(--ul-accent) 26%, transparent);
+  --ul-glow-b: color-mix(in srgb, #ff6fae 26%, transparent);
+  --ul-glow-c: color-mix(in srgb, #38c3ff 22%, transparent);
+  --ul-surface: color-mix(in srgb, var(--ul-bg) 68%, transparent);
+  --ul-field-bg: color-mix(in srgb, var(--ul-bg) 82%, transparent);
+  --ul-panel-line: color-mix(in srgb, #ffffff 75%, transparent);
+  --ul-blur: blur(20px) saturate(1.6);
+  --ul-shadow-sm: 0 1px 2px rgb(40 28 90 / 0.06), 0 4px 12px -4px color-mix(in srgb, var(--ul-accent) 18%, transparent);
+  --ul-shadow: 0 1px 2px rgb(40 28 90 / 0.05), 0 16px 36px -14px color-mix(in srgb, var(--ul-accent) 34%, transparent);
+  --ul-shadow-lg: 0 2px 6px rgb(40 28 90 / 0.06), 0 36px 72px -24px color-mix(in srgb, var(--ul-accent) 44%, transparent);
+  --ul-panel-shadow: var(--ul-shadow), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --ul-highlight: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  --ul-button-shadow: var(--ul-highlight), 0 10px 24px -10px color-mix(in srgb, var(--ul-accent) 80%, transparent);
+  --ul-ring: 0 0 0 4px color-mix(in srgb, var(--ul-accent) 22%, transparent);
+  --ul-press: scale(0.97);
+  --ul-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ul-speed: 240ms;
+  background:
+    radial-gradient(48rem 32rem at 0% 0%, var(--ul-glow-a), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 8%, var(--ul-glow-b), transparent 62%),
+    radial-gradient(44rem 30rem at 60% 100%, var(--ul-glow-c), transparent 60%),
+    var(--ul-bg);
+  background-attachment: fixed;
+}
+.ul-kit[data-ul-style="soft"][data-theme="dark"] {
+  --ul-glow-a: color-mix(in srgb, var(--ul-accent) 16%, transparent);
+  --ul-glow-b: color-mix(in srgb, #ff6fae 9%, transparent);
+  --ul-glow-c: color-mix(in srgb, #38c3ff 8%, transparent);
+  --ul-surface: color-mix(in srgb, var(--ul-bg) 62%, transparent);
+  --ul-field-bg: color-mix(in srgb, var(--ul-bg) 70%, transparent);
+  --ul-panel-line: rgb(255 255 255 / 0.1);
+  --ul-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ul-shadow: 0 16px 36px -14px rgb(0 0 0 / 0.7);
+  --ul-shadow-lg: 0 36px 72px -24px rgb(0 0 0 / 0.8);
+  --ul-panel-shadow: var(--ul-shadow), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+.ul-kit[data-ul-style="soft"] :where(.ul-table, .ul-toast, .ul-menu ul, .ul-popover > div, .ul-modal, .ul-combo [role="listbox"]) {
+  box-shadow: var(--ul-panel-shadow);
+}
+.ul-kit[data-ul-style="soft"] .ul-alert {
+  border-color: var(--ul-panel-line);
+}
+.ul-kit[data-ul-style="soft"] .ul-badge {
+  border-color: transparent;
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="soft"] .ul-metric {
+  padding: 1.25rem;
+  border: var(--ul-stroke) solid var(--ul-panel-line);
+  border-radius: var(--ul-radius-lg);
+  background: var(--ul-surface);
+  backdrop-filter: var(--ul-blur);
+  box-shadow: var(--ul-panel-shadow);
+}
+.ul-kit[data-ul-style="soft"] .ul-modal::backdrop {
+  background: rgb(30 20 70 / 0.25);
+  backdrop-filter: blur(8px);
+}
+.ul-kit[data-ul-style="soft"] .ul-chart .ul-chart-area {
+  fill-opacity: 0.16;
+}
+.ul-kit[data-ul-style="soft"] .ul-hero h1 {
+  letter-spacing: -0.045em;
+}
+.ul-kit[data-ul-style="soft"] .ul-sidebar a[aria-current="page"] {
+  background: var(--ul-surface);
+  box-shadow: var(--ul-shadow-sm);
+}
+
+/* ===================== Bold: poster print ===================== */
+.ul-kit[data-ul-style="bold"] {
+  --ul-font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-radius: 6px;
+  --ul-radius-sm: 6px;
+  --ul-radius-md: 8px;
+  --ul-radius-lg: 10px;
+  --ul-stroke: 2px;
+  --ul-heading-weight: 700;
+  --ul-heading-tracking: -0.035em;
+  --ul-display-stretch: normal;
+  --ul-edge: var(--ul-ink);
+  --ul-panel-line: var(--ul-ink);
+  --ul-shadow-sm: 2px 2px 0 var(--ul-ink);
+  --ul-shadow: 4px 4px 0 var(--ul-ink);
+  --ul-shadow-lg: 8px 8px 0 var(--ul-ink);
+  --ul-panel-shadow: 6px 6px 0 var(--ul-ink);
+  --ul-highlight: 0 0 #0000;
+  --ul-button-shadow: 3px 3px 0 var(--ul-ink);
+  --ul-button-weight: 700;
+  --ul-button-hover: var(--ul-button-fill);
+  --ul-press: translate(3px, 3px);
+  --ul-ring: 4px 4px 0 var(--ul-accent);
+  --ul-ease: cubic-bezier(0.3, 0, 0, 1);
+  --ul-speed: 110ms;
+}
+.ul-kit[data-ul-style="bold"] :where(h1, h2, h3) {
+  line-height: 1.02;
+}
+.ul-kit[data-ul-style="bold"] :is(.ul-button, .ul-hero > a) {
+  border-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-button[data-variant="quiet"] {
+  border-color: transparent;
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="bold"] .ul-button:not([data-variant="quiet"]):enabled:hover,
+.ul-kit[data-ul-style="bold"] .ul-hero > a:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-button:enabled:active {
+  transform: var(--ul-press);
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="bold"] .ul-button:is([data-variant="secondary"], [data-variant="quiet"]):enabled:hover {
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-field :is(input, select, textarea) {
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="bold"] .ul-field :is(input, select, textarea):focus-visible {
+  box-shadow: var(--ul-ring);
+}
+.ul-kit[data-ul-style="bold"] :where(.ul-table, .ul-alert, .ul-toast, .ul-menu ul, .ul-popover > div, .ul-modal, .ul-card, .ul-combo [role="listbox"], .ul-files li) {
+  box-shadow: var(--ul-shadow);
+}
+.ul-kit[data-ul-style="bold"] .ul-card[data-variant="raised"],
+.ul-kit[data-ul-style="bold"] .ul-stat,
+.ul-kit[data-ul-style="bold"] .ul-plan {
+  box-shadow: var(--ul-panel-shadow);
+}
+.ul-kit[data-ul-style="bold"] .ul-card[data-variant="tint"] {
+  border-color: var(--ul-ink);
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-card[data-variant="tint"] :is(p, small) {
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-badge,
+.ul-kit[data-ul-style="bold"] .ul-delta {
+  border: 2px solid var(--ul-ink);
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-tabs {
+  gap: 0.5rem;
+  border-bottom: 0;
+}
+.ul-kit[data-ul-style="bold"] .ul-tabs button {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: var(--ul-radius-sm);
+}
+.ul-kit[data-ul-style="bold"] .ul-tabs [aria-selected="true"] {
+  border-color: var(--ul-ink);
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+  box-shadow: var(--ul-shadow-sm);
+}
+.ul-kit[data-ul-style="bold"] .ul-segmented > div {
+  background: var(--ul-surface);
+  box-shadow: inset 0 0 0 2px var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-segmented label:has(:checked) {
+  background: var(--ul-ink);
+  color: var(--ul-bg);
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="bold"] .ul-table thead th {
+  background: var(--ul-pop);
+}
+.ul-kit[data-ul-style="bold"] .ul-table th button,
+.ul-kit[data-ul-style="bold"] .ul-table th[aria-sort$="ending"] button span {
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-chart .ul-chart-area {
+  fill: var(--ul-pop);
+  fill-opacity: 1;
+}
+.ul-kit[data-ul-style="bold"] .ul-chart polyline {
+  stroke-width: 3;
+}
+.ul-kit[data-ul-style="bold"] .ul-avatar {
+  box-shadow: 0 0 0 2px var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-avatars .ul-avatar {
+  box-shadow: 0 0 0 2px var(--ul-ink);
+  margin-inline-start: -0.375rem;
+}
+.ul-kit[data-ul-style="bold"] .ul-metric strong,
+.ul-kit[data-ul-style="bold"] .ul-stat > strong {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.ul-kit[data-ul-style="bold"] .ul-hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+.ul-kit[data-ul-style="bold"] .ul-sidebar a[aria-current="page"],
+.ul-kit[data-ul-style="bold"] [role="option"][aria-selected="true"] {
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+  box-shadow: inset 0 0 0 2px var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-check input,
+.ul-kit[data-ul-style="bold"] .ul-radio input {
+  border: 2px solid var(--ul-ink);
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="bold"] .ul-drop {
+  border-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-quote blockquote::before {
+  height: 6px;
+  background: var(--ul-pop);
+  box-shadow: 0 0 0 2px var(--ul-ink);
+}
+
+/* ===================== Editorial: magazine page ===================== */
+.ul-kit[data-ul-style="editorial"] {
+  --ul-font: Geist, "Helvetica Neue", system-ui, sans-serif;
+  --ul-font-display: Fraunces, "Iowan Old Style", Georgia, serif;
+  --ul-radius: 2px;
+  --ul-radius-sm: 2px;
+  --ul-radius-md: 2px;
+  --ul-radius-lg: 4px;
+  --ul-heading-weight: 500;
+  --ul-heading-tracking: -0.02em;
+  --ul-display-stretch: normal;
+  --ul-button-fill: var(--ul-ink);
+  --ul-button-ink: var(--ul-bg);
+  --ul-button-weight: 500;
+  --ul-button-hover: color-mix(in srgb, var(--ul-ink) 80%, var(--ul-accent));
+  --ul-shadow-sm: 0 0 #0000;
+  --ul-shadow: 0 0 #0000;
+  --ul-shadow-lg: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+  --ul-panel-shadow: 0 0 #0000;
+  --ul-button-shadow: 0 0 #0000;
+  --ul-highlight: 0 0 #0000;
+  --ul-ring: 0 0 0 3px color-mix(in srgb, var(--ul-accent) 24%, transparent);
+  --ul-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ul-speed: 200ms;
+  font-optical-sizing: auto;
+}
+.ul-kit[data-ul-style="editorial"] :where(h1, h2, h3) {
+  line-height: 1.06;
+}
+.ul-kit[data-ul-style="editorial"] .ul-button,
+.ul-kit[data-ul-style="editorial"] .ul-hero > a {
+  font-family: var(--ul-font);
+  letter-spacing: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-table {
+  border-width: 1px 0;
+  border-color: var(--ul-ink);
+  border-radius: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-table thead th {
+  background: transparent;
+  border-bottom-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="editorial"] .ul-table caption {
+  font-size: var(--ul-text-md);
+}
+.ul-kit[data-ul-style="editorial"] .ul-metric {
+  border-top-width: 1px;
+}
+.ul-kit[data-ul-style="editorial"] .ul-metric strong,
+.ul-kit[data-ul-style="editorial"] .ul-stat > strong {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.ul-kit[data-ul-style="editorial"] .ul-stat {
+  border-width: 1px 0 0;
+  border-color: var(--ul-ink);
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+.ul-kit[data-ul-style="editorial"] .ul-badge {
+  border-radius: 2px;
+  background: transparent;
+}
+.ul-kit[data-ul-style="editorial"] .ul-badge::before {
+  border-radius: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-tabs [aria-selected="true"] {
+  color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="editorial"] .ul-card {
+  border-width: 1px 0 0;
+  border-color: var(--ul-ink);
+  border-radius: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-card :is(.ul-card-body, footer) {
+  padding-inline: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-card[data-variant="tint"] {
+  border-radius: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-card[data-variant="tint"] :is(.ul-card-body, footer) {
+  padding-inline: 1.25rem;
+}
+.ul-kit[data-ul-style="editorial"] .ul-card h3 {
+  font-size: var(--ul-text-lg);
+}
+.ul-kit[data-ul-style="editorial"] .ul-hero h1 {
+  max-width: 16ch;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.ul-kit[data-ul-style="editorial"] .ul-quote blockquote {
+  font-family: var(--ul-font-display);
+  font-size: var(--ul-text-2xl);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.ul-kit[data-ul-style="editorial"] .ul-quote blockquote::before {
+  width: 100%;
+  height: 1px;
+  background: var(--ul-ink);
+}
+.ul-kit[data-ul-style="editorial"] .ul-plan {
+  border-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="editorial"] .ul-chart .ul-chart-area {
+  fill-opacity: 0;
+}
+.ul-kit[data-ul-style="editorial"] .ul-sidebar a[aria-current="page"] {
+  background: transparent;
+  box-shadow: inset 2px 0 0 var(--ul-accent);
+  border-radius: 0;
+}
+
+/* ===================== Playful: chunky and friendly ===================== */
+.ul-kit[data-ul-style="playful"] {
+  --ul-font: "Bricolage Grotesque", Nunito, "Trebuchet MS", system-ui, sans-serif;
+  --ul-font-display: var(--ul-font);
+  --ul-radius: 16px;
+  --ul-radius-sm: 14px;
+  --ul-radius-md: 20px;
+  --ul-radius-lg: 28px;
+  --ul-radius-button: 999px;
+  --ul-stroke: 2px;
+  --ul-heading-weight: 700;
+  --ul-heading-tracking: -0.01em;
+  --ul-display-stretch: normal;
+  --ul-panel-line: color-mix(in srgb, var(--ul-ink) 14%, var(--ul-bg));
+  --ul-base: color-mix(in srgb, var(--ul-button-fill) 55%, var(--ul-ink));
+  --ul-shadow-sm: 0 2px 0 color-mix(in srgb, var(--ul-ink) 14%, transparent);
+  --ul-shadow: 0 4px 0 color-mix(in srgb, var(--ul-ink) 12%, transparent), 0 14px 28px -16px rgb(0 0 0 / 0.25);
+  --ul-shadow-lg: 0 6px 0 color-mix(in srgb, var(--ul-ink) 12%, transparent), 0 30px 50px -24px rgb(0 0 0 / 0.35);
+  --ul-panel-shadow: var(--ul-shadow);
+  --ul-highlight: inset 0 2px 0 rgb(255 255 255 / 0.22);
+  --ul-button-shadow: var(--ul-highlight), 0 4px 0 var(--ul-base);
+  --ul-button-weight: 700;
+  --ul-press: translateY(4px);
+  --ul-ring: 0 0 0 4px color-mix(in srgb, var(--ul-accent) 28%, transparent);
+  --ul-ease: cubic-bezier(0.3, 1.3, 0.6, 1);
+  --ul-speed: 220ms;
+}
+.ul-kit[data-ul-style="playful"] .ul-button:enabled:active,
+.ul-kit[data-ul-style="playful"] .ul-hero > a:active {
+  transform: var(--ul-press);
+  box-shadow: var(--ul-highlight);
+}
+.ul-kit[data-ul-style="playful"] .ul-button[data-variant="secondary"] {
+  border-color: var(--ul-panel-line);
+  box-shadow: 0 4px 0 var(--ul-panel-line);
+}
+.ul-kit[data-ul-style="playful"] .ul-button[data-variant="danger"] {
+  --ul-base: color-mix(in srgb, var(--ul-danger) 55%, var(--ul-ink));
+}
+.ul-kit[data-ul-style="playful"] .ul-tabs [aria-selected="true"] {
+  background: var(--ul-button-fill);
+  color: var(--ul-button-ink);
+  box-shadow: 0 3px 0 var(--ul-base);
+}
+.ul-kit[data-ul-style="playful"] .ul-badge {
+  border-color: transparent;
+  background: var(--ul-tint-strong);
+}
+.ul-kit[data-ul-style="playful"] .ul-badge[data-tone="negative"] {
+  background: color-mix(in srgb, var(--ul-danger) 16%, var(--ul-bg));
+}
+.ul-kit[data-ul-style="playful"] :where(.ul-table, .ul-toast, .ul-menu ul, .ul-popover > div, .ul-modal, .ul-card, .ul-stat, .ul-files li, .ul-combo [role="listbox"]) {
+  box-shadow: var(--ul-shadow);
+}
+.ul-kit[data-ul-style="playful"] .ul-card[data-variant="tint"] {
+  background: var(--ul-soft);
+  border-color: transparent;
+}
+.ul-kit[data-ul-style="playful"] .ul-metric {
+  padding: 1.25rem;
+  border: 2px solid var(--ul-panel-line);
+  border-radius: var(--ul-radius-lg);
+  box-shadow: var(--ul-shadow);
+}
+.ul-kit[data-ul-style="playful"] .ul-chart polyline {
+  stroke-width: 3.5;
+}
+.ul-kit[data-ul-style="playful"] .ul-chart .ul-chart-area {
+  fill-opacity: 0.16;
+}
+.ul-kit[data-ul-style="playful"] .ul-check [role="switch"] {
+  width: 3rem;
+  height: 1.75rem;
+}
+.ul-kit[data-ul-style="playful"] .ul-check [role="switch"]::before {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.ul-kit[data-ul-style="playful"] .ul-check [role="switch"]:checked::before {
+  transform: translateX(1.25rem);
+}
+.ul-kit[data-ul-style="playful"] .ul-hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ul-kit[data-ul-style="playful"] .ul-delta {
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="playful"] .ul-stat polyline {
+  stroke-width: 3;
+}
+.ul-kit[data-ul-style="playful"] .ul-sidebar a[aria-current="page"] {
+  background: var(--ul-button-fill);
+  color: var(--ul-button-ink);
+}
+.ul-kit[data-ul-style="playful"] .ul-sidebar a[aria-current="page"] .ul-count {
+  background: var(--ul-button-ink);
+  color: var(--ul-button-fill);
+}
+.ul-kit[data-ul-style="playful"] .ul-avatars .ul-avatar {
+  box-shadow: 0 0 0 3px var(--ul-bg);
+}
+

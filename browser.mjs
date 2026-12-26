@@ -24,10 +24,10 @@ try {
     await page.setViewportSize({ width, height: 850 });
     await page.goto(new URL("index.html", import.meta.url).href);
     assert.equal(
-      await page.locator("article:visible").count(),
+      await page.locator("main > article:visible").count(),
       components.length,
     );
-    assert.equal(await page.locator("svg polyline").count(), 2);
+    assert.equal(await page.locator("main svg polyline").count(), 3);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -35,7 +35,7 @@ try {
     );
     await page.screenshot({ path: join(tmpdir(), `kit-${width}.png`) });
     await page.fill("#query", "Dialog");
-    assert.equal(await page.locator("article:visible").count(), 1);
+    assert.equal(await page.locator("main > article:visible").count(), 1);
     await page.click("#Dialog button");
     assert.ok(await page.isVisible("dialog"));
     await page.keyboard.press("Escape");
@@ -43,7 +43,7 @@ try {
     await page.fill("#query", "");
     await page.selectOption("#category", "Data");
     assert.equal(
-      await page.locator("article:visible").count(),
+      await page.locator("main > article:visible").count(),
       inGroup("Data"),
     );
     await page.selectOption("#category", "All");
@@ -92,6 +92,62 @@ try {
     assert.ok(!(await page.isVisible("#Toast .ul-toast")));
     await page.click("#SegmentedControl label:last-child");
     assert.ok(await page.isChecked("#SegmentedControl label:last-child input"));
+    // Combobox: type, move with the arrow keys, pick with Enter.
+    await page.fill("#Combobox input", "cr");
+    assert.equal(await page.locator("#Combobox [role=option]:visible").count(), 1);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.inputValue("#Combobox input"), "Creek bed");
+    assert.ok(!(await page.isVisible("#Combobox [role=listbox]")));
+    await page.fill("#Combobox input", "");
+    await page.keyboard.press("ArrowDown");
+    assert.equal(
+      await page.getAttribute("#Combobox input", "aria-activedescendant"),
+      await page.locator("#Combobox [role=option]").nth(1).getAttribute("id"),
+    );
+    await page.keyboard.press("Escape");
+    // Command palette opens from the keyboard and filters as you type.
+    await page.click("#Hero h1");
+    await page.keyboard.press("Control+k");
+    assert.ok(await page.isVisible("#CommandPalette dialog"));
+    await page.keyboard.type("export");
+    assert.equal(await page.locator("#CommandPalette [role=option]:visible").count(), 1);
+    await page.keyboard.press("Enter");
+    assert.ok(!(await page.isVisible("#CommandPalette dialog")));
+    // Date picker: open the calendar, move a day with the keyboard, choose.
+    await page.click("#DatePicker summary");
+    assert.ok(await page.isVisible("#DatePicker .ul-cal"));
+    await page.focus('#DatePicker [data-date="2026-12-18"]');
+    await page.keyboard.press("ArrowRight");
+    assert.equal(
+      await page.evaluate(() => document.activeElement.dataset.date),
+      "2026-12-19",
+    );
+    await page.keyboard.press("Enter");
+    assert.equal(await page.inputValue("#DatePicker input"), "2026-12-19");
+    assert.ok(!(await page.isVisible("#DatePicker .ul-cal")));
+    await page.click("#DatePicker summary");
+    await page.click("#DatePicker .ul-cal-head button:last-child");
+    assert.equal(await page.innerText("#DatePicker .ul-cal-head strong"), "January 2027");
+    await page.keyboard.press("Escape");
+    // Drawer, popover and tooltip.
+    await page.click("#Drawer .ul-button");
+    assert.ok(await page.isVisible("#Drawer dialog"));
+    await page.click("#Drawer footer button");
+    assert.ok(!(await page.isVisible("#Drawer dialog")));
+    await page.click("#Popover summary");
+    assert.ok(await page.isVisible("#Popover [role=group]"));
+    await page.keyboard.press("Escape");
+    assert.ok(!(await page.isVisible("#Popover [role=group]")));
+    await page.focus("#Tooltip .ul-button");
+    await page.waitForSelector("#Tooltip [role=tooltip]", { state: "visible" });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("#Tooltip [role=tooltip]", { state: "hidden" });
+    await page.setInputFiles("#FileUpload input[type=file]", {
+      name: "weir.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from("a,b\n1,2\n"),
+    });
+    assert.equal(await page.innerText("#FileUpload .ul-files"), "weir.csv\n8 B");
     console.log("HTML", width, "passed");
   }
   // Rendered contrast audit: every preset, light and dark, on the real gallery.
@@ -100,12 +156,15 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(new URL("index.html", import.meta.url).href);
   const themes = JSON.parse(readFileSync("themes.json", "utf8"));
+  const styles = JSON.parse(readFileSync("styles.json", "utf8"));
+  for (const style of styles)
   for (const theme of themes)
     for (const mode of ["light", "dark"]) {
       const failures = await page.evaluate(
-        ([name, dark]) => {
+        ([name, dark, look]) => {
           for (const kit of document.querySelectorAll(".ul-kit")) {
             kit.dataset.ulTheme = name;
+            kit.dataset.ulStyle = look;
             kit.dataset.theme = dark ? "dark" : "light";
           }
           const probe = document.createElement("canvas").getContext("2d");
@@ -153,11 +212,28 @@ try {
             ".ul-hero > a",
             ".ul-dl dt",
             ".ul-empty div",
+            ".ul-stat-head > span:first-child",
+            ".ul-delta",
+            ".ul-stat small",
+            ".ul-card p",
+            ".ul-card small",
+            ".ul-card h3",
+            ".ul-sidebar a",
+            ".ul-sidebar-title",
+            ".ul-count",
+            ".ul-command-trigger",
+            ".ul-files small",
+            ".ul-drop small",
+            ".ul-avatars .ul-avatar",
+            ".ul-cal th",
+            ".ul-cal [aria-pressed=true]",
+            ".ul-badge",
+            ".ul-alert div",
           ];
           const out = [];
           for (const sel of selectors)
             for (const el of document.querySelectorAll(
-              `article .ul-kit ${sel}`,
+              `:is(main > article, .bento) ${sel}`,
             )) {
               const fg = rgba(getComputedStyle(el).color);
               const a = lum(fg),
@@ -167,12 +243,14 @@ try {
             }
           return [...new Set(out)];
         },
-        [theme.name, mode === "dark"],
+        [theme.name, mode === "dark", style.name],
       );
-      assert.deepEqual(failures, [], `${theme.name} ${mode}`);
+      assert.deepEqual(failures, [], `${style.name} ${theme.name} ${mode}`);
     }
   console.log(
     "Rendered contrast passed for",
+    styles.length,
+    "styles x",
     themes.length,
     "themes in light and dark",
   );
@@ -225,6 +303,41 @@ try {
   assert.equal(await page.innerText("[role=tabpanel]:visible"), "Two");
   await page.fill("input", "red");
   assert.equal(await page.locator("li").count(), 1);
+  assert.deepEqual(errors, []);
+  const bundle2 = await build({
+    stdin: {
+      contents: `import {createRoot} from 'react-dom/client';import {Combobox,DatePicker,CommandPalette,Tooltip,Drawer,Button} from '@gege010/ui-lib'; createRoot(document.querySelector('main')).render(<><Combobox label="Station" options={['Ridge 4','Creek bed','North slope']}/><DatePicker label="Date" value="2026-12-18"/><CommandPalette label="Search commands" groups={[{title:'Go to',items:['Stations','Readings']}]}/><Tooltip tip="Explains"><Button>Tip</Button></Tooltip><Drawer trigger="Filters" title="Filters">Body</Drawer></>)`,
+      loader: "tsx",
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    write: false,
+    jsx: "automatic",
+  });
+  await page.goto("about:blank");
+  await page.setContent('<main class="ul-kit"></main>');
+  await page.addStyleTag({ path: "src/style.css" });
+  await page.addScriptTag({ content: bundle2.outputFiles[0].text });
+  await page.fill(".ul-combo input", "no");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.inputValue(".ul-combo input"), "North slope");
+  await page.click(".ul-date summary");
+  await page.focus('[data-date="2026-12-18"]');
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.date), "2026-12-25");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.inputValue(".ul-date input"), "2026-12-25");
+  await page.keyboard.press("Control+k");
+  assert.ok(await page.isVisible(".ul-command"));
+  await page.keyboard.type("read");
+  await page.keyboard.press("Enter");
+  assert.ok(!(await page.isVisible(".ul-command")));
+  await page.focus(".ul-tip button");
+  await page.waitForSelector("[role=tooltip]", { state: "visible" });
+  await page.click("text=Filters");
+  assert.ok(await page.isVisible(".ul-drawer"));
+  await page.click(".ul-drawer footer button");
+  assert.ok(!(await page.isVisible(".ul-drawer")));
   assert.deepEqual(errors, []);
   console.log("React interactions passed, no console errors");
   await page.goto("about:blank");
