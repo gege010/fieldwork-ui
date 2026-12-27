@@ -6,7 +6,7 @@
 
 [![An operations dashboard with a time series, a dark agent conversation and account settings, all built with Fieldwork.](docs/images/screens.png)](#screens)
 
-**[Download the offline gallery](https://github.com/gege010/fieldwork-ui/archive/refs/heads/main.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
+**[Download the offline gallery](https://github.com/gege010/fieldwork-ui/archive/refs/tags/v2.0.0.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
 
 ## Quick start
 
@@ -78,7 +78,7 @@
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/fieldwork-ui.git#main
+npm install git+https://github.com/gege010/fieldwork-ui.git#v2.0.0
 ```
 
 ```tsx
@@ -158,7 +158,7 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-Build `fieldwork.zip` with `python3 package-skill.py` from the repository root and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use fieldwork to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download fieldwork.zip](https://github.com/gege010/fieldwork-ui/releases/download/v2.0.0/fieldwork.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use fieldwork to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Styles
 
