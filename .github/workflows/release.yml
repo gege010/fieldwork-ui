@@ -16,13 +16,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: python3 package-skill.py
-      - name: Attach ui-lib.zip to the GitHub release
+      - name: Attach fieldwork.zip to the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" ui-lib.zip --clobber
+            gh release upload "$TAG" fieldwork.zip --clobber
           else
-            gh release create "$TAG" ui-lib.zip --title "$TAG" --generate-notes
+            gh release create "$TAG" fieldwork.zip --title "$TAG" --generate-notes
           fi

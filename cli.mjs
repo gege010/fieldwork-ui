@@ -17,14 +17,14 @@ const matchAll = (rows) =>
       Object.values(c).join(" ").toLowerCase().includes(t.toLowerCase()),
     ),
   );
-const usage = `ui-lib search [words]                 local components
-ui-lib show NAME | html NAME           one JSX recipe or static fragment
-ui-lib screens [NAME] [--html]         whole pages: JSX, or a standalone HTML file
-ui-lib refs [words]                    external references (links only)
-ui-lib themes [NAME] [--css | --json]  theme presets and their tokens
-ui-lib styles [NAME]                   visual styles: type, shape, depth, motion
-ui-lib rules [words | manual]          design and accessibility rules
-ui-lib check PATH... [--format=text|json|sarif|github] [--fail-on=error|warning|info]`;
+const usage = `fieldwork search [words]                 local components
+fieldwork show NAME | html NAME           one JSX recipe or static fragment
+fieldwork screens [NAME] [--html]         whole pages: JSX, or a standalone HTML file
+fieldwork refs [words]                    external references (links only)
+fieldwork themes [NAME] [--css | --json]  theme presets and their tokens
+fieldwork styles [NAME]                   visual styles: type, shape, depth, motion
+fieldwork rules [words | manual]          design and accessibility rules
+fieldwork check PATH... [--format=text|json|sarif|github] [--fail-on=error|warning|info]`;
 
 if (["search", "refs", "show", "html"].includes(cmd)) {
   const { components, references } = JSON.parse(read("catalog.json"));

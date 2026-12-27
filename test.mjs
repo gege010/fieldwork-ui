@@ -94,19 +94,22 @@ test("Claude and Codex ship one portable skill and matching versions", () => {
   const load = (p) => JSON.parse(readFileSync(p, "utf8"));
   const pkg = load("package.json");
   const plugin = load("plugin.json");
+  assert.equal(pkg.name, "@gege010/fieldwork");
+  assert.equal(plugin.name, "fieldwork");
+  assert.deepEqual(pkg.bin, { fieldwork: "cli.mjs" });
   for (const dir of [".claude-plugin", ".agents/plugins"]) {
     const market = load(dir + "/marketplace.json");
-    assert.equal(market.name, "gege010-ui");
+    assert.equal(market.name, "gege010-fieldwork");
     assert.equal(market.plugins[0].name, plugin.name);
   }
   assert.equal(plugin.version, pkg.version);
   assert.equal(plugin.version, load(".claude-plugin/plugin.json").version);
-  const skill = readFileSync("skills/ui-lib/SKILL.md", "utf8");
+  const skill = readFileSync("skills/fieldwork/SKILL.md", "utf8");
   assert.doesNotMatch(skill, /CLAUDE_PLUGIN_ROOT|CODEX_HOME/);
-  assert.match(skill, /name: ui-lib/);
+  assert.match(skill, /name: fieldwork/);
   assert.match(
-    readFileSync("skills/ui-lib/agents/openai.yaml", "utf8"),
-    /\$ui-lib/,
+    readFileSync("skills/fieldwork/agents/openai.yaml", "utf8"),
+    /\$fieldwork/,
   );
 });
 test("theme tokens keep WCAG AA contrast in light and dark", () => {
@@ -168,7 +171,7 @@ test("user-facing labels use the one display name", () => {
     "Fieldwork",
   );
   assert.match(
-    readFileSync("skills/ui-lib/agents/openai.yaml", "utf8"),
+    readFileSync("skills/fieldwork/agents/openai.yaml", "utf8"),
     /display_name: "Fieldwork"/,
   );
   assert.match(readFileSync("README.md", "utf8"), /^# Fieldwork\n/);

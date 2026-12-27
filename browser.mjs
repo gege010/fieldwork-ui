@@ -353,7 +353,7 @@ try {
   }
   const live = await build({
     stdin: {
-      contents: `import {createRoot} from 'react-dom/client';import {${components.map((c) => c.name)}} from '@gege010/ui-lib';
+      contents: `import {createRoot} from 'react-dom/client';import {${components.map((c) => c.name)}} from '@gege010/fieldwork';
         createRoot(document.querySelector('main')).render(<>${components.map((c) => `<article id="${c.name}"><div className="ul-kit">${c.example}</div></article>`).join("")}</>)`,
       loader: "tsx",
       resolveDir: process.cwd(),
@@ -605,7 +605,7 @@ try {
   }
   const bundle = await build({
     stdin: {
-      contents: `import {createRoot} from 'react-dom/client';import {Dialog,DataTable,Tabs,SearchList} from '@gege010/ui-lib'; createRoot(document.querySelector('main')).render(<><Dialog title="Test" trigger="Open">Details</Dialog><DataTable {...${JSON.stringify(table)}}/><Tabs label="Test" items={[{title:'A',body:'One'},{title:'B',body:'Two'}]}/><SearchList label="Find" items={['red','blue']}/></>)`,
+      contents: `import {createRoot} from 'react-dom/client';import {Dialog,DataTable,Tabs,SearchList} from '@gege010/fieldwork'; createRoot(document.querySelector('main')).render(<><Dialog title="Test" trigger="Open">Details</Dialog><DataTable {...${JSON.stringify(table)}}/><Tabs label="Test" items={[{title:'A',body:'One'},{title:'B',body:'Two'}]}/><SearchList label="Find" items={['red','blue']}/></>)`,
       loader: "tsx",
       resolveDir: process.cwd(),
     },
@@ -629,7 +629,7 @@ try {
   assert.deepEqual(errors, []);
   const bundle2 = await build({
     stdin: {
-      contents: `import {createRoot} from 'react-dom/client';import {Combobox,DatePicker,CommandPalette,Tooltip,Drawer,Button} from '@gege010/ui-lib'; createRoot(document.querySelector('main')).render(<><Combobox label="Station" options={['Ridge 4','Creek bed','North slope']}/><DatePicker label="Date" value="2026-12-18"/><CommandPalette label="Search commands" groups={[{title:'Go to',items:['Stations','Readings']}]}/><Tooltip tip="Explains"><Button>Tip</Button></Tooltip><Drawer trigger="Filters" title="Filters">Body</Drawer></>)`,
+      contents: `import {createRoot} from 'react-dom/client';import {Combobox,DatePicker,CommandPalette,Tooltip,Drawer,Button} from '@gege010/fieldwork'; createRoot(document.querySelector('main')).render(<><Combobox label="Station" options={['Ridge 4','Creek bed','North slope']}/><DatePicker label="Date" value="2026-12-18"/><CommandPalette label="Search commands" groups={[{title:'Go to',items:['Stations','Readings']}]}/><Tooltip tip="Explains"><Button>Tip</Button></Tooltip><Drawer trigger="Filters" title="Filters">Body</Drawer></>)`,
       loader: "tsx",
       resolveDir: process.cwd(),
     },

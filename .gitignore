@@ -3,4 +3,5 @@ node_modules/
 *.tgz
 *.log
 build/
+fieldwork.zip
 ui-lib.zip

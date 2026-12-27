@@ -1,12 +1,12 @@
 # Fieldwork
 
-[![CI](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml) · [Release v1.7.0](https://github.com/gege010/fieldwork-ui/releases/tag/v1.7.0) · [TypeScript definitions](dist/index.d.ts) · [Agent guide](llms.txt)
+[![CI](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml) · [Releases](https://github.com/gege010/fieldwork-ui/releases) · [TypeScript definitions](dist/index.d.ts) · [Agent guide](llms.txt)
 
 **Build interfaces in React or plain HTML from the same set of components.** Browse the gallery offline, copy a working example, then check your own code for accessibility and design issues.
 
 [![An operations dashboard with a time series, a dark agent conversation and account settings, all built with Fieldwork.](docs/images/screens.png)](#screens)
 
-**[Download the offline gallery](https://github.com/gege010/fieldwork-ui/archive/refs/tags/v1.7.0.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
+**[Download the offline gallery](https://github.com/gege010/fieldwork-ui/archive/refs/heads/main.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
 
 ## Quick start
 
@@ -78,12 +78,12 @@
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/fieldwork-ui.git#v1.7.0
+npm install git+https://github.com/gege010/fieldwork-ui.git#main
 ```
 
 ```tsx
-import { Analytics, Button } from '@gege010/ui-lib'
-import '@gege010/ui-lib/style.css'
+import { Analytics, Button } from '@gege010/fieldwork'
+import '@gege010/fieldwork/style.css'
 
 export function Report({series, refresh}: {series: {label:string; value:number}[]; refresh:()=>void}) {
   return <main className="ul-kit" data-theme="dark">
@@ -125,7 +125,7 @@ When repeating fragments, update IDs and their ARIA references. Give each radio 
 
 ## Use with an agent
 
-The [shared skill](skills/ui-lib/SKILL.md) tells agents what to deliver, which choices they can make on their own (components, theme, tokens, copy) and how to verify the work with `check` before they report back. The plugins need no MCP server or separate API key. They do **not** install the React package in your app.
+The [shared skill](skills/fieldwork/SKILL.md) tells agents what to deliver, which choices they can make on their own (components, theme, tokens, copy) and how to verify the work with `check` before they report back. The plugins need no MCP server or separate API key. They do **not** install the React package in your app.
 
 ### Codex
 
@@ -133,14 +133,14 @@ Run in your terminal:
 
 ```sh
 codex plugin marketplace add gege010/fieldwork-ui
-codex plugin add fieldwork@gege010-ui
-codex plugin list --marketplace gege010-ui --json
+codex plugin add fieldwork@gege010-fieldwork
+codex plugin list --marketplace gege010-fieldwork --json
 ```
 
-Start a new session and select `ui-lib` from the `$` picker. Try:
+Start a new session and select `fieldwork` from the `$` picker. Try:
 
 ```text
-$ui-lib Add a sortable orders table. Check negative totals, empty results and mobile layout.
+$fieldwork Add a sortable orders table. Check negative totals, empty results and mobile layout.
 ```
 
 ### Claude Code
@@ -149,16 +149,16 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ```text
 /plugin marketplace add gege010/fieldwork-ui
-/plugin install fieldwork@gege010-ui
+/plugin install fieldwork@gege010-fieldwork
 ```
 
 ```text
-/fieldwork:ui-lib Build a weekly report with a trend chart and a sortable table.
+/fieldwork:fieldwork Build a weekly report with a trend chart and a sortable table.
 ```
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/fieldwork-ui/releases/download/v1.7.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+Build `fieldwork.zip` with `python3 package-skill.py` from the repository root and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use fieldwork to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Styles
 
@@ -176,9 +176,9 @@ A style decides how the kit feels: the typefaces, how round the corners are, whe
 | `playful` | Chunky and friendly. Pressable buttons with a solid base, big radii, Bricolage Grotesque. | `playground` |
 
 ```tsx
-import '@gege010/ui-lib/style.css'
-import '@gege010/ui-lib/themes.css'
-import '@gege010/ui-lib/styles.css'
+import '@gege010/fieldwork/style.css'
+import '@gege010/fieldwork/themes.css'
+import '@gege010/fieldwork/styles.css'
 
 <main className="ul-kit" data-ul-style="bold" data-ul-theme="poster">…</main>
 ```
@@ -204,8 +204,8 @@ Each preset is a set of `--ul-*` colour tokens chosen for a kind of product, and
 | `poster` | Launches, portfolios and campaign pages |
 
 ```tsx
-import '@gege010/ui-lib/style.css'
-import '@gege010/ui-lib/themes.css'
+import '@gege010/fieldwork/style.css'
+import '@gege010/fieldwork/themes.css'
 
 <main className="ul-kit" data-ul-theme="clinic" data-theme="dark">…</main>
 ```
@@ -225,7 +225,7 @@ node cli.mjs check src/ --format=github # inline annotations in Actions
 node cli.mjs rules manual               # what to verify by hand
 ```
 
-It exits with 0 when clean, 2 when it finds errors or warnings (change with `--fail-on`), and 1 when a path cannot be read. Silence one finding with a `ui-lib-ignore RULE` comment on the line or the line before. Each finding names the fix and the WCAG criterion or reason. A clean run does not prove a page is accessible: it cannot test focus order, screen reader output or layouts at real widths, so `rules manual` lists those checks.
+It exits with 0 when clean, 2 when it finds errors or warnings (change with `--fail-on`), and 1 when a path cannot be read. Silence one finding with a `fieldwork-ignore RULE` comment on the line or the line before. Each finding names the fix and the WCAG criterion or reason. A clean run does not prove a page is accessible: it cannot test focus order, screen reader output or layouts at real widths, so `rules manual` lists those checks.
 
 ## CLI
 
@@ -245,7 +245,7 @@ node cli.mjs styles soft
 node cli.mjs check html/
 ```
 
-In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
+In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/fieldwork`.
 
 ### Finding familiar patterns
 
@@ -278,23 +278,24 @@ Use Node 22, npm, Python 3 and Chrome. Set `CHROME` if the executable is outside
 npm ci
 npm test
 npm run browser
-python3 package-skill.py   # optional: builds ui-lib.zip locally
+python3 package-skill.py   # optional: builds fieldwork.zip locally
 ```
 
-Each component lives in `src/components/<Name>.tsx` and is exported from `src/index.ts`. `npm test` type-checks the sources, bundles them into `dist/index.js` and a single `dist/index.d.ts`, rebuilds the fragments, gallery and catalog, and checks theme contrast. Commit the regenerated `dist`, `html`, `index.html`, `themes.css` and `catalog.json`: the plugin, CLI, gallery and git-tag installs use them without a build, and CI fails if they are out of date. `ui-lib.zip` is not committed. Pushing a `v*` tag runs the tests and attaches a fresh `ui-lib.zip` to the GitHub release. Review changes to [examples.json](examples.json) before building: the build runs its JSX. Browser tests cover layout, sorting, keyboard tabs, filtering, dialogs and themes in Chrome. They do not certify accessibility or cross-browser support.
+Each component lives in `src/components/<Name>.tsx` and is exported from `src/index.ts`. `npm test` type-checks the sources, bundles them into `dist/index.js` and a single `dist/index.d.ts`, rebuilds the fragments, gallery and catalog, and checks theme contrast. Commit the regenerated `dist`, `html`, `index.html`, `themes.css` and `catalog.json`: the plugin, CLI, gallery and git-tag installs use them without a build, and CI fails if they are out of date. `fieldwork.zip` is not committed. Pushing a `v*` tag runs the tests and attaches a fresh `fieldwork.zip` to the GitHub release. Review changes to [examples.json](examples.json) before building: the build runs its JSX. Browser tests cover layout, sorting, keyboard tabs, filtering, dialogs and themes in Chrome. They do not certify accessibility or cross-browser support.
 
 
 ## Names
 
-Fieldwork is the kit's name. The install identifiers below keep their original spelling so existing commands keep working:
+**Migrating from 1.x:** Replace `@gege010/ui-lib` in dependencies and imports (including CSS) with `@gege010/fieldwork`. Update scripts to call `fieldwork`, then refresh your lockfile. Re-add the marketplace as `gege010-fieldwork` and install the plugin under its new identifier. Component exports, `.ul-kit` and `--ul-*` tokens are unchanged. Existing `ui-lib-ignore` comments still work; use `fieldwork-ignore` for new code.
 
 | Where | Identifier |
 | --- | --- |
-| npm package | `@gege010/ui-lib` |
+| npm package | `@gege010/fieldwork` |
 | GitHub repository | `gege010/fieldwork-ui` |
-| Plugin marketplace (Codex and Claude Code) | `gege010-ui` |
-| Plugin | `fieldwork` |
-| Agent skill | `ui-lib` |
+| Plugin marketplace (Codex and Claude Code) | `gege010-fieldwork` |
+| CLI | `fieldwork` |
+| Plugin | `fieldwork@gege010-fieldwork` |
+| Agent skill | `fieldwork` |
 
 ## Credits
 

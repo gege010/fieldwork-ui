@@ -547,7 +547,7 @@ export function checkSource(src, file = "input.html") {
   };
   const ignores = new Map();
   src.split("\n").forEach((text, i) => {
-    const m = /ui-lib-ignore\s+([\w\s,-]+?)\s*(?:-->|\*\/|\}|$)/.exec(text);
+    const m = /(?:fieldwork|ui-lib)-ignore\s+([\w\s,-]+?)\s*(?:-->|\*\/|\}|$)/.exec(text);
     if (m)
       for (const id of m[1].split(/[\s,]+/))
         for (const line of [i + 1, i + 2]) ignores.set(`${line}:${id}`, true);
@@ -655,7 +655,7 @@ export function format(result, style = "text") {
   );
   const count = (s) => findings.filter((f) => f.severity === s).length;
   lines.push(
-    `${files.length} files checked: ${count("error")} errors, ${count("warning")} warnings, ${count("info")} notes. Static checks only; see ui-lib rules manual for what to verify by hand.`,
+    `${files.length} files checked: ${count("error")} errors, ${count("warning")} warnings, ${count("info")} notes. Static checks only; see fieldwork rules manual for what to verify by hand.`,
   );
   return lines.join("\n");
 }

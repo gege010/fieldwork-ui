@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldwork"
+  short_description: "Build, theme and check React or HTML interfaces"
+  default_prompt: "Use $fieldwork to implement the requested interface in this project's style and verify its primary flow."

@@ -1,6 +1,6 @@
 {
-  "name": "@gege010/ui-lib",
-  "version": "1.7.0",
+  "name": "@gege010/fieldwork",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -19,7 +19,7 @@
     "./check": "./check.mjs"
   },
   "bin": {
-    "ui-lib": "cli.mjs"
+    "fieldwork": "cli.mjs"
   },
   "peerDependencies": {
     "react": ">=18.3 <20"

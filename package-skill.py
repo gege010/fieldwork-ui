@@ -9,13 +9,13 @@ files = ['AGENTS.md', 'llms.txt', 'catalog.json', 'examples.json', 'cli.mjs', 'c
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'fonts').glob('*')))
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'src/components').glob('*.ts*')))
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'html').glob('**/*.html')))
-skill = (root/'skills/ui-lib/SKILL.md').read_text()
-archive = root/'ui-lib.zip'
+skill = (root/'skills/fieldwork/SKILL.md').read_text()
+archive = root/'fieldwork.zip'
 with ZipFile(archive, 'w') as z:
     for name in ['SKILL.md', *files]:
         payload = skill.encode() if name == 'SKILL.md' else (root/name).read_bytes()
-        z.writestr(ZipInfo('ui-lib/'+name), payload, compress_type=ZIP_DEFLATED)
+        z.writestr(ZipInfo('fieldwork/'+name), payload, compress_type=ZIP_DEFLATED)
 with ZipFile(archive) as z:
     assert z.testzip() is None and len(z.namelist()) == len(files)+1
-    assert b'CLAUDE_PLUGIN_ROOT' not in z.read('ui-lib/SKILL.md')
+    assert b'CLAUDE_PLUGIN_ROOT' not in z.read('fieldwork/SKILL.md')
     print(archive.name, len(z.namelist()), 'files verified')
