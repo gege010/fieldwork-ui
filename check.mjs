@@ -619,7 +619,7 @@ export function format(result, style = "text") {
             tool: {
               driver: {
                 name: "fieldwork-check",
-                informationUri: "https://github.com/gege010/ui-lib",
+                informationUri: "https://github.com/gege010/fieldwork-ui",
                 rules: guidelines
                   .filter((g) => g.automated)
                   .map((g) => ({

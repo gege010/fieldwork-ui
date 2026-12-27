@@ -1,12 +1,12 @@
 # Fieldwork
 
-[![CI](https://github.com/gege010/ui-lib/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gege010/ui-lib/actions/workflows/ci.yml) · [Release v1.7.0](https://github.com/gege010/ui-lib/releases/tag/v1.7.0) · [TypeScript definitions](dist/index.d.ts) · [Agent guide](llms.txt)
+[![CI](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gege010/fieldwork-ui/actions/workflows/ci.yml) · [Release v1.7.0](https://github.com/gege010/fieldwork-ui/releases/tag/v1.7.0) · [TypeScript definitions](dist/index.d.ts) · [Agent guide](llms.txt)
 
 **Build interfaces in React or plain HTML from the same set of components.** Browse the gallery offline, copy a working example, then check your own code for accessibility and design issues.
 
 [![An operations dashboard with a time series, a dark agent conversation and account settings, all built with Fieldwork.](docs/images/screens.png)](#screens)
 
-**[Download the offline gallery](https://github.com/gege010/ui-lib/archive/refs/tags/v1.7.0.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
+**[Download the offline gallery](https://github.com/gege010/fieldwork-ui/archive/refs/tags/v1.7.0.zip)** · [React](#react) · [HTML](#html) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude.ai](#claudeai)
 
 ## Quick start
 
@@ -78,7 +78,7 @@
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.7.0
+npm install git+https://github.com/gege010/fieldwork-ui.git#v1.7.0
 ```
 
 ```tsx
@@ -132,7 +132,7 @@ The [shared skill](skills/ui-lib/SKILL.md) tells agents what to deliver, which c
 Run in your terminal:
 
 ```sh
-codex plugin marketplace add gege010/ui-lib
+codex plugin marketplace add gege010/fieldwork-ui
 codex plugin add fieldwork@gege010-ui
 codex plugin list --marketplace gege010-ui --json
 ```
@@ -148,7 +148,7 @@ $ui-lib Add a sortable orders table. Check negative totals, empty results and mo
 Run these commands inside Claude Code, then start a fresh session or reload plugins:
 
 ```text
-/plugin marketplace add gege010/ui-lib
+/plugin marketplace add gege010/fieldwork-ui
 /plugin install fieldwork@gege010-ui
 ```
 
@@ -158,7 +158,7 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.7.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download ui-lib.zip](https://github.com/gege010/fieldwork-ui/releases/download/v1.7.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Styles
 
@@ -232,8 +232,8 @@ It exits with 0 when clean, 2 when it finds errors or warnings (change with `--f
 With Node 22, run the CLI in a clone without installing dependencies:
 
 ```sh
-git clone https://github.com/gege010/ui-lib.git
-cd ui-lib
+git clone https://github.com/gege010/fieldwork-ui.git
+cd fieldwork-ui
 node cli.mjs search analytics
 node cli.mjs show Dialog
 node cli.mjs screens dashboard
@@ -291,7 +291,7 @@ Fieldwork is the kit's name. The install identifiers below keep their original s
 | Where | Identifier |
 | --- | --- |
 | npm package | `@gege010/ui-lib` |
-| GitHub repository | `gege010/ui-lib` |
+| GitHub repository | `gege010/fieldwork-ui` |
 | Plugin marketplace (Codex and Claude Code) | `gege010-ui` |
 | Plugin | `fieldwork` |
 | Agent skill | `ui-lib` |
@@ -310,4 +310,4 @@ The styles in 1.4 bundle five fonts under the [SIL Open Font License 1.1](https:
 
 ---
 
-[Agent instructions](AGENTS.md) · [CLI reference](llms.txt) · [Catalog](catalog.json) · [Releases](https://github.com/gege010/ui-lib/releases)
+[Agent instructions](AGENTS.md) · [CLI reference](llms.txt) · [Catalog](catalog.json) · [Releases](https://github.com/gege010/fieldwork-ui/releases)
