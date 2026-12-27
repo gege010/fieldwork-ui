@@ -12,7 +12,102 @@ const text = (f) => read(f, "utf8"),
   references = JSON.parse(text("references.json")),
   screens = JSON.parse(text("screens.json"));
 assert.deepEqual(components.map((c) => c.name).sort(), Object.keys(ui).sort());
-// The gallery's opening dashboard, built from the kit itself.
+// Provider terms are discovery hints, not API compatibility or copied blocks.
+const related = {
+  "character-count": "Textarea",
+  "back-link": "Link",
+  "exit-this-page": "ExitThisPage",
+  "input-mask": "InputMask",
+  "area-chart": "LineChart",
+  "autocomplete": "Combobox",
+  "breadcrumb": "Breadcrumbs",
+  "bubble": "Message",
+  "callout": "Alert",
+  "chart": "LineChart",
+  "checkboxes": "CheckboxGroup",
+  "collapsible": "Accordion",
+  "collection": "ItemList",
+  "command": "CommandPalette",
+  "composer": "PromptBox",
+  "data-visualizations": "Analytics",
+  "date-input": "DatePicker",
+  "details": "Accordion",
+  "divider": "Separator",
+  "dropdown-menu": "ActionMenu",
+  "empty": "EmptyState",
+  "error-message": "Field",
+  "file-input": "FileUpload",
+  "form": "Fieldset",
+  "frame": "Card",
+  "generic-header": "Header",
+  "group": "ButtonGroup",
+  "input": "Field",
+  "input-otp": "OtpField",
+  "input-prefix-suffix": "InputGroup",
+  "inset-text": "SummaryBox",
+  "item": "ItemList",
+  "label": "Field",
+  "language-navigation": "LanguageSelector",
+  "list": "ItemList",
+  "memorable-date": "DatePicker",
+  "message-scroller": "Conversation",
+  "meter": "LevelMeter",
+  "modal": "Dialog",
+  "native-select": "Select",
+  "notification-banner": "Banner",
+  "number-field": "Stepper",
+  "one-time-password-field": "OtpField",
+  "panel": "Card",
+  "password-input": "PasswordField",
+  "password-toggle-field": "PasswordField",
+  "preview-card": "HoverCard",
+  "process-list": "Steps",
+  "progress-bar": "Progress",
+  "radio-buttons": "RadioGroup",
+  "radio-card-group": "RadioCards",
+  "radios": "RadioGroup",
+  "range-slider": "Slider",
+  "search": "SearchList",
+  "select-native": "Select",
+  "service-navigation": "NavigationMenu",
+  "sheet": "Drawer",
+  "side-navigation": "Sidebar",
+  "site-alert": "Banner",
+  "spark-chart": "SparkLine",
+  "step-indicator": "Steps",
+  "summary-list": "DescriptionList",
+  "tab-navigation": "Tabs",
+  "table": "DataTable",
+  "tag": "Badge",
+  "text-input": "Field",
+  "typography": "Prose",
+  "validation": "ErrorSummary",
+  "comparator": "Comparison",
+  "contact": "ContactForm",
+  "content": "ContentSection",
+  "faqs": "Faq",
+  "features": "FeatureList",
+  "forgot-password": "AuthForm",
+  "hero-section": "Hero",
+  "login": "AuthForm",
+  "sign-up": "AuthForm",
+  "stats": "StatStrip"
+};
+const normalize = s => s.toLowerCase().replaceAll("-", "");
+const byName = new Map(components.map(c => [normalize(c.name), c.name]));
+for (const ref of references) {
+  const key = ref.source === "tailark" ? ref.name.replace(/^(veil|dusk|mist)-/, "").replace(/-\d+$/, "") : ref.name;
+  if (ref.source === "tailark" && key === "landing") {
+    ref.match = "screen";
+    ref.local = "landing";
+    continue;
+  }
+  const direct = byName.get(normalize(key));
+  ref.local = direct ?? related[key] ?? null;
+  ref.match = !ref.local ? "external" : direct && key === ref.name && !related[key] ? "name" : "related";
+  assert.ok(!ref.local || byName.has(normalize(ref.local)), ref.name);
+}
+const keywords = name => [...new Set(references.filter(r => r.local === name).flatMap(r => [r.source,r.name]))].join(" ");
 // The gallery's opening boards: small working screens built from the kit.
 const boards = {
   ops: `<>
@@ -73,7 +168,7 @@ let cards = "";
 components.forEach(({ name, group, when, example }, i) => {
   const markup = `<div class="ul-kit"${name === "SearchList" ? " data-ul-search" : ""}>${renderToStaticMarkup(examples[i], { identifierPrefix: name })}</div>`;
   write(`html/${name}.html`, markup + "\n");
-  cards += `<article data-group="${group}" id="${name}"><div class="meta"><small>${group}</small><h2>${name}</h2><p>${when}</p></div><div class="sample">${markup}<details class="source"><summary>View code</summary><pre>${escape(example)}</pre><pre>${escape(markup)}</pre></details></div></article>`;
+  cards += `<article data-terms="${escape(keywords(name)).replaceAll('"', "&quot;")}" data-group="${group}" id="${name}"><div class="meta"><small>${group}</small><h2>${name}</h2><p>${when}</p></div><div class="sample">${markup}<details class="source"><summary>View code</summary><pre>${escape(example)}</pre><pre>${escape(markup)}</pre></details></div></article>`;
 });
 // Whole pages composed from the kit, each a standalone file.
 mkdirSync("html/screens", { recursive: true });

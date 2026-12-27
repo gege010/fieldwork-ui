@@ -954,4 +954,154 @@ export declare function AuthForm({ mode, title, submit, description, providers, 
     action?: string;
     onSubmit?: (data: FormData) => void | Promise<void>;
 }): import("react").JSX.Element;
+/** A read-only month, Monday first. For a selectable date use DatePicker. */
+export declare function Calendar({ month, events, }: {
+    month: string;
+    events?: {
+        date: string;
+        title: string;
+        href: string;
+    }[];
+}): import("react").JSX.Element;
+/** Linear interpolation across sorted finite observations. Whiskers show min and max. */
+export declare function Distribution({ label, values, unit, }: {
+    label: string;
+    values: number[];
+    unit?: string;
+}): import("react").JSX.Element;
+export declare function Fieldset({ legend, hint, disabled, children, }: {
+    legend: string;
+    hint?: string;
+    disabled?: boolean;
+    children: Node;
+}): import("react").JSX.Element;
+export declare function TimePicker({ minutes, ...props }: Omit<Props<"input">, "type" | "step"> & {
+    label: string;
+    hint?: string;
+    error?: string;
+    minutes?: number;
+}): import("react").JSX.Element;
+export declare function TaskList({ label, tasks, }: {
+    label: string;
+    tasks: {
+        title: string;
+        status: string;
+        href?: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function LanguageSelector({ label, current, links, }: {
+    label: string;
+    current: string;
+    links: {
+        lang: string;
+        text: string;
+        href: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function InPageNavigation({ label, sections, }: {
+    label: string;
+    sections: {
+        id: string;
+        title: string;
+    }[];
+}): import("react").JSX.Element;
+export declare function SkipLink({ target, children, }: {
+    target: string;
+    children: string;
+}): import("react").JSX.Element;
+export declare function SummaryBox({ title, points, }: {
+    title: string;
+    points: string[];
+}): import("react").JSX.Element;
+export declare function WarningText({ title, children }: Children & {
+    title: string;
+}): import("react").JSX.Element;
+export declare function PhaseBanner({ phase, href, link, children, }: Children & {
+    phase: string;
+    href: string;
+    link: string;
+}): import("react").JSX.Element;
+export declare function Feedback({ question, action, yes, no, }: {
+    question: string;
+    action: string;
+    yes?: string;
+    no?: string;
+}): import("react").JSX.Element;
+export declare function CookieBanner({ title, action, policy, children, }: Children & {
+    title: string;
+    action: string;
+    policy: string;
+}): import("react").JSX.Element;
+export declare function PlanSwitcher({ monthly, annual, }: {
+    monthly: Node;
+    annual: Node;
+}): import("react").JSX.Element;
+export declare function FeatureSpotlight({ title, items, media, }: {
+    title: string;
+    items: {
+        title: string;
+        body: Node;
+    }[];
+    media?: Node;
+}): import("react").JSX.Element;
+export declare function CaseStudy({ category, title, href, link, children, }: Children & {
+    category: string;
+    title: string;
+    href: string;
+    link: string;
+}): import("react").JSX.Element;
+export declare function Newsletter({ title, action, description, }: {
+    title: string;
+    action: string;
+    description: string;
+}): import("react").JSX.Element;
+export declare function Direction({ dir, lang, children, }: Children & {
+    dir?: "ltr" | "rtl" | "auto";
+    lang?: string;
+}): import("react").JSX.Element;
+export declare function Link({ href, children, back, newTab, }: {
+    href: string;
+    children: string;
+    back?: boolean;
+    newTab?: boolean;
+}): import("react").JSX.Element;
+declare const paths: {
+    check: string;
+    close: string;
+    download: string;
+    clock: string;
+    location: string;
+};
+export declare function Icon({ name, label, }: {
+    name: keyof typeof paths;
+    label?: string;
+}): import("react").JSX.Element;
+export declare function IconList({ items }: {
+    items: {
+        icon: Node;
+        text: Node;
+    }[];
+}): import("react").JSX.Element;
+export declare function Identifier({ service, owner, href, policies, }: {
+    service: string;
+    owner: string;
+    href: string;
+    policies: {
+        title: string;
+        href: string;
+    }[];
+}): import("react").JSX.Element;
+/** ASCII digits. Accept plain or grouped input; keep invalid text intact for correction. */
+export declare function InputMask({ label, groups, name, required, defaultValue, }: {
+    label: string;
+    groups: number[];
+    name?: string;
+    required?: boolean;
+    defaultValue?: string;
+}): import("react").JSX.Element;
+/** Navigation only. Not a history scrubber or a complete safety flow. */
+export declare function ExitThisPage({ href, label, }: {
+    href: string;
+    label?: string;
+}): import("react").JSX.Element;
 export {};

@@ -28,5 +28,47 @@
     "title": "Agent conversation",
     "when": "Chat with an agent that shows its work and asks before acting",
     "code": "<main className=\"ul-page\" data-width=\"narrow\">\n  <h1>Survey assistant</h1>\n  <Conversation label=\"Survey assistant\" height=\"34rem\" footer={<PromptBox label=\"Ask about your stations\" placeholder=\"Which stations need a visit?\" submit=\"Send\" />}>\n    <Marker>Today</Marker>\n    <Message from=\"You\" mine><p>Clear out old exports and tell me which stations need a visit.</p><Attachment name=\"stations.csv\" detail=\"12 KB\" /></Message>\n    <Trace label=\"Steps\" steps={[{title:\"Read station list\",time:\"0.4 s\"},{title:\"Queried readings\",time:\"1.2 s\",output:<pre>412 rows, 1 Dec to 18 Dec</pre>}]} />\n    <Message from=\"Assistant\" note=\"Based on 412 readings\" actions={<Button variant=\"quiet\">Copy</Button>}><Prose><p>Two stations need a visit:</p><ul><li><strong>Ridge 7</strong> stopped reporting at 06:10.</li><li><strong>Old quarry</strong> is at 9% battery.</li></ul></Prose></Message>\n    <ApprovalCard title=\"Delete 3 old exports?\" request=\"rm exports/2023-*.csv\" effects={[\"Removes 3 files, 48 MB\",\"Cannot be undone\"]} />\n    <Marker busy>Waiting for your answer</Marker>\n  </Conversation>\n</main>"
+  },
+  {
+    "name": "pricing",
+    "title": "Choose a workspace",
+    "when": "Switch billing period and compare plans",
+    "code": "<main className=\"ul-page\">\n  <h1>Choose a workspace</h1>\n  <PlanSwitcher monthly={<div className=\"ul-grid\"><Pricing title=\"Solo\" price=\"$10 / month\" features={[\"1 editor\",\"Unlimited drafts\"]}><a href=\"sign-up.html?plan=solo-month\">Start solo</a></Pricing><Pricing title=\"Studio\" price=\"$30 / month\" features={[\"5 editors\",\"Shared review\"]}><a href=\"sign-up.html?plan=studio-month\">Start a studio</a></Pricing></div>} annual={<div className=\"ul-grid\"><Pricing title=\"Solo\" price=\"$96 / year\" features={[\"1 editor\",\"Unlimited drafts\"]}><a href=\"sign-up.html?plan=solo-year\">Start solo</a></Pricing><Pricing title=\"Studio\" price=\"$288 / year\" features={[\"5 editors\",\"Shared review\"]}><a href=\"sign-up.html?plan=studio-year\">Start a studio</a></Pricing></div>} />\n  <Faq title=\"Billing questions\" items={[{question:\"When am I billed?\",answer:\"At the beginning of each selected period.\"},{question:\"Can I try it first?\",answer:\"Try the sample workspace before choosing a plan.\"}]} />\n</main>"
+  },
+  {
+    "name": "sign-up",
+    "title": "Join the studio",
+    "when": "Create an account with a link back to login",
+    "code": "<main className=\"ul-page\">\n  <h1>Join the studio</h1>\n  <AuthForm mode=\"signup\" action=\"/signup\" footer={<a href=\"sign-in.html\">Already registered? Log in</a>} />\n</main>"
+  },
+  {
+    "name": "forgot-password",
+    "title": "Recover access",
+    "when": "Request a password reset link",
+    "code": "<main className=\"ul-page\">\n  <h1>Recover access</h1>\n  <AuthForm mode=\"reset\" action=\"/reset\" description=\"Enter your account email to request a reset link.\" footer={<a href=\"sign-in.html\">Return to login</a>} />\n</main>"
+  },
+  {
+    "name": "contact",
+    "title": "Talk to the team",
+    "when": "Contact support or answer a common question",
+    "code": "<main className=\"ul-page\">\n  <h1>Talk to the team</h1>\n  <ContactForm title=\"Send a request\" action=\"/support\" topics={[\"Account access\",\"Billing\",\"Other\"]}><p>For your security, leave passwords out of your message.</p></ContactForm>\n  <Faq title=\"Quick answers\" items={[{question:\"Where are my invoices?\",answer:\"Open the billing tab in Settings.\"}]} />\n</main>"
+  },
+  {
+    "name": "application",
+    "title": "Book a site visit",
+    "when": "Public service task list, scheduled days and form",
+    "code": "<main className=\"ul-page\">\n  <h1>Book a site visit</h1>\n  <PhaseBanner phase=\"Beta\" href=\"#feedback\" link=\"Give feedback\">New visit request form</PhaseBanner>\n  <TaskList label=\"Visit request\" tasks={[{title:\"Check the schedule\",href:\"#dates\",status:\"Step 1\"},{title:\"Request a visit\",href:\"#request\",status:\"Step 2\"}]} />\n  <div className=\"ul-grid\">\n  <section id=\"dates\"><h2>Visit schedule</h2><Calendar month=\"2028-02\" events={[{date:\"2028-02-29\",title:\"Last day to visit\",href:\"#request\"}]} /></section>\n  <form id=\"request\" method=\"post\" action=\"/visits\"><Fieldset legend=\"Visit details\" hint=\"All times are local.\"><Field label=\"Visit date\" name=\"date\" type=\"date\" min=\"2028-02-01\" max=\"2028-02-29\" required /><TimePicker label=\"Arrival\" name=\"time\" min=\"09:00\" max=\"17:00\" minutes={15} required /><Textarea count label=\"Access needs (optional)\" name=\"notes\" maxLength={200} /><Button type=\"submit\">Request visit</Button></Fieldset></form>\n  </div>\n  <div id=\"feedback\"><Feedback question=\"Was this form clear?\" action=\"/feedback\" /></div>\n</main>"
+  },
+  {
+    "name": "report",
+    "title": "Response times",
+    "when": "Inspect an area series, distribution and notes",
+    "code": "<main className=\"ul-page\">\n  <h1>Response times</h1>\n  <InPageNavigation label=\"In this report\" sections={[{id:\"trend\",title:\"Daily readings\"},{id:\"spread\",title:\"Spread\"}]} />\n  <section id=\"trend\"><h2>Daily readings</h2><LineChart area label=\"Minutes until first reply\" labels={[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"]} series={[{name:\"Support\",values:[4,15,8,10,13]}]} unit=\" min\" /></section>\n  <section id=\"spread\"><h2>Spread</h2><Distribution label=\"First replies\" values={[4,15,8,10,13]} unit=\" min\" /></section>\n  <SummaryBox title=\"Reading notes\" points={[\"Tuesday had the longest wait.\",\"Weekends are excluded.\"]} />\n</main>"
+  },
+  {
+    "name": "journal",
+    "title": "Along the river",
+    "when": "Editorial landing with featured stories and subscription",
+    "code": "<main className=\"ul-page\">\n  <h1>Along the river</h1>\n  <FeatureSpotlight title=\"A field guide to the river\" items={[{title:\"Start at the estuary\",body:\"Follow the tidal path inland from the harbour.\"},{title:\"Walk upstream\",body:\"Use the towpath to reach the reed beds.\"}]} media={<StatStrip items={[{label:\"Walks\",value:\"2\"},{label:\"Distance\",value:\"9 km\"}]} />} />\n  <div className=\"ul-grid\"><CaseStudy category=\"Coast\" title=\"Tide lines\" href=\"#walks\" link=\"See itinerary\">The first four kilometres follow the water.</CaseStudy><CaseStudy category=\"Wetlands\" title=\"Reed beds\" href=\"#walks\" link=\"See itinerary\">Five kilometres of quiet paths beyond the lock.</CaseStudy></div>\n  <section id=\"walks\"><h2>Itinerary</h2><Timeline events={[{date:\"09:00\",title:\"Meet at the harbour\"},{date:\"10:30\",title:\"Cross the lock\"}]} /></section>\n  <Newsletter title=\"Get the next guide\" description=\"One walk each month.\" action=\"/subscribe\" />\n</main>"
   }
 ]

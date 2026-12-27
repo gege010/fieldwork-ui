@@ -28,11 +28,14 @@ ui-lib check PATH... [--format=text|json|sarif|github] [--fail-on=error|warning|
 
 if (["search", "refs", "show", "html"].includes(cmd)) {
   const { components, references } = JSON.parse(read("catalog.json"));
+  const matches = new Set(cmd === "search" ? matchAll(references.map(({source, name, local}) => ({source, name, local}))).map(r => r.local) : []);
   const entry = components.find((c) => c.name.toLowerCase() === query);
   if (cmd === "search" || cmd === "refs")
     console.log(
       JSON.stringify(
-        matchAll(cmd === "refs" ? references : components),
+        cmd === "refs" ? matchAll(references) : components.filter(c =>
+          matchAll([c]).length || matches.has(c.name)
+        ),
         null,
         2,
       ),

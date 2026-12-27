@@ -1,5 +1,17 @@
 // Optional progressive enhancement for the static examples only.
 (() => {
+  document.addEventListener("focusout", ({target}) => {
+    if (!target.matches(".ul-kit input[data-ul-mask]")) return;
+    if (!target.value || !target.validity.valid) return;
+    const digits = target.value.replaceAll("-", "");
+    let start = 0;
+    target.value = target.dataset.ulMask.split(",").map(n => {
+      const end = start + Number(n);
+      const group = digits.slice(start, end);
+      start = end;
+      return group;
+    }).join("-");
+  });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b?.closest(".ul-kit")) return;

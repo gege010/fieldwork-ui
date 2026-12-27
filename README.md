@@ -2,14 +2,14 @@
 
 **A component kit, theme set and design checker that people and coding agents can share.**
 
-120 accessible React components with matching HTML, five complete screens, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
+144 typed React components with matching HTML, twelve sample screens, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
 
 ![The same dashboard in all six styles: Field, Studio, Soft, Bold, Editorial and Playful. Each changes the type, shapes, depth and surfaces, not only the colours.](docs/images/styles.png)
 
 | | What you get |
 | --- | --- |
-| **Components** | 120 parts for dashboards, forms, navigation, overlays, feedback, agent conversations and landing pages, including multi-series charts, a data grid, menus, date ranges, a command palette, tool traces and approval cards. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
-| **Screens** | Five whole pages to start from: dashboard, settings, sign-in, product page and agent conversation. JSX, or a standalone HTML file. |
+| **Components** | 144 parts for dashboards, forms, navigation, overlays, feedback, agent conversations and landing pages, including multi-series charts, a data grid, menus, date ranges, a command palette, tool traces and approval cards. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Screens** | Twelve starting points for operations, accounts, product pages, publishing and public services. JSX, or a standalone HTML file. |
 | **Styles** | Six looks (Field, Studio, Soft, Bold, Editorial, Playful) that change type, radius, borders, shadows, surfaces and motion. Five open-licence fonts are bundled. |
 | **Themes** | Nine colour presets, exported as CSS or design tokens. Any style works with any theme. Override any `--ul-*` variable to match your brand. |
 | **Check** | 39 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
@@ -54,6 +54,13 @@
 | [sign-in](html/screens/sign-in.html) | Email and password, single sign-on and password recovery |
 | [landing](html/screens/landing.html) | A product page from announcement to contact form |
 | [agent-chat](html/screens/agent-chat.html) | Messages, the steps an agent took and a request for approval |
+| [pricing](html/screens/pricing.html) | Switch billing period and compare plans |
+| [sign-up](html/screens/sign-up.html) | Create an account with a link back to login |
+| [forgot-password](html/screens/forgot-password.html) | Request a password reset link |
+| [contact](html/screens/contact.html) | Contact support or answer a common question |
+| [application](html/screens/application.html) | Public service task list, scheduled days and form |
+| [report](html/screens/report.html) | Inspect an area series, distribution and notes |
+| [journal](html/screens/journal.html) | Editorial landing with featured stories and subscription |
 
 `node cli.mjs screens dashboard` prints the JSX and `--html` prints the standalone page. The names, figures and quotes are samples: replace them before you publish.
 
@@ -229,7 +236,11 @@ node cli.mjs check html/
 
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-`search`, `show` and `html` use the 120 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+`search`, `show` and `html` use the 144 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+
+Try `node cli.mjs search shadcn sheet` for Drawer or `node cli.mjs refs tailark dusk-landing-1` for landing page leads. The gallery also recognizes provider terms. In `refs`, `local` names a Fieldwork recipe. `match` distinguishes a normalized name (`name`), a starting point (`related`) and a whole page (`screen`). A name match is not API compatibility. Many variants share one recipe: this does **not** reproduce 502 designs.
+
+Connect example POST routes to your backend before deployment. The gallery prevents submission. CookieBanner does not store consent. InputMask groups numeric codes on blur, not arbitrary patterns. ExitThisPage is a basic no-referrer HTTPS link, not a full emergency exit system: no keyboard shortcut, no history erasure, and Back can return to this page. Replace the destination and test your safety flow. The report uses sample data, and Calendar shows events, not a date selector.
 
 | Source | Entries | Best for | License |
 | --- | --- | --- | --- |

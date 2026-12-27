@@ -464,10 +464,48 @@ test("the CLI prints every screen as JSX and as a standalone page", async () => 
   const { execFileSync, spawnSync } = await import("node:child_process");
   const run = (...args) => execFileSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" });
   const screens = JSON.parse(run("screens"));
-  assert.equal(screens.length, 5);
+  assert.equal(screens.length, 12);
   for (const { name } of screens) {
     assert.match(run("screens", name), /ul-page/);
     assert.match(run("screens", name, "--html"), /^<!doctype html>/);
   }
   assert.notEqual(spawnSync(process.execPath, ["cli.mjs", "screens", "nope"]).status, 0);
+});
+
+test("reference matches resolve to local recipes or screens", () => {
+  const { references, components } = JSON.parse(readFileSync("catalog.json"));
+  const names = new Set(components.map(c => c.name));
+  for (const r of references) {
+    if (r.match === "screen") {
+      assert.ok(existsSync(`html/screens/${r.local}.html`));
+      continue;
+    }
+    assert.ok(names.has(r.local), `${r.source}/${r.name}`);
+    assert.ok(["name", "related"].includes(r.match));
+  }
+  const search = (...terms) => JSON.parse(spawnSync(process.execPath, ["cli.mjs", "search", ...terms]).stdout);
+  assert.deepEqual(search("shadcn", "sheet").map(c => c.name), ["Drawer"]);
+  assert.ok(search("tailark", "veil-hero-section-1").some(c => c.name === "Hero"));
+});
+test("calendar, count, area and distribution boundary cases", async () => {
+  const {Calendar, Textarea, LineChart, Distribution} = await import("./dist/index.js");
+  const month = render(h(Calendar, {month:"2024-02"}));
+  assert.match(month, /2024-02-29/);
+  assert.doesNotMatch(month, /2024-02-30/);
+  assert.throws(() => render(h(Calendar, {month:"2025-13"})), RangeError);
+  assert.match(render(h(Textarea, {label:"Note",count:true,maxLength:8,defaultValue:"Hi"})), /6 characters left/);
+  for (const values of [[], [0,0], [-4, -1, 2], [NaN]]) {
+    const markup = render(h(Distribution, {label:"Samples", values}));
+    assert.doesNotMatch(markup, /NaN|Infinity/);
+    assert.match(markup, values.some(Number.isFinite) ? /Median/ : /No data/);
+    assert.doesNotMatch(render(h(LineChart,{label:"A", area:true, labels:values.map(String), series:[{name:"A",values}]})), /NaN|Infinity/);
+  }
+});
+
+test("reject unsafe exit URLs and invalid masks", async () => {
+  const {ExitThisPage,InputMask} = await import("./dist/index.js");
+  for (const href of ["javascript:void(0)","http://example.org", "https://user@example.org/"]) {
+    assert.throws(() => render(h(ExitThisPage,{href})),TypeError);
+  }
+  for (const groups of [[],[0],[2.5],[40,30]]) assert.throws(() => render(h(InputMask,{label:"ID",groups})),RangeError);
 });

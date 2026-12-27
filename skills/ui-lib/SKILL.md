@@ -30,3 +30,5 @@ Ask first before adding dependencies, replacing the project's design system, or 
 3. Run the project's own tests and linters.
 
 If one part is blocked, finish the rest and say exactly what is missing and why. Report concrete results, not intentions.
+
+Provider lookup: `search shadcn sheet` returns Drawer. In `refs`, inspect `local` and `match`: name and related identify component leads, screen points to `screens NAME`. Never assume exact parity. POST forms need a backend; ExitThisPage is a navigation link only and does not clear history.

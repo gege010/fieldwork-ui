@@ -14,6 +14,30 @@ async function newParts(page, react) {
   const $ = (q) => page.locator(q),
     press = (k) => page.keyboard.press(k),
     active = () => page.evaluate(() => document.activeElement.textContent.trim());
+  const mask = $("#InputMask input");
+  await mask.fill("12345678");
+  await press("Tab");
+  assert.equal(await mask.inputValue(), "123-456-78");
+  await mask.fill("12bad");
+  await press("Tab");
+  assert.equal(await mask.inputValue(), "12bad");
+  assert.ok(await mask.evaluate(el => el.validity.patternMismatch));
+  assert.equal(await $("#ExitThisPage a").getAttribute("rel"), "nofollow noreferrer");
+  const count = $("#Textarea textarea");
+  await count.fill("abc");
+  assert.equal(await $("#Textarea [data-ul-count]").innerText(), "77 characters left");
+  await $("#PlanSwitcher input[value=month]").focus();
+  await press("ArrowRight");
+  assert.ok(await $("#PlanSwitcher [data-term=year]").isVisible());
+  assert.ok(!(await $("#PlanSwitcher [data-term=month]").isVisible()));
+  await press("ArrowLeft");
+  assert.ok(await $("#PlanSwitcher [data-term=month]").isVisible());
+  await $("#FeatureSpotlight summary").last().press("Enter");
+  assert.equal(await $("#FeatureSpotlight details[open]").count(),2);
+  await $("#TimePicker input").fill("10:07");
+  assert.ok(await $("#TimePicker input").evaluate(el => el.validity.stepMismatch));
+  await $("#SkipLink a").focus();
+  assert.ok(await $("#SkipLink a").evaluate(el => el.offsetWidth > 1));
   // Data grid
   const rows = $("#DataGrid tbody tr:visible");
   assert.equal(await rows.count(), 4);
@@ -195,6 +219,8 @@ try {
       ),
     );
     await page.screenshot({ path: join(tmpdir(), `kit-${width}.png`) });
+    await page.fill("#query", "shadcn sheet");
+    assert.ok(await page.isVisible("#Drawer"));
     await page.fill("#query", "Dialog");
     // Dialog and AlertDialog.
     assert.equal(await page.locator("main > article:visible").count(), 2);
@@ -402,6 +428,11 @@ try {
           };
           const selectors = [
             ".ul-button",
+            ".ul-month caption",
+            ".ul-inset strong",
+            ".ul-distribution dt",
+            ".ul-period label",
+            ".ul-case small",
             ".ul-button[data-variant=secondary]",
             ".ul-badge[data-tone=positive]",
             ".ul-alert[data-tone=negative] strong",

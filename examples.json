@@ -111,7 +111,7 @@
     "name": "Textarea",
     "group": "Controls",
     "when": "Collect longer feedback",
-    "example": "<Textarea label=\"Release notes\" rows={4} />"
+    "example": "<Textarea label=\"Release notes\" rows={4} count maxLength={80} />"
   },
   {
     "name": "Select",
@@ -718,5 +718,149 @@
     "group": "Forms",
     "when": "Log in, sign up or reset a password",
     "example": "<AuthForm forgot={{text:\"Forgot your password?\",href:\"#AuthForm\"}} providers={[{text:\"Continue with single sign-on\",href:\"#AuthForm\"}]} />"
+  },
+  {
+    "name": "Calendar",
+    "group": "Data",
+    "when": "Read a month and follow links on scheduled days",
+    "example": "<Calendar month=\"2028-02\" events={[{date:\"2028-02-29\",title:\"Review notes\",href:\"#TaskList\"}]} />"
+  },
+  {
+    "name": "Distribution",
+    "group": "Charts",
+    "when": "Read sample range, median and quartiles without assuming a normal distribution",
+    "example": "<Distribution label=\"Resolution time\" unit=\" min\" values={[4,8,10,11,17,21,36]} />"
+  },
+  {
+    "name": "Fieldset",
+    "group": "Forms",
+    "when": "Group related inputs with a legend and shared hint",
+    "example": "<Fieldset legend=\"Arrival\"><Field label=\"Day\" type=\"date\" /><TimePicker label=\"Time\" /></Fieldset>"
+  },
+  {
+    "name": "TimePicker",
+    "group": "Controls",
+    "when": "Choose a local time with optional opening hours and minute increments",
+    "example": "<TimePicker label=\"Start time\" min=\"09:00\" max=\"17:00\" minutes={15} defaultValue=\"09:30\" />"
+  },
+  {
+    "name": "TaskList",
+    "group": "Navigation",
+    "when": "Resume an application by section with completion and locked states",
+    "example": "<TaskList label=\"Field report\" tasks={[{title:\"Visit date\",status:\"Done\",href:\"#Calendar\"},{title:\"Notes\",status:\"In progress\",href:\"#Textarea\"},{title:\"Sign off\",status:\"Locked\"}]} />"
+  },
+  {
+    "name": "LanguageSelector",
+    "group": "Navigation",
+    "when": "Link to translations using each language’s own name and reading direction",
+    "example": "<LanguageSelector label=\"Language\" current=\"en\" links={[{lang:\"en\",text:\"English\",href:\"?lang=en\"},{lang:\"id\",text:\"Bahasa Indonesia\",href:\"?lang=id\"},{lang:\"ar\",text:\"العربية\",href:\"?lang=ar\"}]} />"
+  },
+  {
+    "name": "InPageNavigation",
+    "group": "Navigation",
+    "when": "Jump to headings within a long page",
+    "example": "<InPageNavigation label=\"On this page\" sections={[{id:\"Fieldset\",title:\"Arrival\"},{id:\"Calendar\",title:\"Schedule\"}]} />"
+  },
+  {
+    "name": "SkipLink",
+    "group": "Navigation",
+    "when": "Bypass repeated navigation on keyboard focus",
+    "example": "<SkipLink target=\"TaskList\">Skip to tasks</SkipLink>"
+  },
+  {
+    "name": "SummaryBox",
+    "group": "Content",
+    "when": "Highlight key points in a long article",
+    "example": "<SummaryBox title=\"Before your visit\" points={[\"Bring a photo ID.\",\"Arrive ten minutes early.\"]} />"
+  },
+  {
+    "name": "WarningText",
+    "group": "Feedback",
+    "when": "Emphasize a consequence before a decision",
+    "example": "<WarningText title=\"Permanent change\">Archived keys cannot be restored.</WarningText>"
+  },
+  {
+    "name": "PhaseBanner",
+    "group": "Feedback",
+    "when": "Announce a beta service and offer feedback",
+    "example": "<PhaseBanner phase=\"Beta\" href=\"#ContactForm\" link=\"Give feedback\">This service is being tested.</PhaseBanner>"
+  },
+  {
+    "name": "Feedback",
+    "group": "Forms",
+    "when": "Collect a helpfulness vote via a native POST form",
+    "example": "<Feedback question=\"Was this guide useful?\" action=\"/feedback\" />"
+  },
+  {
+    "name": "CookieBanner",
+    "group": "Forms",
+    "when": "Ask for opt-in or essential cookies only; the server must persist and enforce the choice",
+    "example": "<CookieBanner title=\"Analytics cookies\" action=\"/consent\" policy=\"/privacy\">Optional analytics help us improve search.</CookieBanner>"
+  },
+  {
+    "name": "PlanSwitcher",
+    "group": "Marketing",
+    "when": "Switch between monthly and annual offers without hiding the billing period",
+    "example": "<PlanSwitcher monthly={<Pricing title=\"Team\" price=\"$10 monthly\" features={[\"Cancel monthly\"]}> <a href=\"#Comparison\">Compare plans</a></Pricing>} annual={<Pricing title=\"Team\" price=\"$96 annually\" features={[\"One invoice per year\"]}> <a href=\"#Comparison\">Compare plans</a></Pricing>} />"
+  },
+  {
+    "name": "FeatureSpotlight",
+    "group": "Marketing",
+    "when": "Reveal product features progressively with supporting media",
+    "example": "<FeatureSpotlight title=\"Survey toolkit\" items={[{title:\"Capture\",body:\"Save a draft offline.\"},{title:\"Share\",body:\"Publish a read-only link.\"}]} />"
+  },
+  {
+    "name": "CaseStudy",
+    "group": "Marketing",
+    "when": "Present a project outcome with a linked case study",
+    "example": "<CaseStudy category=\"Field notes\" title=\"Mapping river access\" href=\"#Timeline\" link=\"Read the timeline\">How a volunteer crew documented the east bank.</CaseStudy>"
+  },
+  {
+    "name": "Newsletter",
+    "group": "Marketing",
+    "when": "Subscribe by email with native validation and explicit terms",
+    "example": "<Newsletter title=\"Field letters\" action=\"/subscribe\" description=\"One research note each month. Unsubscribe any time.\" />"
+  },
+  {
+    "name": "Direction",
+    "group": "Layout",
+    "when": "Isolate multilingual text with explicit or automatic reading direction",
+    "example": "<Direction dir=\"rtl\" lang=\"ar\">موعد الزيارة <bdi>09:30</bdi></Direction>"
+  },
+  {
+    "name": "Link",
+    "group": "Navigation",
+    "when": "Label an external destination or return to a previous step",
+    "example": "<Link href=\"#TaskList\" back>Return to tasks</Link>"
+  },
+  {
+    "name": "Icon",
+    "group": "Content",
+    "when": "Small inline status and action symbols; omit label for decorative use",
+    "example": "<Icon name=\"check\" label=\"Completed\" />"
+  },
+  {
+    "name": "IconList",
+    "group": "Content",
+    "when": "Pair each list entry with a decorative symbol",
+    "example": "<IconList items={[{icon:<Icon name=\"location\" />,text:\"North entrance\"},{icon:<Icon name=\"clock\" />,text:\"Doors open at 09:00\"}]} />"
+  },
+  {
+    "name": "Identifier",
+    "group": "Content",
+    "when": "Identify the organization responsible for a service and link its policies",
+    "example": "<Identifier service=\"Trail register\" owner=\"Parks team\" href=\"#Team\" policies={[{title:\"Terms\",href:\"#Prose\"},{title:\"Support\",href:\"#ContactForm\"}]} />"
+  },
+  {
+    "name": "InputMask",
+    "group": "Forms",
+    "when": "Format a complete numeric reference on blur without changing invalid input",
+    "example": "<InputMask label=\"Booking reference\" groups={[3,3,2]} name=\"booking\" />"
+  },
+  {
+    "name": "ExitThisPage",
+    "group": "Navigation",
+    "when": "Leave for a trusted HTTPS destination; does not erase browsing history",
+    "example": "<ExitThisPage href=\"https://example.org/\" />"
   }
 ]

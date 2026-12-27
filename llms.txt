@@ -1,7 +1,7 @@
 # Fieldwork (npm package @gege010/ui-lib)
 Node 22+, offline CLI, no service or keys. Every command is read-only.
-- node cli.mjs search [term] — 120 built-in React/HTML components. Try charts, data, controls, forms, navigation, feedback, layout, content, conversation, marketing.
-- node cli.mjs screens [NAME] — whole pages composed from the kit (dashboard, settings, sign-in, landing, agent-chat). Prints JSX; --html prints a standalone page. Replace the sample content.
+- node cli.mjs search [term] — 144 built-in React/HTML components. Try charts, data, controls, forms, navigation, feedback, layout, content, conversation, marketing.
+- node cli.mjs screens [NAME] — whole pages composed from the kit (dashboard, settings, sign-in, landing, agent-chat, pricing, sign-up, forgot-password, contact, application, report, journal). Prints JSX; --html prints a standalone page. Replace the sample content.
 - node cli.mjs show TrendChart — one JSX recipe. Import its named export and @gege010/ui-lib/style.css; wrap in .ul-kit.
 - node cli.mjs html Accordion — static fragment; use src/style.css and optional html-behavior.js once.
 - node cli.mjs styles [NAME] — visual styles (field, studio, soft, bold, editorial, playful) that change type, shape, depth and motion. Load src/styles.css after themes.css and set data-ul-style="NAME"; fonts are in fonts/.
@@ -11,3 +11,5 @@ Node 22+, offline CLI, no service or keys. Every command is read-only.
 - node cli.mjs refs tailark hero — external only. Other providers: coss, tremor, shadcn, basecoat, radix, govuk, uswds. URL is documentation; optional artifact is a candidate source, not audited or installed.
 - catalog.json — components[{name,group,when,example}], screens[{name,title,when,code}], references[{source,name,url,artifact?}]. themes.json, styles.json, guidelines.json. dist/index.d.ts — exact TypeScript contract.
 - In the full repository: README.md — integration and limitations. index.html — offline gallery.
+
+Search by provider and term, e.g. search shadcn sheet. refs returns local + match (name/related/screen). Use screens for a screen. These are leads, not API or visual equivalents. Wire form endpoints; ExitThisPage is only a link, not a safety system.

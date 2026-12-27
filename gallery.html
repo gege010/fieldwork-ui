@@ -65,7 +65,7 @@ for(const g of new Set([...entries()].map(a=>a.dataset.group))){
   const h=document.createElement('h2');h.textContent=g;const ul=document.createElement('ul');
   for(const a of document.querySelectorAll(`main>article[data-group="${g}"]`)){const li=document.createElement('li');li.dataset.for=a.id;const l=document.createElement('a');l.href='#'+a.id;l.textContent=a.id;li.append(l);ul.append(li)}
   toc.append(h,ul)}
-function filter(){let count=0;for(const a of entries()){a.hidden=!a.querySelector('.meta').textContent.toLowerCase().includes($('#query').value.toLowerCase().trim())||($('#category').value!=='All'&&a.dataset.group!==$('#category').value);const li=toc.querySelector(`[data-for="${a.id}"]`);if(li)li.hidden=a.hidden;if(!a.hidden)count++}for(const ul of toc.querySelectorAll('ul'))ul.previousElementSibling.hidden=ul.hidden=!ul.querySelector('li:not([hidden])');$('#count').textContent=count+' results'}
+function filter(){let count=0;for(const a of entries()){a.hidden=!$('#query').value.toLowerCase().trim().split(/\s+/).every(t=>(a.querySelector('.meta').textContent+' '+a.dataset.terms).toLowerCase().includes(t))||($('#category').value!=='All'&&a.dataset.group!==$('#category').value);const li=toc.querySelector(`[data-for="${a.id}"]`);if(li)li.hidden=a.hidden;if(!a.hidden)count++}for(const ul of toc.querySelectorAll('ul'))ul.previousElementSibling.hidden=ul.hidden=!ul.querySelector('li:not([hidden])');$('#count').textContent=count+' results'}
 $('#query').oninput=$('#category').onchange=filter;filter();
 const all=(k,v)=>{for(const t of document.querySelectorAll('.ul-kit'))t.dataset[k]=v};
 $('#preset').onchange=()=>all('ulTheme',$('#preset').value);

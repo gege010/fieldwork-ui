@@ -4576,6 +4576,526 @@ function AuthForm({
     footer && /* @__PURE__ */ jsx122("small", { children: footer })
   ] });
 }
+
+// src/components/Calendar.tsx
+import { jsx as jsx123, jsxs as jsxs105 } from "react/jsx-runtime";
+function Calendar({
+  month,
+  events = []
+}) {
+  if (!/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(month))
+    throw new RangeError("Use YYYY-MM (1000\u20139999)");
+  const [year, m] = month.split("-").map(Number);
+  const rows = weeks(year, m - 1);
+  const days = new Set(rows.flat());
+  const agenda = events.filter((e) => days.has(e.date)).sort((a, b) => a.date.localeCompare(b.date));
+  return /* @__PURE__ */ jsxs105("div", { className: "ul-month", children: [
+    /* @__PURE__ */ jsxs105("table", { children: [
+      /* @__PURE__ */ jsxs105("caption", { children: [
+        MONTHS[m - 1],
+        " ",
+        year
+      ] }),
+      /* @__PURE__ */ jsx123("thead", { children: /* @__PURE__ */ jsx123("tr", { children: DAYS.map((day) => /* @__PURE__ */ jsx123("th", { scope: "col", children: /* @__PURE__ */ jsx123("abbr", { title: day, children: day.slice(0, 2) }) }, day)) }) }),
+      /* @__PURE__ */ jsx123("tbody", { children: rows.map((row, i) => /* @__PURE__ */ jsx123("tr", { children: row.map((date, j) => /* @__PURE__ */ jsx123("td", { children: date && /* @__PURE__ */ jsx123(
+        "time",
+        {
+          dateTime: date,
+          "data-event": agenda.some((e) => e.date === date),
+          children: Number(date.slice(-2))
+        }
+      ) }, j)) }, i)) })
+    ] }),
+    agenda.length > 0 && /* @__PURE__ */ jsx123("ul", { children: agenda.map(({ date, href, title }, i) => /* @__PURE__ */ jsxs105("li", { children: [
+      /* @__PURE__ */ jsx123("time", { dateTime: date, children: date }),
+      " \xB7 ",
+      /* @__PURE__ */ jsx123("a", { href, children: title })
+    ] }, i)) })
+  ] });
+}
+
+// src/components/Distribution.tsx
+import { jsx as jsx124, jsxs as jsxs106 } from "react/jsx-runtime";
+function Distribution({
+  label,
+  values,
+  unit = ""
+}) {
+  const data = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!data.length) return /* @__PURE__ */ jsxs106("p", { className: "ul-muted", children: [
+    label,
+    ": No data"
+  ] });
+  const stats = ["Min", "Q1", "Median", "Q3", "Max"].map((name, i) => {
+    const index = i * (data.length - 1) / 4, fraction = index % 1;
+    return {
+      name,
+      value: data[Math.floor(index)] * (1 - fraction) + data[Math.ceil(index)] * fraction
+    };
+  });
+  const low = data[0], high = data[data.length - 1];
+  const x = (v) => high === low ? 50 : 2 + 96 * ((v / 2 - low / 2) / (high / 2 - low / 2) || 0);
+  return /* @__PURE__ */ jsxs106("figure", { className: "ul-distribution", children: [
+    /* @__PURE__ */ jsx124("figcaption", { children: label }),
+    /* @__PURE__ */ jsxs106("svg", { viewBox: "0 0 100 12", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx124(
+        "path",
+        {
+          d: `M${x(low)} 6H${x(high)}`,
+          stroke: "currentColor",
+          strokeWidth: "0.5"
+        }
+      ),
+      /* @__PURE__ */ jsx124(
+        "rect",
+        {
+          x: x(stats[1].value),
+          y: "2",
+          width: x(stats[3].value) - x(stats[1].value),
+          height: "8",
+          fill: "var(--ul-accent)"
+        }
+      ),
+      [low, stats[2].value, high].map((v, i) => /* @__PURE__ */ jsx124(
+        "path",
+        {
+          d: `M${x(v)} 0V12`,
+          stroke: "currentColor",
+          strokeWidth: "0.8"
+        },
+        i
+      ))
+    ] }),
+    /* @__PURE__ */ jsx124("dl", { children: stats.map((s) => /* @__PURE__ */ jsxs106("div", { children: [
+      /* @__PURE__ */ jsx124("dt", { children: s.name }),
+      /* @__PURE__ */ jsx124("dd", { children: show(s.value, unit) })
+    ] }, s.name)) })
+  ] });
+}
+
+// src/components/Fieldset.tsx
+import { useId as useId29 } from "react";
+import { jsx as jsx125, jsxs as jsxs107 } from "react/jsx-runtime";
+function Fieldset({
+  legend,
+  hint,
+  disabled,
+  children
+}) {
+  const id = useId29();
+  return /* @__PURE__ */ jsxs107(
+    "fieldset",
+    {
+      className: "ul-cluster",
+      disabled,
+      "aria-describedby": hint ? id : void 0,
+      children: [
+        /* @__PURE__ */ jsx125("legend", { children: legend }),
+        hint && /* @__PURE__ */ jsx125("p", { id, children: hint }),
+        children
+      ]
+    }
+  );
+}
+
+// src/components/TimePicker.tsx
+import { jsx as jsx126 } from "react/jsx-runtime";
+function TimePicker({
+  minutes = 1,
+  ...props
+}) {
+  if (!Number.isSafeInteger(minutes) || minutes < 1 || minutes > 1440)
+    throw new RangeError("Invalid minute interval");
+  return /* @__PURE__ */ jsx126(Field, { ...props, type: "time", step: minutes * 60 });
+}
+
+// src/components/TaskList.tsx
+import { jsx as jsx127, jsxs as jsxs108 } from "react/jsx-runtime";
+function TaskList({
+  label,
+  tasks
+}) {
+  return /* @__PURE__ */ jsx127("ol", { className: "ul-tasks", "aria-label": label, children: tasks.map(({ title, status, href }, i) => /* @__PURE__ */ jsxs108("li", { children: [
+    href ? /* @__PURE__ */ jsx127("a", { href, children: title }) : /* @__PURE__ */ jsx127("span", { children: title }),
+    /* @__PURE__ */ jsx127("strong", { children: status })
+  ] }, i)) });
+}
+
+// src/components/LanguageSelector.tsx
+import { jsx as jsx128 } from "react/jsx-runtime";
+function LanguageSelector({
+  label,
+  current,
+  links
+}) {
+  return /* @__PURE__ */ jsx128("nav", { className: "ul-row", "aria-label": label, children: links.map(({ lang, text, href }) => /* @__PURE__ */ jsx128(
+    "a",
+    {
+      href,
+      lang,
+      hrefLang: lang,
+      dir: "auto",
+      "aria-current": lang === current ? "page" : void 0,
+      children: text
+    },
+    lang
+  )) });
+}
+
+// src/components/InPageNavigation.tsx
+import { jsx as jsx129, jsxs as jsxs109 } from "react/jsx-runtime";
+function InPageNavigation({
+  label,
+  sections
+}) {
+  return /* @__PURE__ */ jsxs109("nav", { className: "ul-inset", "aria-label": label, children: [
+    /* @__PURE__ */ jsx129("strong", { children: label }),
+    /* @__PURE__ */ jsx129("ul", { children: sections.map(({ id, title }) => /* @__PURE__ */ jsx129("li", { children: /* @__PURE__ */ jsx129("a", { href: `#${id}`, children: title }) }, id)) })
+  ] });
+}
+
+// src/components/SkipLink.tsx
+import { jsx as jsx130 } from "react/jsx-runtime";
+function SkipLink({
+  target,
+  children
+}) {
+  return /* @__PURE__ */ jsx130("a", { className: "ul-skip", href: `#${target}`, children });
+}
+
+// src/components/SummaryBox.tsx
+import { jsx as jsx131, jsxs as jsxs110 } from "react/jsx-runtime";
+function SummaryBox({
+  title,
+  points
+}) {
+  return /* @__PURE__ */ jsxs110("aside", { className: "ul-inset", "aria-label": title, children: [
+    /* @__PURE__ */ jsx131("strong", { children: title }),
+    /* @__PURE__ */ jsx131("ul", { children: points.map((p, i) => /* @__PURE__ */ jsx131("li", { children: p }, i)) })
+  ] });
+}
+
+// src/components/WarningText.tsx
+import { jsxs as jsxs111 } from "react/jsx-runtime";
+function WarningText({ title, children }) {
+  return /* @__PURE__ */ jsxs111("p", { className: "ul-inset ul-caution", children: [
+    /* @__PURE__ */ jsxs111("strong", { children: [
+      title,
+      ": "
+    ] }),
+    children
+  ] });
+}
+
+// src/components/PhaseBanner.tsx
+import { jsx as jsx132, jsxs as jsxs112 } from "react/jsx-runtime";
+function PhaseBanner({
+  phase,
+  href,
+  link,
+  children
+}) {
+  return /* @__PURE__ */ jsxs112("aside", { className: "ul-row", children: [
+    /* @__PURE__ */ jsx132(Badge, { children: phase }),
+    /* @__PURE__ */ jsx132("span", { children }),
+    /* @__PURE__ */ jsx132("a", { href, children: link })
+  ] });
+}
+
+// src/components/Feedback.tsx
+import { jsx as jsx133, jsxs as jsxs113 } from "react/jsx-runtime";
+function Feedback({
+  question,
+  action,
+  yes = "Yes",
+  no = "No"
+}) {
+  return /* @__PURE__ */ jsx133("form", { method: "post", action, children: /* @__PURE__ */ jsxs113("fieldset", { className: "ul-cluster", children: [
+    /* @__PURE__ */ jsx133("legend", { children: question }),
+    /* @__PURE__ */ jsxs113("div", { className: "ul-row", children: [
+      /* @__PURE__ */ jsx133(Button, { name: "helpful", value: "yes", type: "submit", children: yes }),
+      /* @__PURE__ */ jsx133(Button, { name: "helpful", value: "no", type: "submit", variant: "secondary", children: no })
+    ] })
+  ] }) });
+}
+
+// src/components/CookieBanner.tsx
+import { jsx as jsx134, jsxs as jsxs114 } from "react/jsx-runtime";
+function CookieBanner({
+  title,
+  action,
+  policy,
+  children
+}) {
+  return /* @__PURE__ */ jsxs114("form", { className: "ul-inset", "aria-label": title, method: "post", action, children: [
+    /* @__PURE__ */ jsx134("strong", { children: title }),
+    /* @__PURE__ */ jsxs114("p", { children: [
+      children,
+      " ",
+      /* @__PURE__ */ jsx134("a", { href: policy, children: "Cookie policy" })
+    ] }),
+    /* @__PURE__ */ jsx134("div", { className: "ul-row", children: ["Accept analytics", "Essential only"].map((text, i) => /* @__PURE__ */ jsx134(
+      Button,
+      {
+        type: "submit",
+        name: "analytics",
+        value: i ? "no" : "yes",
+        variant: "secondary",
+        children: text
+      },
+      text
+    )) })
+  ] });
+}
+
+// src/components/PlanSwitcher.tsx
+import { useId as useId30 } from "react";
+import { jsx as jsx135, jsxs as jsxs115 } from "react/jsx-runtime";
+function PlanSwitcher({
+  monthly,
+  annual
+}) {
+  const name = useId30();
+  return /* @__PURE__ */ jsxs115("fieldset", { className: "ul-cluster ul-period", children: [
+    /* @__PURE__ */ jsx135("legend", { children: "Billing period" }),
+    /* @__PURE__ */ jsxs115("div", { className: "ul-row", children: [
+      /* @__PURE__ */ jsxs115("label", { children: [
+        /* @__PURE__ */ jsx135("input", { name, type: "radio", value: "month", defaultChecked: true }),
+        " ",
+        "Monthly"
+      ] }),
+      /* @__PURE__ */ jsxs115("label", { children: [
+        /* @__PURE__ */ jsx135("input", { name, type: "radio", value: "year" }),
+        " Annual"
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx135("div", { "data-term": "month", children: monthly }),
+    /* @__PURE__ */ jsx135("div", { "data-term": "year", children: annual })
+  ] });
+}
+
+// src/components/FeatureSpotlight.tsx
+import { jsx as jsx136, jsxs as jsxs116 } from "react/jsx-runtime";
+function FeatureSpotlight({
+  title,
+  items,
+  media
+}) {
+  return /* @__PURE__ */ jsxs116("section", { className: "ul-grid", children: [
+    /* @__PURE__ */ jsxs116("div", { children: [
+      /* @__PURE__ */ jsx136("h2", { children: title }),
+      items.map((it, i) => /* @__PURE__ */ jsxs116("details", { className: "ul-fold", open: i === 0, children: [
+        /* @__PURE__ */ jsx136("summary", { children: it.title }),
+        it.body
+      ] }, i))
+    ] }),
+    media
+  ] });
+}
+
+// src/components/CaseStudy.tsx
+import { jsx as jsx137, jsxs as jsxs117 } from "react/jsx-runtime";
+function CaseStudy({
+  category,
+  title,
+  href,
+  link,
+  children
+}) {
+  return /* @__PURE__ */ jsxs117("article", { className: "ul-case", children: [
+    /* @__PURE__ */ jsx137("small", { children: category }),
+    /* @__PURE__ */ jsx137("h2", { children: title }),
+    /* @__PURE__ */ jsx137("div", { children }),
+    /* @__PURE__ */ jsxs117("a", { href, children: [
+      link,
+      " ",
+      /* @__PURE__ */ jsx137("span", { "aria-hidden": "true", children: "\u2192" })
+    ] })
+  ] });
+}
+
+// src/components/Newsletter.tsx
+import { jsx as jsx138, jsxs as jsxs118 } from "react/jsx-runtime";
+function Newsletter({
+  title,
+  action,
+  description
+}) {
+  return /* @__PURE__ */ jsxs118(
+    "form",
+    {
+      className: "ul-cluster",
+      method: "post",
+      action,
+      "aria-label": title,
+      children: [
+        /* @__PURE__ */ jsx138("strong", { children: title }),
+        /* @__PURE__ */ jsx138("span", { children: description }),
+        /* @__PURE__ */ jsx138(
+          Field,
+          {
+            name: "email",
+            label: "Email",
+            type: "email",
+            autoComplete: "email",
+            required: true
+          }
+        ),
+        /* @__PURE__ */ jsx138(Button, { type: "submit", children: "Subscribe" })
+      ]
+    }
+  );
+}
+
+// src/components/Direction.tsx
+import { jsx as jsx139 } from "react/jsx-runtime";
+function Direction({
+  dir = "auto",
+  lang,
+  children
+}) {
+  return /* @__PURE__ */ jsx139("div", { className: "ul-direction", dir, lang, children });
+}
+
+// src/components/Link.tsx
+import { jsx as jsx140, jsxs as jsxs119 } from "react/jsx-runtime";
+function Link({
+  href,
+  children,
+  back = false,
+  newTab = false
+}) {
+  return /* @__PURE__ */ jsxs119(
+    "a",
+    {
+      className: "ul-route",
+      href,
+      target: newTab ? "_blank" : void 0,
+      rel: newTab ? "noopener noreferrer" : void 0,
+      children: [
+        back && /* @__PURE__ */ jsx140("span", { "aria-hidden": "true", children: "\u2190 " }),
+        children,
+        newTab && " (opens in new tab)"
+      ]
+    }
+  );
+}
+
+// src/components/Icon.tsx
+import { jsx as jsx141 } from "react/jsx-runtime";
+var paths = {
+  check: "M4 12l5 5L20 6",
+  close: "M5 5l14 14M5 19L19 5",
+  download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7v5l3 2",
+  location: "M12 22Q4 14 4 10a8 8 0 0 1 16 0q0 4-8 12M12 7a3 3 0 1 0 0 6 3 3 0 1 0 0-6"
+};
+function Icon({
+  name,
+  label
+}) {
+  return /* @__PURE__ */ jsx141(
+    "svg",
+    {
+      className: "ul-symbol",
+      width: "20",
+      height: "20",
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "2",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      role: label ? "img" : void 0,
+      "aria-label": label,
+      "aria-hidden": !label,
+      children: /* @__PURE__ */ jsx141("path", { d: paths[name] })
+    }
+  );
+}
+
+// src/components/IconList.tsx
+import { jsx as jsx142, jsxs as jsxs120 } from "react/jsx-runtime";
+function IconList({ items }) {
+  return /* @__PURE__ */ jsx142("ul", { className: "ul-icon-list", children: items.map(({ icon, text }, i) => /* @__PURE__ */ jsxs120("li", { children: [
+    /* @__PURE__ */ jsx142("span", { "aria-hidden": "true", children: icon }),
+    /* @__PURE__ */ jsx142("div", { children: text })
+  ] }, i)) });
+}
+
+// src/components/Identifier.tsx
+import { jsx as jsx143, jsxs as jsxs121 } from "react/jsx-runtime";
+function Identifier({
+  service,
+  owner,
+  href,
+  policies
+}) {
+  return /* @__PURE__ */ jsxs121("section", { className: "ul-inset", "aria-label": service, children: [
+    /* @__PURE__ */ jsxs121("div", { children: [
+      service,
+      " \xB7 Maintained by ",
+      /* @__PURE__ */ jsx143("a", { href, children: owner })
+    ] }),
+    /* @__PURE__ */ jsx143("nav", { className: "ul-row", "aria-label": `${service} policies`, children: policies.map((p) => /* @__PURE__ */ jsx143("a", { href: p.href, children: p.title }, p.href)) })
+  ] });
+}
+
+// src/components/InputMask.tsx
+import { jsx as jsx144 } from "react/jsx-runtime";
+function InputMask({
+  label,
+  groups,
+  name,
+  required = false,
+  defaultValue
+}) {
+  const total = groups.reduce((a, b) => a + b, 0);
+  if (!groups.length || total > 64 || !groups.every((n) => Number.isInteger(n) && n > 0))
+    throw new RangeError("Expected 1\u201364 digits");
+  const pattern = groups.map((n) => `([0-9]{${n}})`).join("-?");
+  return /* @__PURE__ */ jsx144(
+    Field,
+    {
+      label,
+      name,
+      defaultValue,
+      required,
+      type: "text",
+      inputMode: "numeric",
+      "data-ul-mask": groups.join(","),
+      pattern,
+      hint: `Enter ${total} digits, with or without hyphens: ${groups.map((n) => "0".repeat(n)).join("-")}`,
+      onBlur: (e) => {
+        const field = e.currentTarget;
+        const match = field.value.match(new RegExp(`^${pattern}$`));
+        if (match) field.value = match.slice(1).join("-");
+      }
+    }
+  );
+}
+
+// src/components/ExitThisPage.tsx
+import { jsx as jsx145 } from "react/jsx-runtime";
+function ExitThisPage({
+  href,
+  label = "Exit this page"
+}) {
+  const url = new URL(href);
+  if (url.protocol !== "https:" || url.username || url.password)
+    throw new TypeError("Choose a trusted HTTPS destination");
+  return /* @__PURE__ */ jsx145(
+    "a",
+    {
+      className: "ul-button",
+      "data-variant": "danger",
+      href: url.href,
+      rel: "nofollow noreferrer",
+      draggable: false,
+      children: label
+    }
+  );
+}
 export {
   Accordion,
   ActionMenu,
@@ -4595,9 +5115,11 @@ export {
   Breadcrumbs,
   Button,
   ButtonGroup,
+  Calendar,
   CallToAction,
   Card,
   Carousel,
+  CaseStudy,
   CategoryBar,
   Checkbox,
   CheckboxGroup,
@@ -4612,19 +5134,26 @@ export {
   ContentSection,
   ContextMenu,
   Conversation,
+  CookieBanner,
   DataGrid,
   DataTable,
   DatePicker,
   DateRangePicker,
   DescriptionList,
   Dialog,
+  Direction,
+  Distribution,
   DonutChart,
   Drawer,
   EmptyState,
   ErrorSummary,
+  ExitThisPage,
   Faq,
   FeatureList,
+  FeatureSpotlight,
+  Feedback,
   Field,
+  Fieldset,
   FileUpload,
   Footer,
   Funnel,
@@ -4633,13 +5162,20 @@ export {
   Heatmap,
   Hero,
   HoverCard,
+  Icon,
+  IconList,
+  Identifier,
+  InPageNavigation,
   InputGroup,
+  InputMask,
   Integrations,
   ItemList,
   Kbd,
+  LanguageSelector,
   Leaderboard,
   LevelMeter,
   LineChart,
+  Link,
   LogoCloud,
   Marker,
   Menu,
@@ -4648,9 +5184,12 @@ export {
   Metric,
   MultiSelect,
   NavigationMenu,
+  Newsletter,
   OtpField,
   Pagination,
   PasswordField,
+  PhaseBanner,
+  PlanSwitcher,
   Popover,
   Pricing,
   Progress,
@@ -4671,6 +5210,7 @@ export {
   Separator,
   Sidebar,
   Skeleton,
+  SkipLink,
   Slider,
   SparkLine,
   SpecList,
@@ -4680,13 +5220,16 @@ export {
   Stepper,
   Steps,
   Sticker,
+  SummaryBox,
   Switch,
   Tabs,
+  TaskList,
   Team,
   Testimonials,
   Textarea,
   ThemeSwitcher,
   Ticket,
+  TimePicker,
   Timeline,
   Toast,
   Toaster,
@@ -4696,5 +5239,6 @@ export {
   Tooltip,
   Trace,
   Tracker,
-  TrendChart
+  TrendChart,
+  WarningText
 };
