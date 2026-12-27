@@ -19,6 +19,7 @@ const matchAll = (rows) =>
   );
 const usage = `ui-lib search [words]                 local components
 ui-lib show NAME | html NAME           one JSX recipe or static fragment
+ui-lib screens [NAME] [--html]         whole pages: JSX, or a standalone HTML file
 ui-lib refs [words]                    external references (links only)
 ui-lib themes [NAME] [--css | --json]  theme presets and their tokens
 ui-lib styles [NAME]                   visual styles: type, shape, depth, motion
@@ -40,6 +41,20 @@ if (["search", "refs", "show", "html"].includes(cmd)) {
   else if (entry && cmd === "html")
     console.log(read(`html/${entry.name}.html`));
   else fail();
+} else if (cmd === "screens") {
+  const { screens } = JSON.parse(read("catalog.json"));
+  const screen = screens.find((s) => s.name === query);
+  if (!terms.length)
+    console.log(
+      JSON.stringify(
+        screens.map(({ name, title, when }) => ({ name, title, when })),
+        null,
+        2,
+      ),
+    );
+  else if (!screen) fail();
+  else if (flags.html) console.log(read(`html/screens/${screen.name}.html`));
+  else console.log(screen.code);
 } else if (cmd === "themes") {
   const themes = JSON.parse(read("themes.json"));
   const theme = themes.find((t) => t.name === query);

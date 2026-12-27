@@ -383,6 +383,374 @@
       "group": "Marketing",
       "when": "Close the page with utility links",
       "example": "<Footer credit=\"Folio\"><a href=\"#Header\">Back to top ↑</a></Footer>"
+    },
+    {
+      "name": "LineChart",
+      "group": "Charts",
+      "when": "Compare several series over time, with exact values on hover and in a table",
+      "example": "<LineChart label=\"Water level by station\" unit=\" cm\" labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]} series={[{name:\"Ridge 4\",values:[42,48,61,58,44,31]},{name:\"Creek bed\",values:[30,33,45,null,38,27]},{name:\"North slope\",values:[18,22,29,34,26,19]}]} />"
+    },
+    {
+      "name": "BarChart",
+      "group": "Charts",
+      "when": "Compare categories side by side or stacked, including negatives",
+      "example": "<BarChart label=\"Samples by lab\" stacked labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]} series={[{name:\"On time\",values:[82,91,88,102,97,110]},{name:\"Late\",values:[14,9,12,7,11,6]}]} />"
+    },
+    {
+      "name": "ComboChart",
+      "group": "Charts",
+      "when": "Show an amount as bars with a related line on the same scale",
+      "example": "<ComboChart label=\"Visits against plan\" labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]} bars={{name:\"Visits made\",values:[34,41,38,52,47,58]}} line={{name:\"Planned\",values:[40,40,45,45,50,50]}} />"
+    },
+    {
+      "name": "DonutChart",
+      "group": "Charts",
+      "when": "Show how two to six parts make up a whole",
+      "example": "<DonutChart label=\"Readings by source\" total=\"Readings\" data={[{label:\"Gauges\",value:1840},{label:\"Drones\",value:920},{label:\"Field notes\",value:410},{label:\"Satellites\",value:232}]} />"
+    },
+    {
+      "name": "SparkLine",
+      "group": "Charts",
+      "when": "Put a small trend inside a table cell or sentence",
+      "example": "<p>Battery at Ridge 4 <SparkLine label=\"Battery at Ridge 4\" data={[92,90,87,88,84,79,81,76]} /> 76%</p>"
+    },
+    {
+      "name": "CategoryBar",
+      "group": "Charts",
+      "when": "Split one bar into labelled parts and mark a position on it",
+      "example": "<CategoryBar label=\"Storage by type\" unit=\" GB\" marker={{label:\"Used\",value:62}} data={[{label:\"Photos\",value:38},{label:\"Surveys\",value:24},{label:\"Free\",value:58}]} />"
+    },
+    {
+      "name": "ProgressCircle",
+      "group": "Charts",
+      "when": "Show completion in a tight space",
+      "example": "<ProgressCircle label=\"Spring survey\" value={68}>17 of 25 plots</ProgressCircle>"
+    },
+    {
+      "name": "Tracker",
+      "group": "Charts",
+      "when": "Show uptime or run history period by period",
+      "example": "<Tracker label=\"Gateway uptime\" detail=\"2 incidents in 30 days\" blocks={Array.from({length:30},(_,i)=>({label:`${i+1} Nov`,state:i===11?\"down\":i===12||i===22?\"warn\":i<2?\"none\":\"ok\"}))} />"
+    },
+    {
+      "name": "DataGrid",
+      "group": "Data",
+      "when": "Filter, sort, select and page through rows",
+      "example": "<DataGrid caption=\"Stations\" selectable pageSize={4} filter=\"Filter stations\" columns={[{title:\"Station\"},{title:\"Region\"},{title:\"Readings\",numeric:true}]} rows={[[\"Ridge 4\",\"North\",412],[\"Creek bed\",\"East\",388],[\"North slope\",\"North\",274],[\"Mill weir\",\"South\",505],[\"Old quarry\",\"East\",97],[\"Harbour wall\",\"South\",633]].map(cells=>({id:String(cells[0]),cells}))} actions={<Button variant=\"secondary\">Export</Button>} />"
+    },
+    {
+      "name": "ItemList",
+      "group": "Data",
+      "when": "List people, files or settings with a detail and an action",
+      "example": "<ItemList label=\"Crew\" items={[{title:\"Ana Ruiz\",description:\"Leads the ridge survey\",media:<Avatar name=\"Ana Ruiz\" />,action:<Badge tone=\"positive\">On site</Badge>},{title:\"Tomas Berg\",description:\"Back on Thursday\",media:<Avatar name=\"Tomas Berg\" />,action:<Badge>Away</Badge>}]} />"
+    },
+    {
+      "name": "ButtonGroup",
+      "group": "Controls",
+      "when": "Join related actions into one control",
+      "example": "<ButtonGroup label=\"Zoom\"><Button variant=\"secondary\">Zoom out</Button><Button variant=\"secondary\">100%</Button><Button variant=\"secondary\">Zoom in</Button></ButtonGroup>"
+    },
+    {
+      "name": "Toggle",
+      "group": "Controls",
+      "when": "Turn one option on or off with a button",
+      "example": "<Toggle defaultPressed>Contour lines</Toggle>"
+    },
+    {
+      "name": "ToggleGroup",
+      "group": "Controls",
+      "when": "Turn several related options on independently",
+      "example": "<ToggleGroup label=\"Map layers\" options={[{value:\"Terrain\"},{value:\"Rivers\"},{value:\"Roads\"}]} defaultValue={[\"Terrain\"]} />"
+    },
+    {
+      "name": "Toolbar",
+      "group": "Controls",
+      "when": "Group many controls behind a single tab stop",
+      "example": "<Toolbar label=\"Note tools\"><ToggleGroup label=\"Text style\" options={[{value:\"Bold\"},{value:\"Italic\"}]} /><Separator vertical /><Button variant=\"quiet\">Undo</Button><Button variant=\"quiet\">Redo</Button></Toolbar>"
+    },
+    {
+      "name": "CheckboxGroup",
+      "group": "Controls",
+      "when": "Choose any number of options, with select all",
+      "example": "<CheckboxGroup label=\"Send alerts for\" all=\"Everything\" options={[\"Low battery\",\"Lost signal\",\"High water\"]} defaultValue={[\"Low battery\"]} />"
+    },
+    {
+      "name": "RadioCards",
+      "group": "Controls",
+      "when": "Choose one option that needs a sentence of explanation",
+      "example": "<RadioCards label=\"Sampling rate\" defaultValue=\"Hourly\" options={[{value:\"Hourly\",description:\"Best for slow rivers. Battery lasts a year.\",meta:\"24 a day\"},{value:\"Every 5 minutes\",description:\"For flood watch. Battery lasts six weeks.\",meta:\"288 a day\"}]} />"
+    },
+    {
+      "name": "InputGroup",
+      "group": "Controls",
+      "when": "Attach a unit, prefix or button to a field",
+      "example": "<InputGroup label=\"Alert above\" type=\"number\" defaultValue=\"120\" after=\"cm\" hint=\"Measured from the river bed\" />"
+    },
+    {
+      "name": "OtpField",
+      "group": "Controls",
+      "when": "Enter a one-time code",
+      "example": "<OtpField label=\"Sign-in code\" hint=\"Sent to your phone\" defaultValue=\"402\" />"
+    },
+    {
+      "name": "PasswordField",
+      "group": "Controls",
+      "when": "Enter a password with the option to see it",
+      "example": "<PasswordField label=\"Password\" hint=\"At least 12 characters\" autoComplete=\"new-password\" />"
+    },
+    {
+      "name": "MultiSelect",
+      "group": "Controls",
+      "when": "Pick several values from a long list",
+      "example": "<MultiSelect label=\"Stations in this report\" options={[\"Ridge 4\",\"Creek bed\",\"North slope\",\"Mill weir\",\"Old quarry\",\"Harbour wall\"]} defaultValue={[\"Ridge 4\",\"Mill weir\"]} />"
+    },
+    {
+      "name": "DateRangePicker",
+      "group": "Controls",
+      "when": "Choose a start and end date",
+      "example": "<DateRangePicker label=\"Survey period\" start=\"2026-12-08\" end=\"2026-12-18\" />"
+    },
+    {
+      "name": "ThemeSwitcher",
+      "group": "Controls",
+      "when": "Let people choose light, dark or their system setting",
+      "example": "<ThemeSwitcher label=\"Appearance\" defaultValue=\"light\" />"
+    },
+    {
+      "name": "ActionMenu",
+      "group": "Navigation",
+      "when": "Put secondary commands behind one button",
+      "example": "<ActionMenu label=\"Report actions\" items={[{label:\"Rename\",shortcut:\"F2\"},{label:\"Duplicate\"},{label:\"Pin to top\",checked:true},\"-\",{label:\"Move to archive\",disabled:true},{label:\"Delete\",danger:true}]} />"
+    },
+    {
+      "name": "ContextMenu",
+      "group": "Navigation",
+      "when": "Offer commands on right click, as an extra to visible ones",
+      "example": "<ContextMenu label=\"Map area\" items={[{label:\"Drop a pin\"},{label:\"Measure from here\"},\"-\",{label:\"Copy coordinates\",shortcut:\"Ctrl C\"}]}><EmptyState title=\"Survey map\">Right click, or press the menu key, for map commands.</EmptyState></ContextMenu>"
+    },
+    {
+      "name": "Menubar",
+      "group": "Navigation",
+      "when": "Give an editor desktop-style menus",
+      "example": "<Menubar label=\"Editor\" menus={[{title:\"File\",items:[{label:\"New note\",shortcut:\"Ctrl N\"},{label:\"Export\"}]},{title:\"Edit\",items:[{label:\"Undo\",shortcut:\"Ctrl Z\"},{label:\"Find\"}]},{title:\"View\",items:[{label:\"Gridlines\",checked:true},{label:\"Full screen\"}]}]} />"
+    },
+    {
+      "name": "NavigationMenu",
+      "group": "Navigation",
+      "when": "Site header with panels of described links",
+      "example": "<NavigationMenu brand=\"Tarn\" items={[{title:\"Product\",links:[{title:\"Stations\",href:\"#Sidebar\",description:\"Watch every gauge in one place\"},{title:\"Reports\",href:\"#DataTable\",description:\"Turn readings into a document\"}]},{title:\"Pricing\",href:\"#Pricing\",current:true},{title:\"Guides\",href:\"#Prose\"}]}><a href=\"#AuthForm\">Log in</a></NavigationMenu>"
+    },
+    {
+      "name": "HoverCard",
+      "group": "Navigation",
+      "when": "Preview what a link leads to",
+      "example": "<p>Reported by <HoverCard href=\"#Team\" text=\"Ana Ruiz\"><strong>Ana Ruiz</strong><small>Survey lead, north region. Usually replies within a day.</small></HoverCard> this morning.</p>"
+    },
+    {
+      "name": "AlertDialog",
+      "group": "Navigation",
+      "when": "Confirm something that cannot be undone",
+      "example": "<AlertDialog trigger=\"Delete station\" title=\"Delete Ridge 4?\" confirm=\"Delete station\">Its 412 readings are removed for everyone. This cannot be undone.</AlertDialog>"
+    },
+    {
+      "name": "Resizable",
+      "group": "Layout",
+      "when": "Let people change how two panes share the space",
+      "example": "<Resizable label=\"Width of the station list\" defaultSize={38} start={<ItemList label=\"Stations\" items={[{title:\"Ridge 4\"},{title:\"Creek bed\"}]} />} end={<DescriptionList items={[{term:\"Station\",detail:\"Ridge 4\"},{term:\"Last reading\",detail:\"42 cm\"}]} />} />"
+    },
+    {
+      "name": "Separator",
+      "group": "Layout",
+      "when": "Divide groups, with an optional word",
+      "example": "<Separator label=\"or\" />"
+    },
+    {
+      "name": "ScrollArea",
+      "group": "Layout",
+      "when": "Keep long content inside a fixed height",
+      "example": "<ScrollArea label=\"Change log\" height=\"10rem\"><Timeline events={[{date:\"18 Dec\",title:\"Added flood alerts\"},{date:\"11 Dec\",title:\"Faster map tiles\"},{date:\"4 Dec\",title:\"Export to CSV\"},{date:\"27 Nov\",title:\"Shared reports\"},{date:\"20 Nov\",title:\"Offline notes\"}]} /></ScrollArea>"
+    },
+    {
+      "name": "AspectRatio",
+      "group": "Layout",
+      "when": "Hold space for media so the page does not jump",
+      "example": "<AspectRatio ratio=\"21 / 9\"><svg viewBox=\"0 0 210 90\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label=\"Contour map of a ridge\" fill=\"none\" stroke=\"currentColor\">{[8,18,28,38,48,58].map(r=><ellipse key={r} cx=\"120\" cy=\"48\" rx={r*2} ry={r} opacity=\"0.4\" />)}</svg></AspectRatio>"
+    },
+    {
+      "name": "Carousel",
+      "group": "Layout",
+      "when": "Let people swipe or step through a row of cards",
+      "example": "<Carousel label=\"Recent surveys\" slides={[\"Ridge 4\",\"Creek bed\",\"North slope\",\"Mill weir\",\"Old quarry\"].map((title,i)=><Card title={title} key={title}>{[42,30,18,55,12][i]} cm at the last reading</Card>)} />"
+    },
+    {
+      "name": "Spinner",
+      "group": "Feedback",
+      "when": "Show that something of unknown length is running",
+      "example": "<Spinner label=\"Reading the gauge\" />"
+    },
+    {
+      "name": "Toaster",
+      "group": "Feedback",
+      "when": "Stack short messages from anywhere in the app",
+      "example": "<><Button variant=\"secondary\" onClick={()=>document.dispatchEvent(new CustomEvent(\"ul-toast\",{detail:{title:\"Report saved\",body:\"Find it under Reports.\"}}))}>Save report</Button><Toaster /></>"
+    },
+    {
+      "name": "Banner",
+      "group": "Feedback",
+      "when": "Tell everyone about something that affects the whole site",
+      "example": "<Banner dismiss=\"Dismiss\" action={{text:\"See the schedule\",href:\"#Timeline\"}}>Maps are read-only on Sunday from 02:00 to 04:00.</Banner>"
+    },
+    {
+      "name": "ErrorSummary",
+      "group": "Feedback",
+      "when": "List every problem above a form after a failed submit",
+      "example": "<ErrorSummary errors={[{field:\"station-name\",message:\"Enter a station name\"},{field:\"station-depth\",message:\"Depth must be a number\"}]} />"
+    },
+    {
+      "name": "Kbd",
+      "group": "Content",
+      "when": "Show a keyboard shortcut",
+      "example": "<p>Press <Kbd keys={[\"Ctrl\",\"K\"]} /> to search.</p>"
+    },
+    {
+      "name": "CodeBlock",
+      "group": "Content",
+      "when": "Show code or a diff that people can copy",
+      "example": "<CodeBlock title=\"alerts.json\" diff code={\"{\\n-  \\\"limit\\\": 100,\\n+  \\\"limit\\\": 120,\\n   \\\"unit\\\": \\\"cm\\\"\\n}\"} />"
+    },
+    {
+      "name": "Prose",
+      "group": "Content",
+      "when": "Set articles, Markdown output or model replies",
+      "example": "<Prose><h2>Reading a gauge</h2><p>Stand level with the water and read the <strong>bottom of the curve</strong>, not the edge.</p><ol><li>Wait for the surface to settle.</li><li>Take three readings.</li><li>Note the middle one.</li></ol><blockquote><p>In a flood, stay on the bank and use the camera.</p></blockquote></Prose>"
+    },
+    {
+      "name": "Message",
+      "group": "Conversation",
+      "when": "Show one turn in a conversation",
+      "example": "<Message from=\"Assistant\" time=\"09:41\" note=\"Based on 412 readings\"><p>Ridge 4 rose 14 cm overnight. That is within its usual range for December.</p></Message>"
+    },
+    {
+      "name": "Conversation",
+      "group": "Conversation",
+      "when": "Keep the newest message in view while replies arrive",
+      "example": "<Conversation label=\"Survey assistant\" height=\"16rem\" footer={<PromptBox label=\"Ask about your stations\" placeholder=\"Which stations need a visit?\" submit=\"Send\" />}><Marker>Today</Marker><Message from=\"You\" mine><p>Which stations need a visit this week?</p></Message><Message from=\"Assistant\"><p>Two of them. Ridge 7 stopped reporting at 06:10, and the battery at Old quarry is at 9%.</p></Message></Conversation>"
+    },
+    {
+      "name": "Attachment",
+      "group": "Conversation",
+      "when": "Show a file with its upload state",
+      "example": "<div className=\"ul-stack\"><Attachment name=\"weir-photos.zip\" state=\"uploading\" progress={64} detail=\"18 of 28 MB\" /><Attachment name=\"readings.csv\" detail=\"42 KB\" /><Attachment name=\"map.tiff\" state=\"failed\" detail=\"Larger than the 50 MB limit\" /></div>"
+    },
+    {
+      "name": "Trace",
+      "group": "Conversation",
+      "when": "Show what an agent did, step by step",
+      "example": "<Trace label=\"How this was answered\" steps={[{title:\"Read station list\",time:\"0.4 s\"},{title:\"Queried readings\",time:\"1.2 s\",output:<pre>412 rows, 1 Dec to 18 Dec</pre>},{title:\"Checked the weather feed\",state:\"failed\",time:\"5.0 s\",output:\"The feed timed out, so rainfall is missing.\"},{title:\"Writing the summary\",state:\"running\"}]} />"
+    },
+    {
+      "name": "Marker",
+      "group": "Conversation",
+      "when": "Mark a date, a handover or work in progress",
+      "example": "<div className=\"ul-stack\"><Marker>Ana joined</Marker><Marker busy>Comparing 12 stations</Marker></div>"
+    },
+    {
+      "name": "Questionnaire",
+      "group": "Conversation",
+      "when": "Ask a few questions one at a time",
+      "example": "<Questionnaire label=\"Set up alerts\" questions={[{title:\"What should we watch?\",options:[\"Water level\",\"Battery\",\"Signal\"],multiple:true},{title:\"How should we reach you?\",options:[\"Email\",\"Text message\"]}]} />"
+    },
+    {
+      "name": "ApprovalCard",
+      "group": "Conversation",
+      "when": "Let a person approve what an agent is about to do",
+      "example": "<ApprovalCard title=\"Delete 3 old exports?\" request=\"rm exports/2023-*.csv\" effects={[\"Removes 3 files, 48 MB\",\"Cannot be undone\"]}><p>The assistant wants to free space before the new export.</p></ApprovalCard>"
+    },
+    {
+      "name": "LogoCloud",
+      "group": "Marketing",
+      "when": "Name customers or partners who agreed to be shown",
+      "example": "<LogoCloud title=\"Used by river teams at\" logos={[{name:\"Tarn Trust\"},{name:\"Lowland Water\"},{name:\"Fell & Co\"},{name:\"Harbour Board\"}]} />"
+    },
+    {
+      "name": "Comparison",
+      "group": "Marketing",
+      "when": "Compare plans or products feature by feature",
+      "example": "<Comparison caption=\"Compare plans\" featured={1} columns={[{title:\"Solo\",detail:\"Free\"},{title:\"Team\",detail:\"$24 a month\"}]} groups={[{title:\"Stations\",rows:[{label:\"Connected gauges\",values:[\"3\",\"Unlimited\"]},{label:\"Flood alerts\",values:[true,true]}]},{title:\"Sharing\",rows:[{label:\"Shared reports\",values:[false,true]},{label:\"History\",values:[\"30 days\",\"5 years\"]}]}]} />"
+    },
+    {
+      "name": "Faq",
+      "group": "Marketing",
+      "when": "Answer real questions before people ask",
+      "example": "<Faq title=\"Questions before you start\" items={[{question:\"Which gauges work?\",answer:\"Any gauge that sends readings by SMS, LoRa or CSV.\"},{question:\"Can I leave with my data?\",answer:\"Yes. Export everything as CSV at any time.\"}]}><p>Not here? <a href=\"#ContactForm\">Ask us</a>.</p></Faq>"
+    },
+    {
+      "name": "Team",
+      "group": "Marketing",
+      "when": "Introduce the people behind the work",
+      "example": "<Team title=\"Who runs Tarn\" people={[{name:\"Ana Ruiz\",role:\"Survey lead\",bio:\"Fifteen years on northern rivers.\"},{name:\"Wen Li\",role:\"Hardware\",bio:\"Builds gauges that survive winter.\"}]} />"
+    },
+    {
+      "name": "Testimonials",
+      "group": "Marketing",
+      "when": "Show several real quotes with names",
+      "example": "<Testimonials title=\"From the field\" quotes={[{quote:\"We used to drive two hours to read a gauge. Now we go when something is wrong.\",name:\"Kofi Mensah\",role:\"Lowland Water\"},{quote:\"The export is exactly what our auditor asked for.\",name:\"Ida Holm\",role:\"Tarn Trust\"},{quote:\"Alerts reach the whole crew, not just me.\",name:\"Ravi Nair\",role:\"Harbour Board\"}]} />"
+    },
+    {
+      "name": "Integrations",
+      "group": "Marketing",
+      "when": "List the services a product connects to",
+      "example": "<Integrations title=\"Works with your tools\" description=\"Connect once and readings flow both ways.\" items={[{name:\"Sheets\",does:\"Adds each reading as a row\"},{name:\"Calendar\",does:\"Books site visits\"},{name:\"Webhooks\",does:\"Sends alerts anywhere\",status:\"Beta\"}]} />"
+    },
+    {
+      "name": "ContentSection",
+      "group": "Marketing",
+      "when": "Explain one idea beside a picture or live component",
+      "example": "<ContentSection title=\"See the flood before it arrives\" media={<TrendChart label=\"Upstream level, last 12 hours\" data={[22,22,23,25,28,33,41,52,60,66,69,70]} />}><p>Upstream gauges report first. Tarn compares them with past floods and warns the stations below.</p></ContentSection>"
+    },
+    {
+      "name": "ContactForm",
+      "group": "Forms",
+      "when": "Let people write to you",
+      "example": "<ContactForm title=\"Talk to us\" topics={[\"Sales\",\"Support\"]}><p>We answer within one working day.</p></ContactForm>"
+    },
+    {
+      "name": "AuthForm",
+      "group": "Forms",
+      "when": "Log in, sign up or reset a password",
+      "example": "<AuthForm forgot={{text:\"Forgot your password?\",href:\"#AuthForm\"}} providers={[{text:\"Continue with single sign-on\",href:\"#AuthForm\"}]} />"
+    }
+  ],
+  "screens": [
+    {
+      "name": "dashboard",
+      "title": "Operations dashboard",
+      "when": "Signed-in overview with navigation, key figures, a chart and a working table",
+      "code": "<div className=\"ul-shell\">\n  <Sidebar label=\"Tarn\" sections={[{title:\"Monitor\",items:[{title:\"Overview\",href:\"#overview\",current:true},{title:\"Stations\",href:\"#stations\"},{title:\"Alerts\",href:\"#alerts\"}]},{title:\"Account\",items:[{title:\"Settings\",href:\"#settings\"}]}]} />\n  <main className=\"ul-page\">\n    <div className=\"ul-row\"><h1>Overview</h1><ButtonGroup label=\"Report\"><Button variant=\"secondary\">Export</Button><Button>New report</Button></ButtonGroup></div>\n    <div className=\"ul-grid\">\n      <StatCard label=\"Active stations\" value=\"128\" delta=\"12%\" trend=\"up\" data={[82,90,88,97,104,111,128]} />\n      <StatCard label=\"Readings today\" value=\"3,402\" delta=\"4%\" trend=\"up\" data={[2900,3100,2980,3220,3150,3300,3402]} />\n      <StatCard label=\"Open alerts\" value=\"7\" delta=\"3\" trend=\"down\" good data={[14,12,13,10,9,9,7]} />\n    </div>\n    <LineChart label=\"Water level by station\" unit=\" cm\" area labels={[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\",\"Sat\",\"Sun\"]} series={[{name:\"Ridge 4\",values:[42,48,61,58,44,31,35]},{name:\"Creek bed\",values:[30,33,45,41,38,27,25]}]} />\n    <Tracker label=\"Gateway uptime\" detail=\"1 incident in 14 days\" blocks={Array.from({length:14},(_,i)=>({label:`${i+5} Dec`,state:i===6?\"down\":\"ok\"}))} />\n    <DataGrid caption=\"Stations\" selectable pageSize={5} filter=\"Filter stations\" columns={[{title:\"Station\"},{title:\"Region\"},{title:\"Readings\",numeric:true}]} rows={[[\"Ridge 4\",\"North\",412],[\"Creek bed\",\"East\",388],[\"North slope\",\"North\",274],[\"Mill weir\",\"South\",505],[\"Old quarry\",\"East\",97],[\"Harbour wall\",\"South\",633]].map((cells) => ({id:String(cells[0]),cells}))} actions={<Button variant=\"secondary\">Export selected</Button>} />\n  </main>\n</div>"
+    },
+    {
+      "name": "settings",
+      "title": "Account settings",
+      "when": "Grouped preferences with a danger zone",
+      "code": "<main className=\"ul-page\" data-width=\"narrow\">\n  <Breadcrumbs items={[{title:\"Overview\",href:\"#overview\"},{title:\"Settings\",href:\"#settings\"}]} />\n  <h1>Settings</h1>\n  <h2>Profile</h2>\n  <Field label=\"Name\" defaultValue=\"Ana Ruiz\" autoComplete=\"name\" />\n  <InputGroup label=\"Public page\" before=\"tarn.example/\" defaultValue=\"ana-ruiz\" hint=\"Letters, numbers and hyphens\" />\n  <Textarea label=\"About\" maxLength={160} count defaultValue=\"Survey lead, north region.\" />\n  <Separator />\n  <h2>Alerts</h2>\n  <CheckboxGroup label=\"Send alerts for\" all=\"Everything\" options={[\"Low battery\",\"Lost signal\",\"High water\"]} defaultValue={[\"Lost signal\",\"High water\"]} />\n  <RadioCards label=\"How often\" defaultValue=\"Right away\" options={[{value:\"Right away\",description:\"One message per alert.\"},{value:\"Daily summary\",description:\"Everything at 07:00.\"}]} />\n  <ThemeSwitcher label=\"Appearance\" storageKey=\"theme\" />\n  <div className=\"ul-row\"><Button>Save changes</Button></div>\n  <Separator />\n  <h2>Delete account</h2>\n  <p>Reports you shared stay available to your team.</p>\n  <div><AlertDialog trigger=\"Delete account\" title=\"Delete your account?\" confirm=\"Delete account\">You lose access right away. This cannot be undone.</AlertDialog></div>\n</main>"
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign in",
+      "when": "A focused sign-in page",
+      "code": "<main className=\"ul-page\" data-width=\"form\">\n  <AuthForm title=\"Log in to Tarn\" forgot={{text:\"Forgot your password?\",href:\"#reset\"}} providers={[{text:\"Continue with single sign-on\",href:\"#sso\"}]} footer={<>New here? <a href=\"#sign-up\">Create an account</a></>} />\n</main>"
+    },
+    {
+      "name": "landing",
+      "title": "Product page",
+      "when": "A complete marketing page from header to footer",
+      "code": "<div>\n  <Banner action={{text:\"Read the notes\",href:\"#notes\"}}>Flood alerts now work offline.</Banner>\n  <main className=\"ul-page\">\n    <NavigationMenu brand=\"Tarn\" items={[{title:\"Product\",links:[{title:\"Stations\",href:\"#stations\",description:\"Watch every gauge in one place\"},{title:\"Reports\",href:\"#reports\",description:\"Turn readings into a document\"}]},{title:\"Pricing\",href:\"#pricing\"},{title:\"Questions\",href:\"#questions\"}]}><a href=\"#sign-in\">Log in</a></NavigationMenu>\n    <Hero title=\"Know the river before it moves\" description=\"Tarn reads your gauges, spots what is unusual and tells the right crew.\"><a href=\"#sign-in\">Connect a gauge</a></Hero>\n    <LogoCloud title=\"Used by river teams at\" logos={[{name:\"Tarn Trust\"},{name:\"Lowland Water\"},{name:\"Harbour Board\"}]} />\n    <ContentSection title=\"See the flood before it arrives\" media={<LineChart label=\"Upstream and town level\" unit=\" cm\" area labels={[\"00\",\"03\",\"06\",\"09\",\"12\",\"15\",\"18\"]} series={[{name:\"Upstream\",values:[22,28,46,66,70,58,41]},{name:\"Town\",values:[18,18,20,29,44,60,55]}]} />}><p>Upstream gauges report first. Tarn compares them with past floods and warns the stations below.</p></ContentSection>\n    <Integrations title=\"Works with your tools\" items={[{name:\"Sheets\",does:\"Adds each reading as a row\"},{name:\"Calendar\",does:\"Books site visits\"},{name:\"Webhooks\",does:\"Sends alerts anywhere\"}]} />\n    <Testimonials title=\"From the field\" quotes={[{quote:\"We used to drive two hours to read a gauge. Now we go when something is wrong.\",name:\"Kofi Mensah\",role:\"Lowland Water\"},{quote:\"The export is exactly what our auditor asked for.\",name:\"Ida Holm\",role:\"Tarn Trust\"}]} />\n    <Comparison caption=\"Compare plans\" featured={1} columns={[{title:\"Solo\",detail:\"Free\"},{title:\"Team\",detail:\"$24 a month\"}]} groups={[{title:\"Stations\",rows:[{label:\"Connected gauges\",values:[\"3\",\"Unlimited\"]},{label:\"Shared reports\",values:[false,true]}]}]} />\n    <Faq title=\"Questions before you start\" items={[{question:\"Which gauges work?\",answer:\"Any gauge that sends readings by SMS, LoRa or CSV.\"},{question:\"Can I leave with my data?\",answer:\"Yes. Export everything as CSV at any time.\"}]} />\n    <ContactForm title=\"Talk to us\" topics={[\"Sales\",\"Support\"]}><p>We answer within one working day.</p></ContactForm>\n  </main>\n</div>"
+    },
+    {
+      "name": "agent-chat",
+      "title": "Agent conversation",
+      "when": "Chat with an agent that shows its work and asks before acting",
+      "code": "<main className=\"ul-page\" data-width=\"narrow\">\n  <h1>Survey assistant</h1>\n  <Conversation label=\"Survey assistant\" height=\"34rem\" footer={<PromptBox label=\"Ask about your stations\" placeholder=\"Which stations need a visit?\" submit=\"Send\" />}>\n    <Marker>Today</Marker>\n    <Message from=\"You\" mine><p>Clear out old exports and tell me which stations need a visit.</p><Attachment name=\"stations.csv\" detail=\"12 KB\" /></Message>\n    <Trace label=\"Steps\" steps={[{title:\"Read station list\",time:\"0.4 s\"},{title:\"Queried readings\",time:\"1.2 s\",output:<pre>412 rows, 1 Dec to 18 Dec</pre>}]} />\n    <Message from=\"Assistant\" note=\"Based on 412 readings\" actions={<Button variant=\"quiet\">Copy</Button>}><Prose><p>Two stations need a visit:</p><ul><li><strong>Ridge 7</strong> stopped reporting at 06:10.</li><li><strong>Old quarry</strong> is at 9% battery.</li></ul></Prose></Message>\n    <ApprovalCard title=\"Delete 3 old exports?\" request=\"rm exports/2023-*.csv\" effects={[\"Removes 3 files, 48 MB\",\"Cannot be undone\"]} />\n    <Marker busy>Waiting for your answer</Marker>\n  </Conversation>\n</main>"
     }
   ],
   "references": [

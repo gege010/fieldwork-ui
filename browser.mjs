@@ -7,8 +7,169 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { DataTable } from "./dist/index.js";
-const { components } = JSON.parse(readFileSync("catalog.json", "utf8"));
+const { components, screens } = JSON.parse(readFileSync("catalog.json", "utf8"));
 const inGroup = (g) => components.filter((c) => c.group === g).length;
+// The same steps run on the static gallery and on the live React components.
+async function newParts(page, react) {
+  const $ = (q) => page.locator(q),
+    press = (k) => page.keyboard.press(k),
+    active = () => page.evaluate(() => document.activeElement.textContent.trim());
+  // Data grid
+  const rows = $("#DataGrid tbody tr:visible");
+  assert.equal(await rows.count(), 4);
+  await page.click("#DataGrid thead button:has-text('Readings')");
+  assert.match(await rows.first().innerText(), /Old quarry/);
+  await page.click("#DataGrid thead button:has-text('Readings')");
+  assert.match(await rows.first().innerText(), /Harbour wall/);
+  await page.check("#DataGrid thead input");
+  assert.equal(await page.innerText("#DataGrid .ul-grid-actions [role=status]"), "4 selected");
+  await page.click("#DataGrid button:text-is('Next')");
+  assert.equal(await rows.count(), 2);
+  assert.ok(!(await page.isChecked("#DataGrid thead input")));
+  await page.fill("#DataGrid input[type=search]", "mill");
+  assert.equal(await rows.count(), 1);
+  assert.match(await page.innerText("#DataGrid > div .ul-row, #DataGrid .ul-row >> nth=-1"), /1 rows, page 1 of 1/);
+  await page.fill("#DataGrid input[type=search]", "zzz");
+  assert.ok(await page.isVisible("#DataGrid .ul-grid-none"));
+  await page.fill("#DataGrid input[type=search]", "");
+  // Toggles and toolbar
+  await page.click("#Toggle .ul-toggle");
+  assert.equal(await page.getAttribute("#Toggle .ul-toggle", "aria-pressed"), "false");
+  assert.equal(await $("#Toolbar button[tabindex='0']").count(), 1);
+  await page.focus("#Toolbar button >> nth=0");
+  await press("ArrowRight");
+  assert.equal(await active(), "Italic");
+  await press("End");
+  assert.equal(await active(), "Redo");
+  // Form controls
+  const all = $("#CheckboxGroup [data-ul-all]");
+  assert.ok(await all.evaluate((x) => x.indeterminate));
+  await all.click();
+  assert.equal(await $("#CheckboxGroup input:checked").count(), 4);
+  await page.click("#CheckboxGroup label:has-text('High water')");
+  assert.ok(await all.evaluate((x) => x.indeterminate));
+  await page.fill("#OtpField input", "12a34 56789");
+  assert.equal(await page.inputValue("#OtpField input"), "123456");
+  assert.equal(await $("#OtpField b").allInnerTexts().then((t) => t.join("")), "123456");
+  await page.click("#PasswordField button");
+  assert.equal(await page.getAttribute("#PasswordField input", "type"), "text");
+  assert.equal(await page.getAttribute("#PasswordField button", "aria-label"), "Hide password");
+  await page.click("#MultiSelect summary");
+  await page.fill("#MultiSelect input[type=search]", "creek");
+  assert.equal(await $("#MultiSelect .ul-multi-list label:visible").count(), 1);
+  await page.click("#MultiSelect .ul-multi-list label:visible");
+  await press("Escape");
+  assert.equal(await page.innerText("#MultiSelect summary"), "3 selected");
+  await page.click("#MultiSelect [aria-label='Remove Ridge 4']");
+  assert.equal(await $("#MultiSelect li").count(), 2);
+  // Date range: picking backwards still ends in order
+  await page.click("#DateRangePicker summary");
+  await page.click("#DateRangePicker [data-date='2026-12-20']");
+  assert.ok(await page.isVisible("#DateRangePicker .ul-cal"));
+  await page.click("#DateRangePicker [data-date='2026-12-15']");
+  assert.ok(!(await page.isVisible("#DateRangePicker .ul-cal")));
+  assert.deepEqual(
+    await $("#DateRangePicker input").evaluateAll((x) => x.map((i) => i.value)),
+    ["2026-12-15", "2026-12-20"],
+  );
+  assert.equal(await $("#DateRangePicker td[data-between]").count(), 4);
+  await page.click("#ThemeSwitcher label:has-text('Dark')");
+  assert.equal(await page.getAttribute("#ThemeSwitcher .ul-kit", "data-theme"), "dark");
+  // Menus
+  await page.click("#ActionMenu summary");
+  await page.waitForFunction(() => document.activeElement.textContent.startsWith("Rename"));
+  await press("ArrowDown");
+  assert.equal(await active(), "Duplicate");
+  await press("End");
+  assert.equal(await active(), "Delete");
+  await press("ArrowUp");
+  assert.equal(await active(), "Pin to top", "disabled items are skipped");
+  await press("Escape");
+  assert.ok(!(await page.isVisible("#ActionMenu [role=menu]")));
+  assert.equal(await active(), "Report actions");
+  await page.click("#ContextMenu .ul-context", { button: "right" });
+  assert.equal(await active(), "Drop a pin");
+  await press("Escape");
+  assert.ok(!(await page.isVisible("#ContextMenu [role=menu]")));
+  await page.click("#Menubar summary >> nth=0");
+  await page.waitForFunction(() => document.activeElement.textContent.startsWith("New note"));
+  await press("ArrowRight");
+  await page.waitForFunction(() => document.activeElement.textContent.startsWith("Undo"));
+  assert.equal(await $("#Menubar details[open]").count(), 1);
+  await press("Escape");
+  if (await page.isVisible("#NavigationMenu .ul-nav-small summary")) {
+    assert.ok(!(await page.isVisible("#NavigationMenu nav")));
+    await page.click("#NavigationMenu .ul-nav-small summary");
+  }
+  await page.click("#NavigationMenu li summary");
+  assert.ok(await page.isVisible("#NavigationMenu li li a"));
+  await press("Escape");
+  assert.ok(!(await page.isVisible("#NavigationMenu li li a")));
+  await page.focus("#HoverCard a");
+  await page.waitForSelector("#HoverCard .ul-hover-card", { state: "visible" });
+  await press("Escape");
+  await page.waitForSelector("#HoverCard .ul-hover-card", { state: "hidden" });
+  // Overlays and feedback
+  await page.click("#AlertDialog button >> nth=0");
+  assert.equal(await active(), "Cancel", "the safe choice has focus");
+  await page.click("#AlertDialog dialog footer button >> nth=1");
+  assert.ok(!(await page.isVisible("#AlertDialog dialog")));
+  const toast = (detail) =>
+    page.evaluate((d) => document.dispatchEvent(new CustomEvent("ul-toast", { detail: d })), detail);
+  await toast({ title: "<b>One</b>", tone: "negative" });
+  await toast({ title: "Two", tone: "negative" });
+  await page.waitForSelector("#Toaster li >> nth=1");
+  assert.match(await page.innerText("#Toaster li >> nth=0"), /<b>One<\/b>/, "text is never parsed as HTML");
+  await page.click("#Toaster li >> nth=0 >> text=Dismiss");
+  await page.click("#Toaster li >> nth=0 >> text=Dismiss");
+  assert.equal(await $("#Toaster li").count(), 0);
+  await page.click("#Banner button");
+  assert.ok(!(await page.isVisible("#Banner .ul-banner")));
+  // Layout
+  await page.focus("#Resizable .ul-split > [role=separator]");
+  await press("ArrowRight");
+  assert.equal(await page.getAttribute("#Resizable .ul-split > [role=separator]", "aria-valuenow"), "43");
+  await press("End");
+  assert.equal(await page.getAttribute("#Resizable .ul-split > [role=separator]", "aria-valuenow"), "80");
+  await page.click("#Carousel button:text-is('Next')");
+  assert.equal(await page.innerText("#Carousel [role=status]"), "2 of 5");
+  // Agent parts
+  await page.click("#Questionnaire [type=submit]");
+  assert.match(await page.innerText("#Questionnaire [role=alert]"), /Choose an answer/);
+  await page.click("#Questionnaire label:has-text('Battery')");
+  await page.click("#Questionnaire [type=submit]");
+  assert.equal(await page.innerText("#Questionnaire output"), "Question 2 of 2");
+  await page.click("#Questionnaire button:text-is('Back')");
+  assert.ok(await page.isChecked("#Questionnaire input[value=Battery]"));
+  await page.click("#ApprovalCard button:text-is('Do not allow')");
+  assert.equal(await page.innerText("#ApprovalCard [role=status]"), "Not allowed");
+  assert.ok(!(await page.isVisible("#ApprovalCard footer")));
+  const log = $("#Conversation .ul-chat-log"),
+    gap = () => log.evaluate((x) => x.scrollHeight - x.scrollTop - x.clientHeight),
+    grow = () =>
+      log.evaluate((x) => {
+        const p = document.createElement("p");
+        p.style.cssText = "height:300px;flex:none";
+        x.append(p);
+      });
+  await grow();
+  await page.waitForTimeout(80);
+  assert.ok((await gap()) < 2, "follows new messages");
+  await log.evaluate((x) => (x.scrollTop = 0));
+  await page.waitForSelector("#Conversation .ul-chat-latest", { state: "visible" });
+  await grow();
+  await page.waitForTimeout(80);
+  assert.ok((await gap()) > 300, "stays put while the reader looks back");
+  await page.click("#Conversation .ul-chat-latest");
+  await page.waitForSelector("#Conversation .ul-chat-latest", { state: "hidden" });
+  // Charts: hover readout and table agree with the data
+  await page.hover("#LineChart .ul-plot-hits > div >> nth=3");
+  assert.match(await page.innerText("#LineChart .ul-plot-tip:visible"), /Apr[\s\S]*58 cm[\s\S]*No data/);
+  assert.equal(await $("#LineChart g[data-series='1'] .ul-plot-line").count(), 2, "a gap splits the line");
+  await page.click("#BarChart summary");
+  assert.match(await page.innerText("#BarChart tbody tr >> nth=5"), /Jun\s+110\s+6/);
+  console.log(react ? "React" : "HTML", "new parts passed");
+}
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/bin/google-chrome",
 });
@@ -27,7 +188,7 @@ try {
       await page.locator("main > article:visible").count(),
       components.length,
     );
-    assert.equal(await page.locator("main svg polyline").count(), 3);
+    assert.equal(await page.locator("main svg polyline").count(), 5);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -35,7 +196,8 @@ try {
     );
     await page.screenshot({ path: join(tmpdir(), `kit-${width}.png`) });
     await page.fill("#query", "Dialog");
-    assert.equal(await page.locator("main > article:visible").count(), 1);
+    // Dialog and AlertDialog.
+    assert.equal(await page.locator("main > article:visible").count(), 2);
     await page.click("#Dialog button");
     assert.ok(await page.isVisible("dialog"));
     await page.keyboard.press("Escape");
@@ -158,6 +320,46 @@ try {
     assert.equal(await page.innerText("#FileUpload .ul-files"), "weir.csv\n8 B");
     console.log("HTML", width, "passed");
   }
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto(new URL("index.html", import.meta.url).href);
+    await newParts(page, false);
+  }
+  const live = await build({
+    stdin: {
+      contents: `import {createRoot} from 'react-dom/client';import {${components.map((c) => c.name)}} from '@gege010/ui-lib';
+        createRoot(document.querySelector('main')).render(<>${components.map((c) => `<article id="${c.name}"><div className="ul-kit">${c.example}</div></article>`).join("")}</>)`,
+      loader: "tsx",
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    write: false,
+    jsx: "automatic",
+  });
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("about:blank");
+    await page.setContent("<main></main>");
+    await page.addStyleTag({ path: "src/style.css" });
+    await page.addScriptTag({ content: live.outputFiles[0].text });
+    await page.waitForSelector("#AuthForm");
+    await newParts(page, true);
+  }
+  assert.deepEqual(errors, []);
+  for (const { name } of screens)
+    for (const width of [1280, 768, 320]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.goto(new URL(`html/screens/${name}.html`, import.meta.url).href);
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${name} fits ${width}px`,
+      );
+    }
+  await page.setViewportSize({ width: 375, height: 850 });
+  await page.goto(new URL("html/screens/landing.html", import.meta.url).href);
+  for (const cell of await page.locator(".ul-compare [scope=row]").all())
+    assert.ok((await cell.boundingBox()).width >= 140, "comparison labels stay readable on a phone");
+  console.log(screens.length, "screens fit 320, 768 and 1280px");
   // Rendered contrast audit: every preset, light and dark, on the real gallery.
   await page.setViewportSize({ width: 1280, height: 850 });
   // Reduced motion also turns off colour transitions, so values are final.
@@ -165,6 +367,7 @@ try {
   await page.goto(new URL("index.html", import.meta.url).href);
   const themes = JSON.parse(readFileSync("themes.json", "utf8"));
   const styles = JSON.parse(readFileSync("styles.json", "utf8"));
+  const contrast = [];
   for (const style of styles)
   for (const theme of themes)
     for (const mode of ["light", "dark"]) {
@@ -263,6 +466,52 @@ try {
             ".ul-specs dd",
             ".ul-window figcaption",
             ".ul-window code span",
+            ".ul-legend li",
+            ".ul-plot-y span",
+            ".ul-plot-x span",
+            ".ul-plot-data summary",
+            ".ul-donut li small",
+            ".ul-tracker figcaption span",
+            ".ul-toggle",
+            ".ul-toggle[aria-pressed=true]",
+            ".ul-radio-cards small",
+            ".ul-input-group > span",
+            ".ul-multi li",
+            ".ul-kit .ul-actions > button",
+            ".ul-kit .ul-actions > [data-danger]",
+            ".ul-kit .ul-actions > [aria-disabled=true]",
+            ".ul-actions kbd",
+            ".ul-nav summary",
+            ".ul-nav li li small",
+            ".ul-hover-card small",
+            ".ul-banner p",
+            ".ul-banner a",
+            ".ul-errors a",
+            ".ul-items small",
+            ".ul-keys kbd",
+            ".ul-code code span",
+            ".ul-code figcaption span",
+            ".ul-message header small",
+            ".ul-message[data-mine] p",
+            ".ul-file small",
+            ".ul-file > i",
+            ".ul-trace small",
+            ".ul-trace details > div",
+            ".ul-marker",
+            ".ul-questions output",
+            ".ul-approval code",
+            ".ul-logos li > *",
+            ".ul-compare td",
+            ".ul-compare th",
+            ".ul-compare thead small",
+            ".ul-plot-data th",
+            ".ul-plot-data td",
+            ".ul-team small",
+            ".ul-integrations small",
+            ".ul-quotes small",
+            ".ul-auth li a",
+            ".ul-prose a",
+            ".ul-separator span",
           ];
           const out = [];
           for (const sel of selectors)
@@ -275,12 +524,21 @@ try {
               const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
               if (ratio < 4.5) out.push(`${sel} ${ratio.toFixed(2)}:1`);
             }
+          // Chart marks need 3:1 against the page, and neighbours must differ.
+          const page = lum(background(document.querySelector("#DonutChart figure")));
+          for (const el of document.querySelectorAll("#LineChart .ul-legend i, #DonutChart li i")) {
+            const c = lum(rgba(getComputedStyle(el).getPropertyValue("border-top-color")));
+            const m = el.dataset.shape === "bar" ? lum(rgba(getComputedStyle(el).backgroundColor)) : c;
+            const ratio = (Math.max(m, page) + 0.05) / (Math.min(m, page) + 0.05);
+            if (ratio < 3) out.push(`series ${el.dataset.series} ${ratio.toFixed(2)}:1`);
+          }
           return [...new Set(out)];
         },
         [theme.name, mode === "dark", style.name],
       );
-      assert.deepEqual(failures, [], `${style.name} ${theme.name} ${mode}`);
+      if (failures.length) contrast.push(`${style.name} ${theme.name} ${mode}: ${failures.join(", ")}`);
     }
+  assert.deepEqual(contrast, []);
   console.log(
     "Rendered contrast passed for",
     styles.length,

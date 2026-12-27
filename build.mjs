@@ -9,7 +9,8 @@ import { build } from "esbuild";
 import assert from "node:assert/strict";
 const text = (f) => read(f, "utf8"),
   components = JSON.parse(text("examples.json")),
-  references = JSON.parse(text("references.json"));
+  references = JSON.parse(text("references.json")),
+  screens = JSON.parse(text("screens.json"));
 assert.deepEqual(components.map((c) => c.name).sort(), Object.keys(ui).sort());
 // The gallery's opening dashboard, built from the kit itself.
 // The gallery's opening boards: small working screens built from the kit.
@@ -44,7 +45,7 @@ const boards = {
 </>`,
 };
 const boardNames = { ops: "Operations", sales: "Sales", home: "Smart home", launch: "Launch page" };
-const source = `import {${Object.keys(ui)}} from './index.js';export default [${components.map((c) => c.example).join(",")},${Object.values(boards).join(",")}]`;
+const source = `import {${Object.keys(ui)}} from './index.js';export default [${components.map((c) => c.example).join(",")},${[...Object.values(boards), ...screens.map((s) => s.code)].join(",")}]`;
 await build({
   stdin: { contents: source, loader: "tsx", resolveDir: process.cwd() },
   format: "esm",
@@ -74,6 +75,15 @@ components.forEach(({ name, group, when, example }, i) => {
   write(`html/${name}.html`, markup + "\n");
   cards += `<article data-group="${group}" id="${name}"><div class="meta"><small>${group}</small><h2>${name}</h2><p>${when}</p></div><div class="sample">${markup}<details class="source"><summary>View code</summary><pre>${escape(example)}</pre><pre>${escape(markup)}</pre></details></div></article>`;
 });
+// Whole pages composed from the kit, each a standalone file.
+mkdirSync("html/screens", { recursive: true });
+screens.forEach(({ name, title }, i) => {
+  const page = built[components.length + Object.keys(boards).length + i];
+  write(
+    `html/screens/${name}.html`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="../../src/style.css"><link rel="stylesheet" href="../../themes.css"><link rel="stylesheet" href="../../src/styles.css"><style>body{margin:0}</style></head><body class="ul-kit">${renderToStaticMarkup(page, { identifierPrefix: name })}<script src="../../html-behavior.js"></script></body></html>\n`,
+  );
+});
 const styles = JSON.parse(text("styles.json"));
 // Fonts go inline in the gallery so index.html works from a downloaded folder.
 const stylesCss = text("src/styles.css").replace(
@@ -102,7 +112,7 @@ write(
 );
 write(
   "catalog.json",
-  JSON.stringify({ components, references }, null, 2) + "\n",
+  JSON.stringify({ components, screens, references }, null, 2) + "\n",
 );
 const groups = [...new Set(components.map((c) => c.group))];
 write(
@@ -140,4 +150,4 @@ write(
     )
     .replace("COUNT", components.length),
 );
-console.log({ components: components.length, references: references.length });
+console.log({ components: components.length, screens: screens.length, references: references.length });

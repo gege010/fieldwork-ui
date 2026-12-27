@@ -307,6 +307,10 @@
 }
 .ul-kit[data-ul-style="bold"] .ul-table thead th {
   background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-compare thead :is(small, a) {
+  color: inherit;
 }
 .ul-kit[data-ul-style="bold"] .ul-table th button,
 .ul-kit[data-ul-style="bold"] .ul-table th[aria-sort$="ending"] button span {

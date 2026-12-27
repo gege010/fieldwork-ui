@@ -2,32 +2,37 @@
 
 **A component kit, theme set and design checker that people and coding agents can share.**
 
-64 accessible React components with matching HTML, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
+120 accessible React components with matching HTML, five complete screens, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
 
 ![The same dashboard in all six styles: Field, Studio, Soft, Bold, Editorial and Playful. Each changes the type, shapes, depth and surfaces, not only the colours.](docs/images/styles.png)
 
 | | What you get |
 | --- | --- |
-| **Components** | 64 parts for dashboards, forms, navigation, overlays, feedback and landing pages, including a combobox, command palette, date picker, file upload, funnel, gauge, heatmap, prompt box and booking search bar. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Components** | 120 parts for dashboards, forms, navigation, overlays, feedback, agent conversations and landing pages, including multi-series charts, a data grid, menus, date ranges, a command palette, tool traces and approval cards. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Screens** | Five whole pages to start from: dashboard, settings, sign-in, product page and agent conversation. JSX, or a standalone HTML file. |
 | **Styles** | Six looks (Field, Studio, Soft, Bold, Editorial, Playful) that change type, radius, borders, shadows, surfaces and motion. Five open-licence fonts are bundled. |
 | **Themes** | Nine colour presets, exported as CSS or design tokens. Any style works with any theme. Override any `--ul-*` variable to match your brand. |
 | **Check** | 39 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
 | **Agents** | One skill for Codex, Claude Code and Claude.ai that tells the agent what to deliver, what it may decide and how to verify it. |
 
-**Start here:** [browse the gallery](#browse-the-gallery) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a style](#styles) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
+**Start here:** [browse the gallery](#browse-the-gallery) · [start from a screen](#screens) · [use it with an agent](#use-with-an-agent) · [install in React](#react) · [copy HTML](#html) · [pick a style](#styles) · [pick a theme](#themes) · [check your interface](#check-your-interface) · [CLI](#cli)
 
 ## Browse the gallery
 
-[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.5.0.zip), unzip it and open `index.html` in your browser. It opens on four example screens built from the kit (operations, sales, smart home and a launch page). Switch between the six styles, colour themes and dark mode, search by task, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
+[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.6.0.zip), unzip it and open `index.html` in your browser. It opens on four example boards built from the kit (operations, sales, smart home and a launch page). Switch between the six styles, colour themes and dark mode, search by task, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
 
 | Collection | Components |
 | --- | --- |
-| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [StatCard](html/StatCard.html), [StatStrip](html/StatStrip.html), [BarList](html/BarList.html), [ColumnChart](html/ColumnChart.html), [Funnel](html/Funnel.html), [Gauge](html/Gauge.html), [Heatmap](html/Heatmap.html), [Leaderboard](html/Leaderboard.html), [LevelMeter](html/LevelMeter.html), [Ruler](html/Ruler.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html) |
-| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html), [Combobox](html/Combobox.html), [DatePicker](html/DatePicker.html), [FileUpload](html/FileUpload.html), [Stepper](html/Stepper.html), [PromptBox](html/PromptBox.html), [SearchBar](html/SearchBar.html) |
-| Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Drawer](html/Drawer.html), [Popover](html/Popover.html), [Tooltip](html/Tooltip.html), [Accordion](html/Accordion.html), [Menu](html/Menu.html), [Pagination](html/Pagination.html), [Steps](html/Steps.html), [Sidebar](html/Sidebar.html), [CommandPalette](html/CommandPalette.html) |
-| Feedback | [Avatar](html/Avatar.html), [AvatarGroup](html/AvatarGroup.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html), [Skeleton](html/Skeleton.html), [Toast](html/Toast.html) |
-| Layout | [Card](html/Card.html), [Ticket](html/Ticket.html), [Sticker](html/Sticker.html), [SpecList](html/SpecList.html), [CodeWindow](html/CodeWindow.html) |
-| Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html) |
+| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [StatCard](html/StatCard.html), [StatStrip](html/StatStrip.html), [BarList](html/BarList.html), [ColumnChart](html/ColumnChart.html), [Funnel](html/Funnel.html), [Gauge](html/Gauge.html), [Heatmap](html/Heatmap.html), [Leaderboard](html/Leaderboard.html), [LevelMeter](html/LevelMeter.html), [Ruler](html/Ruler.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html), [DataGrid](html/DataGrid.html), [ItemList](html/ItemList.html) |
+| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html), [Combobox](html/Combobox.html), [DatePicker](html/DatePicker.html), [FileUpload](html/FileUpload.html), [Stepper](html/Stepper.html), [PromptBox](html/PromptBox.html), [SearchBar](html/SearchBar.html), [ButtonGroup](html/ButtonGroup.html), [Toggle](html/Toggle.html), [ToggleGroup](html/ToggleGroup.html), [Toolbar](html/Toolbar.html), [CheckboxGroup](html/CheckboxGroup.html), [RadioCards](html/RadioCards.html), [InputGroup](html/InputGroup.html), [OtpField](html/OtpField.html), [PasswordField](html/PasswordField.html), [MultiSelect](html/MultiSelect.html), [DateRangePicker](html/DateRangePicker.html), [ThemeSwitcher](html/ThemeSwitcher.html) |
+| Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Drawer](html/Drawer.html), [Popover](html/Popover.html), [Tooltip](html/Tooltip.html), [Accordion](html/Accordion.html), [Menu](html/Menu.html), [Pagination](html/Pagination.html), [Steps](html/Steps.html), [Sidebar](html/Sidebar.html), [CommandPalette](html/CommandPalette.html), [ActionMenu](html/ActionMenu.html), [ContextMenu](html/ContextMenu.html), [Menubar](html/Menubar.html), [NavigationMenu](html/NavigationMenu.html), [HoverCard](html/HoverCard.html), [AlertDialog](html/AlertDialog.html) |
+| Feedback | [Avatar](html/Avatar.html), [AvatarGroup](html/AvatarGroup.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html), [Skeleton](html/Skeleton.html), [Toast](html/Toast.html), [Spinner](html/Spinner.html), [Toaster](html/Toaster.html), [Banner](html/Banner.html), [ErrorSummary](html/ErrorSummary.html) |
+| Layout | [Card](html/Card.html), [Ticket](html/Ticket.html), [Sticker](html/Sticker.html), [SpecList](html/SpecList.html), [CodeWindow](html/CodeWindow.html), [Resizable](html/Resizable.html), [Separator](html/Separator.html), [ScrollArea](html/ScrollArea.html), [AspectRatio](html/AspectRatio.html), [Carousel](html/Carousel.html) |
+| Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html), [LogoCloud](html/LogoCloud.html), [Comparison](html/Comparison.html), [Faq](html/Faq.html), [Team](html/Team.html), [Testimonials](html/Testimonials.html), [Integrations](html/Integrations.html), [ContentSection](html/ContentSection.html) |
+| Charts | [LineChart](html/LineChart.html), [BarChart](html/BarChart.html), [ComboChart](html/ComboChart.html), [DonutChart](html/DonutChart.html), [SparkLine](html/SparkLine.html), [CategoryBar](html/CategoryBar.html), [ProgressCircle](html/ProgressCircle.html), [Tracker](html/Tracker.html) |
+| Content | [Kbd](html/Kbd.html), [CodeBlock](html/CodeBlock.html), [Prose](html/Prose.html) |
+| Conversation | [Message](html/Message.html), [Conversation](html/Conversation.html), [Attachment](html/Attachment.html), [Trace](html/Trace.html), [Marker](html/Marker.html), [Questionnaire](html/Questionnaire.html), [ApprovalCard](html/ApprovalCard.html) |
+| Forms | [ContactForm](html/ContactForm.html), [AuthForm](html/AuthForm.html) |
 
 ![Four example screens from the gallery in the Studio style: an operations overview, a sales dashboard with a dot column chart, goal gauge, funnel and heatmap, a smart home panel with an energy chart, thermostat stepper and battery level, and a launch page with a prompt box, booking search, ticket and spec list.](docs/images/boards.png)
 
@@ -37,6 +42,20 @@
 ![The gallery in the Studio style: the bottom of the opening dashboard, then the catalogue filtered to DatePicker with its December calendar open.](docs/images/gallery.png)
 
 </details>
+
+## Screens
+
+![Three of the screens: an operations dashboard with a line chart and data grid, an agent conversation with an approval card, and account settings.](docs/images/screens.png)
+
+| Screen | What it shows |
+| --- | --- |
+| [dashboard](html/screens/dashboard.html) | Navigation, key figures, a multi-series chart, uptime and a table you can filter, sort and select |
+| [settings](html/screens/settings.html) | Profile fields, alert choices, appearance and account deletion |
+| [sign-in](html/screens/sign-in.html) | Email and password, single sign-on and password recovery |
+| [landing](html/screens/landing.html) | A product page from announcement to contact form |
+| [agent-chat](html/screens/agent-chat.html) | Messages, the steps an agent took and a request for approval |
+
+`node cli.mjs screens dashboard` prints the JSX and `--html` prints the standalone page. The names, figures and quotes are samples: replace them before you publish.
 
 ## Styles
 
@@ -138,14 +157,14 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.5.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.6.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Use in your app
 
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.5.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.6.0
 ```
 
 ```tsx
@@ -173,7 +192,7 @@ Import the stylesheet once. Remove `data-theme="dark"` for light mode. Override 
 
 ### HTML
 
-Copy [style.css](src/style.css) and a [fragment](html/) into your site. For dialogs, tabs, sortable tables and search, load [html-behavior.js](html-behavior.js) once. Skip this script on React components.
+Copy [style.css](src/style.css) and a [fragment](html/) into your site. For interactive parts such as dialogs, tabs, menus, tables and search, load [html-behavior.js](html-behavior.js) once. Skip this script on React components.
 
 ```html
 <link rel="stylesheet" href="./style.css">
@@ -182,7 +201,13 @@ Copy [style.css](src/style.css) and a [fragment](html/) into your site. For dial
 </div>
 ```
 
-Wire actions to your app. When repeating fragments, update IDs and their ARIA references. Give each radio group its own `name`.
+Wire actions to your app. `Questionnaire` sends a `ul-answers` event when it is finished, and `Toaster` shows a message for each `ul-toast` event:
+
+```js
+document.dispatchEvent(new CustomEvent("ul-toast", { detail: { title: "Report saved" } }))
+```
+
+ When repeating fragments, update IDs and their ARIA references. Give each radio group its own `name`.
 
 ## CLI
 
@@ -193,6 +218,7 @@ git clone https://github.com/gege010/ui-lib.git
 cd ui-lib
 node cli.mjs search analytics
 node cli.mjs show Dialog
+node cli.mjs screens dashboard
 node cli.mjs html Accordion
 node cli.mjs refs tremor chart
 node cli.mjs refs tailark hero
@@ -203,7 +229,7 @@ node cli.mjs check html/
 
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-`search`, `show` and `html` use the 64 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+`search`, `show` and `html` use the 120 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
 
 | Source | Entries | Best for | License |
 | --- | --- | --- | --- |

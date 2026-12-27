@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
@@ -428,4 +428,46 @@ test("1.5 dashboard and page parts render accessible markup", async () => {
   );
   assert.match(render(h(ui.CodeWindow, { title: "Run", lines: ["$ npm test", "ok"] })), /data-kind="command"/);
   assert.match(render(h(ui.Ticket, { title: "10K", fields: [], stub: "Bib", code: "7" })), /ul-ticket-stub/);
+});
+test("every example and screen type-checks against the public declarations", async () => {
+  const { default: ts } = await import("typescript");
+  const load = (p) => JSON.parse(readFileSync(p, "utf8"));
+  const rows = [
+    ...load("examples.json").map((c) => [c.name, c.example]),
+    ...load("screens.json").map((s) => [s.name, s.code]),
+  ];
+  const names = load("examples.json").map((c) => c.name);
+  const file = "build/examples.check.tsx";
+  const source =
+    `import {${names.join(",")}} from "../dist/index.js";\n` +
+    rows.map(([n, code]) => `export const ${n.replace(/-/g, "_")}Example = (${code.replace(/\n/g, " ")});`).join("\n");
+  writeFileSync(file, source);
+  const program = ts.createProgram([file], {
+    jsx: ts.JsxEmit.ReactJSX,
+    module: ts.ModuleKind.NodeNext,
+    moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    target: ts.ScriptTarget.ES2022,
+    lib: ["lib.es2022.d.ts", "lib.dom.d.ts", "lib.dom.iterable.d.ts"],
+    strict: true,
+    noEmit: true,
+    skipLibCheck: false,
+    types: [],
+  });
+  const problems = ts.getPreEmitDiagnostics(program).map((d) => {
+    const line = d.file ? d.file.getLineAndCharacterOfPosition(d.start).line : -1;
+    const where = d.file?.fileName.endsWith(file) ? (rows[line - 1]?.[0] ?? "import") : d.file?.fileName;
+    return `${where}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`;
+  });
+  assert.deepEqual(problems, []);
+});
+test("the CLI prints every screen as JSX and as a standalone page", async () => {
+  const { execFileSync, spawnSync } = await import("node:child_process");
+  const run = (...args) => execFileSync(process.execPath, ["cli.mjs", ...args], { encoding: "utf8" });
+  const screens = JSON.parse(run("screens"));
+  assert.equal(screens.length, 5);
+  for (const { name } of screens) {
+    assert.match(run("screens", name), /ul-page/);
+    assert.match(run("screens", name, "--html"), /^<!doctype html>/);
+  }
+  assert.notEqual(spawnSync(process.execPath, ["cli.mjs", "screens", "nope"]).status, 0);
 });

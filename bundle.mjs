@@ -25,7 +25,7 @@ const body = order
   .join("\n");
 writeFileSync(
   "dist/index.d.ts",
-  'import { type ReactNode as Node, type ComponentPropsWithoutRef as Props } from "react";\n' +
+  'import { type ReactNode as Node, type ReactElement, type HTMLAttributes, type ComponentPropsWithoutRef as Props } from "react";\n' +
     shared + body + "\nexport {};\n",
 );
 console.log({ bundled: order.length });

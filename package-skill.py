@@ -5,10 +5,10 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 root = Path(__file__).resolve().parent
 files = ['AGENTS.md', 'llms.txt', 'catalog.json', 'examples.json', 'cli.mjs', 'check.mjs',
          'guidelines.json', 'themes.json', 'themes.css',
-         'html-behavior.js', 'src/style.css', 'src/styles.css', 'styles.json', 'src/index.ts', 'dist/index.d.ts']
+         'html-behavior.js', 'src/style.css', 'src/styles.css', 'styles.json', 'screens.json', 'src/index.ts', 'dist/index.d.ts']
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'fonts').glob('*')))
 files.extend(sorted(str(p.relative_to(root)) for p in (root/'src/components').glob('*.ts*')))
-files.extend(sorted(str(p.relative_to(root)) for p in (root/'html').glob('*.html')))
+files.extend(sorted(str(p.relative_to(root)) for p in (root/'html').glob('**/*.html')))
 skill = (root/'skills/ui-lib/SKILL.md').read_text()
 archive = root/'ui-lib.zip'
 with ZipFile(archive, 'w') as z:

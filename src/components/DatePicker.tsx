@@ -1,31 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const iso = (d: Date) => d.toISOString().slice(0, 10);
-const parse = (s: string) => {
-  const d = new Date(s + "T00:00:00Z");
-  return Number.isNaN(d.getTime()) ? null : d;
-};
-const add = (s: string, days: number) => {
-  const d = parse(s)!;
-  d.setUTCDate(d.getUTCDate() + days);
-  return iso(d);
-};
-/** Weeks of a month, Monday first, as ISO dates or null for padding. */
-function weeks(year: number, month: number) {
-  const first = new Date(Date.UTC(year, month, 1)),
-    pad = (first.getUTCDay() + 6) % 7,
-    count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate(),
-    cells: (string | null)[] = Array(pad).fill(null);
-  for (let d = 1; d <= count; d++) cells.push(iso(new Date(Date.UTC(year, month, d))));
-  while (cells.length % 7) cells.push(null);
-  const out = [];
-  for (let i = 0; i < cells.length; i += 7) out.push(cells.slice(i, i + 7));
-  return out;
-}
+import { DAYS, MONTHS, add, iso, parse, weeks } from "./dates.js";
 export function DatePicker({
   label,
   value: initial,
@@ -49,7 +23,10 @@ export function DatePicker({
     month = f.getUTCMonth(),
     title = `${MONTHS[month]} ${year}`;
   useEffect(() => {
-    if (moved) grid.current?.querySelector<HTMLButtonElement>(`[data-date="${focus}"]`)?.focus();
+    if (moved)
+      grid.current
+        ?.querySelector<HTMLButtonElement>(`[data-date="${focus}"]`)
+        ?.focus();
   }, [focus, moved]);
   const choose = (d: string) => {
     setValue(d);
@@ -81,13 +58,26 @@ export function DatePicker({
       </label>
       <details className="ul-popover" ref={pop}>
         <summary aria-label={`Choose ${label.toLowerCase()}`}>Calendar</summary>
-        <div role="group" aria-label={label} className="ul-cal" data-view={iso(f).slice(0, 7)}>
+        <div
+          role="group"
+          aria-label={label}
+          className="ul-cal"
+          data-view={iso(f).slice(0, 7)}
+        >
           <div className="ul-cal-head">
-            <button type="button" aria-label="Previous month" onClick={() => shift(-1)}>
+            <button
+              type="button"
+              aria-label="Previous month"
+              onClick={() => shift(-1)}
+            >
               <span aria-hidden="true">‹</span>
             </button>
             <strong aria-live="polite">{title}</strong>
-            <button type="button" aria-label="Next month" onClick={() => shift(1)}>
+            <button
+              type="button"
+              aria-label="Next month"
+              onClick={() => shift(1)}
+            >
               <span aria-hidden="true">›</span>
             </button>
           </div>
@@ -115,7 +105,14 @@ export function DatePicker({
                           aria-label={`${+d.slice(8)} ${MONTHS[month]} ${year}`}
                           onClick={() => choose(d)}
                           onKeyDown={(e) => {
-                            const step = ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 } as Record<string, number>)[e.key];
+                            const step = (
+                              {
+                                ArrowLeft: -1,
+                                ArrowRight: 1,
+                                ArrowUp: -7,
+                                ArrowDown: 7,
+                              } as Record<string, number>
+                            )[e.key];
                             if (step) {
                               e.preventDefault();
                               setMoved(true);
