@@ -1287,6 +1287,566 @@ function FileUpload({
     ] }, f.name)) })
   ] });
 }
+
+// src/components/StatStrip.tsx
+import { jsx as jsx50, jsxs as jsxs44 } from "react/jsx-runtime";
+function StatStrip({
+  items
+}) {
+  return /* @__PURE__ */ jsx50("dl", { className: "ul-strip", children: items.map((s, i) => /* @__PURE__ */ jsxs44("div", { children: [
+    /* @__PURE__ */ jsx50("dt", { children: s.label }),
+    /* @__PURE__ */ jsx50("dd", { children: s.value }),
+    s.detail && /* @__PURE__ */ jsx50("dd", { className: "ul-strip-detail", children: s.detail })
+  ] }, i)) });
+}
+
+// src/components/ColumnChart.tsx
+import { jsx as jsx51, jsxs as jsxs45 } from "react/jsx-runtime";
+function ColumnChart({
+  label,
+  data,
+  highlight,
+  marker,
+  variant = "bars",
+  unit = ""
+}) {
+  if (!data.length || !data.every((d) => Number.isFinite(d.value) && d.value >= 0))
+    return /* @__PURE__ */ jsx51("p", { className: "ul-muted", children: "No data" });
+  const W = 600, H = 180, top = marker ? 34 : 8, max = Math.max(...data.map((d) => d.value)) || 1, step = W / data.length, on = (i) => !highlight || i >= highlight[0] && i <= highlight[1];
+  const rows = 14, dot = (H - top) / rows;
+  return /* @__PURE__ */ jsxs45("figure", { className: "ul-columns", "data-variant": variant, children: [
+    /* @__PURE__ */ jsx51("figcaption", { children: label }),
+    /* @__PURE__ */ jsxs45(
+      "svg",
+      {
+        viewBox: `0 0 ${W} ${H}`,
+        role: "img",
+        "aria-label": `${label}: ${data.map((d) => `${d.label} ${d.value}${unit}`).join(", ")}`,
+        children: [
+          highlight && /* @__PURE__ */ jsx51(
+            "rect",
+            {
+              className: "ul-columns-range",
+              x: highlight[0] * step,
+              y: top - 6,
+              width: (highlight[1] - highlight[0] + 1) * step,
+              height: H - top + 6,
+              rx: "4"
+            }
+          ),
+          data.map((d, i) => {
+            const h = d.value / max * (H - top), x = i * step, cls = on(i) ? "ul-columns-on" : "ul-columns-off";
+            if (variant === "dots") {
+              const n = Math.max(1, Math.round(d.value / max * rows));
+              return /* @__PURE__ */ jsx51("g", { className: cls, children: Array.from({ length: n }, (_, k) => /* @__PURE__ */ jsx51(
+                "circle",
+                {
+                  cx: x + step / 2,
+                  cy: H - dot / 2 - k * dot,
+                  r: Math.min(step, dot) * 0.34
+                },
+                k
+              )) }, i);
+            }
+            return /* @__PURE__ */ jsx51(
+              "rect",
+              {
+                className: cls,
+                x: x + step * 0.18,
+                y: H - h,
+                width: step * 0.64,
+                height: Math.max(h, 2),
+                rx: Math.min(3, step * 0.2)
+              },
+              i
+            );
+          }),
+          marker && data[marker.index] && /* @__PURE__ */ jsxs45("g", { className: "ul-columns-marker", children: [
+            /* @__PURE__ */ jsx51(
+              "line",
+              {
+                x1: (marker.index + 0.5) * step,
+                x2: (marker.index + 0.5) * step,
+                y1: 24,
+                y2: H
+              }
+            ),
+            /* @__PURE__ */ jsx51(
+              "rect",
+              {
+                x: Math.min(Math.max((marker.index + 0.5) * step - 60, 0), W - 120),
+                y: "2",
+                width: "120",
+                height: "22",
+                rx: "11"
+              }
+            ),
+            /* @__PURE__ */ jsx51(
+              "text",
+              {
+                x: Math.min(Math.max((marker.index + 0.5) * step, 60), W - 60),
+                y: "17",
+                textAnchor: "middle",
+                children: marker.text
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxs45("div", { className: "ul-row", children: [
+      /* @__PURE__ */ jsx51("span", { children: data[0].label }),
+      /* @__PURE__ */ jsx51("span", { children: data[data.length - 1].label })
+    ] })
+  ] });
+}
+
+// src/components/Funnel.tsx
+import { jsx as jsx52, jsxs as jsxs46 } from "react/jsx-runtime";
+function Funnel({ label, stages }) {
+  if (stages.length < 2) return /* @__PURE__ */ jsx52("p", { className: "ul-muted", children: "No data" });
+  const W = 500, H = 160, max = Math.max(...stages.map((s) => s.value)) || 1, w = W / stages.length, half = (v) => Math.max(4, v / max * H / 2);
+  return /* @__PURE__ */ jsxs46("figure", { className: "ul-funnel", children: [
+    /* @__PURE__ */ jsx52("figcaption", { children: label }),
+    /* @__PURE__ */ jsx52("svg", { viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true", preserveAspectRatio: "none", children: stages.map((s, i) => {
+      const a = half(s.value), b = half(stages[i + 1]?.value ?? s.value * 0.85), x0 = i * w, x1 = x0 + w, c = H / 2, m = x0 + w * 0.5;
+      return /* @__PURE__ */ jsx52(
+        "path",
+        {
+          style: { fillOpacity: 1 - i / stages.length * 0.55 },
+          d: `M${x0} ${c - a} C${m} ${c - a} ${m} ${c - b} ${x1} ${c - b} L${x1} ${c + b} C${m} ${c + b} ${m} ${c + a} ${x0} ${c + a}Z`
+        },
+        i
+      );
+    }) }),
+    /* @__PURE__ */ jsx52("ol", { children: stages.map((s, i) => /* @__PURE__ */ jsxs46("li", { children: [
+      /* @__PURE__ */ jsx52("strong", { children: s.value.toLocaleString("en-US") }),
+      /* @__PURE__ */ jsx52("span", { children: s.label }),
+      i > 0 && /* @__PURE__ */ jsxs46("small", { children: [
+        Math.round(s.value / (stages[i - 1].value || 1) * 100),
+        "% of",
+        " ",
+        stages[i - 1].label.toLowerCase()
+      ] })
+    ] }, i)) })
+  ] });
+}
+
+// src/components/Gauge.tsx
+import { jsx as jsx53, jsxs as jsxs47 } from "react/jsx-runtime";
+function Gauge({
+  label,
+  value,
+  max = 100,
+  display,
+  detail
+}) {
+  const share = Math.min(Math.max(value / max, 0), 1), ticks = 48, lit = Math.round(share * ticks);
+  return /* @__PURE__ */ jsxs47(
+    "div",
+    {
+      className: "ul-gauge",
+      role: "meter",
+      "aria-label": label,
+      "aria-valuemin": 0,
+      "aria-valuemax": max,
+      "aria-valuenow": value,
+      "aria-valuetext": display ?? `${Math.round(share * 100)}%`,
+      children: [
+        /* @__PURE__ */ jsx53("span", { className: "ul-gauge-label", children: label }),
+        /* @__PURE__ */ jsxs47("div", { className: "ul-gauge-dial", children: [
+          /* @__PURE__ */ jsx53("svg", { viewBox: "0 0 200 200", "aria-hidden": "true", children: Array.from({ length: ticks }, (_, i) => {
+            const a = (-225 + 270 * i / (ticks - 1)) * Math.PI / 180;
+            return /* @__PURE__ */ jsx53(
+              "line",
+              {
+                className: i < lit ? "ul-gauge-on" : void 0,
+                x1: 100 + Math.cos(a) * 72,
+                y1: 100 + Math.sin(a) * 72,
+                x2: 100 + Math.cos(a) * 92,
+                y2: 100 + Math.sin(a) * 92
+              },
+              i
+            );
+          }) }),
+          /* @__PURE__ */ jsxs47("div", { children: [
+            /* @__PURE__ */ jsx53("strong", { children: display ?? `${Math.round(share * 100)}%` }),
+            detail && /* @__PURE__ */ jsx53("small", { children: detail })
+          ] })
+        ] })
+      ]
+    }
+  );
+}
+
+// src/components/Heatmap.tsx
+import { jsx as jsx54, jsxs as jsxs48 } from "react/jsx-runtime";
+function Heatmap({
+  label,
+  rows,
+  columns,
+  values,
+  unit = ""
+}) {
+  const flat = values.flat(), max = Math.max(...flat, 1), level = (v) => v <= 0 ? 0 : Math.min(4, Math.ceil(v / max * 4));
+  return /* @__PURE__ */ jsxs48("div", { className: "ul-heat", children: [
+    /* @__PURE__ */ jsxs48("table", { children: [
+      /* @__PURE__ */ jsx54("caption", { children: label }),
+      /* @__PURE__ */ jsx54("thead", { children: /* @__PURE__ */ jsxs48("tr", { children: [
+        /* @__PURE__ */ jsx54("td", {}),
+        columns.map((c, j) => /* @__PURE__ */ jsx54("th", { scope: "col", children: c }, j))
+      ] }) }),
+      /* @__PURE__ */ jsx54("tbody", { children: rows.map((r, i) => /* @__PURE__ */ jsxs48("tr", { children: [
+        /* @__PURE__ */ jsx54("th", { scope: "row", children: r }),
+        columns.map((c, j) => {
+          const v = values[i]?.[j] ?? 0;
+          return /* @__PURE__ */ jsx54("td", { "data-level": level(v), title: `${r} ${c}: ${v}${unit}`, children: /* @__PURE__ */ jsxs48("span", { className: "ul-sr", children: [
+            v,
+            unit
+          ] }) }, j);
+        })
+      ] }, i)) })
+    ] }),
+    /* @__PURE__ */ jsxs48("div", { className: "ul-heat-legend", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsx54("span", { children: "Less" }),
+      [0, 1, 2, 3, 4].map((l) => /* @__PURE__ */ jsx54("i", { "data-level": l }, l)),
+      /* @__PURE__ */ jsx54("span", { children: "More" })
+    ] })
+  ] });
+}
+
+// src/components/Leaderboard.tsx
+import { jsx as jsx55, jsxs as jsxs49 } from "react/jsx-runtime";
+var initials2 = (name) => name.trim().split(/\s+/).slice(0, 2).map((s) => s[0]).join("").toUpperCase();
+function Leaderboard({
+  label,
+  items
+}) {
+  return /* @__PURE__ */ jsx55("ol", { className: "ul-board", "aria-label": label, children: items.map((item, i) => {
+    const max = Math.max(...item.trend ?? [1], 1);
+    return /* @__PURE__ */ jsxs49("li", { children: [
+      /* @__PURE__ */ jsx55("span", { className: "ul-avatar", "aria-hidden": "true", children: initials2(item.name) }),
+      /* @__PURE__ */ jsxs49("span", { children: [
+        /* @__PURE__ */ jsx55("strong", { children: item.name }),
+        /* @__PURE__ */ jsx55("small", { children: item.value })
+      ] }),
+      item.trend && /* @__PURE__ */ jsx55("svg", { viewBox: `0 0 ${item.trend.length * 6} 24`, "aria-hidden": "true", children: item.trend.map((v, k) => /* @__PURE__ */ jsx55(
+        "rect",
+        {
+          x: k * 6 + 1,
+          y: 24 - v / max * 24,
+          width: "3.5",
+          height: v / max * 24,
+          rx: "1"
+        },
+        k
+      )) })
+    ] }, i);
+  }) });
+}
+
+// src/components/LevelMeter.tsx
+import { jsx as jsx56, jsxs as jsxs50 } from "react/jsx-runtime";
+function LevelMeter({
+  label,
+  value,
+  projected,
+  segments = 10,
+  detail
+}) {
+  const v = Math.min(Math.max(value, 0), 100), p = Math.min(Math.max(projected ?? v, v), 100);
+  return /* @__PURE__ */ jsxs50(
+    "div",
+    {
+      className: "ul-level",
+      role: "meter",
+      "aria-label": label,
+      "aria-valuemin": 0,
+      "aria-valuemax": 100,
+      "aria-valuenow": v,
+      "aria-valuetext": projected ? `${v}%, ${p}% after charging` : `${v}%`,
+      children: [
+        /* @__PURE__ */ jsx56("span", { className: "ul-level-label", children: label }),
+        /* @__PURE__ */ jsxs50("strong", { children: [
+          v,
+          "%"
+        ] }),
+        /* @__PURE__ */ jsx56("div", { className: "ul-level-bars", "aria-hidden": "true", children: Array.from({ length: segments }, (_, i) => {
+          const at = (i + 1) / segments * 100;
+          return /* @__PURE__ */ jsx56(
+            "span",
+            {
+              "data-state": at <= v + 0.01 ? "on" : at <= p + 0.01 ? "next" : "off"
+            },
+            i
+          );
+        }) }),
+        detail && /* @__PURE__ */ jsx56("small", { children: detail })
+      ]
+    }
+  );
+}
+
+// src/components/Ruler.tsx
+import { jsx as jsx57, jsxs as jsxs51 } from "react/jsx-runtime";
+function Ruler({
+  label,
+  total,
+  unit = "min",
+  parts,
+  tick = 5
+}) {
+  const pct = (n) => `${n / total * 100}%`;
+  const marks = [];
+  for (let n = 0; n <= total; n += tick) marks.push(n);
+  return /* @__PURE__ */ jsxs51("figure", { className: "ul-ruler", children: [
+    /* @__PURE__ */ jsx57("figcaption", { children: label }),
+    /* @__PURE__ */ jsx57("ol", { children: parts.map((p, i) => /* @__PURE__ */ jsxs51("li", { style: { left: pct(p.start), width: pct(p.end - p.start) }, children: [
+      /* @__PURE__ */ jsx57("strong", { children: p.label }),
+      /* @__PURE__ */ jsxs51("small", { children: [
+        p.start,
+        " to ",
+        p.end,
+        " ",
+        unit
+      ] })
+    ] }, i)) }),
+    /* @__PURE__ */ jsx57("div", { className: "ul-ruler-scale", "aria-hidden": "true", children: marks.map((n) => /* @__PURE__ */ jsx57("span", { style: { left: pct(n) }, children: n }, n)) })
+  ] });
+}
+
+// src/components/Stepper.tsx
+import { useId as useId14, useState as useState11 } from "react";
+import { jsx as jsx58, jsxs as jsxs52 } from "react/jsx-runtime";
+function Stepper({
+  label,
+  defaultValue = 0,
+  min = -Infinity,
+  max = Infinity,
+  step = 1,
+  unit,
+  onChange
+}) {
+  const id = useId14(), [value, set] = useState11(defaultValue);
+  const update = (n) => {
+    const v = Math.min(max, Math.max(min, Math.round(n / step) * step));
+    set(v);
+    onChange?.(v);
+  };
+  return /* @__PURE__ */ jsxs52("div", { className: "ul-stepper", role: "group", "aria-labelledby": id, children: [
+    /* @__PURE__ */ jsx58("span", { id, children: label }),
+    /* @__PURE__ */ jsxs52("div", { children: [
+      /* @__PURE__ */ jsx58(
+        "button",
+        {
+          type: "button",
+          "aria-label": `Decrease ${label.toLowerCase()}`,
+          disabled: value <= min,
+          onClick: () => update(value - step),
+          children: /* @__PURE__ */ jsx58("span", { "aria-hidden": "true", children: "\u2212" })
+        }
+      ),
+      /* @__PURE__ */ jsx58(
+        "input",
+        {
+          type: "number",
+          inputMode: "decimal",
+          "aria-labelledby": id,
+          value,
+          min: Number.isFinite(min) ? min : void 0,
+          max: Number.isFinite(max) ? max : void 0,
+          step,
+          onChange: (e) => update(Number(e.target.value))
+        }
+      ),
+      unit && /* @__PURE__ */ jsx58("span", { className: "ul-stepper-unit", children: unit }),
+      /* @__PURE__ */ jsx58(
+        "button",
+        {
+          type: "button",
+          "aria-label": `Increase ${label.toLowerCase()}`,
+          disabled: value >= max,
+          onClick: () => update(value + step),
+          children: /* @__PURE__ */ jsx58("span", { "aria-hidden": "true", children: "+" })
+        }
+      )
+    ] })
+  ] });
+}
+
+// src/components/PromptBox.tsx
+import { useId as useId15, useState as useState12 } from "react";
+import { jsx as jsx59, jsxs as jsxs53 } from "react/jsx-runtime";
+function PromptBox({
+  label,
+  placeholder,
+  options = [],
+  optionsLabel = "Options",
+  submit = "Send",
+  onSubmit
+}) {
+  const id = useId15(), [text, setText] = useState12(""), [option, setOption] = useState12(options[0]);
+  return /* @__PURE__ */ jsxs53(
+    "form",
+    {
+      className: "ul-prompt",
+      onSubmit: (e) => {
+        e.preventDefault();
+        if (text.trim()) onSubmit?.(text.trim(), option);
+      },
+      children: [
+        /* @__PURE__ */ jsx59(
+          "textarea",
+          {
+            "aria-label": label,
+            rows: 3,
+            placeholder,
+            value: text,
+            onChange: (e) => setText(e.target.value)
+          }
+        ),
+        /* @__PURE__ */ jsxs53("div", { className: "ul-prompt-bar", children: [
+          options.length > 0 && /* @__PURE__ */ jsxs53("fieldset", { className: "ul-chips", children: [
+            /* @__PURE__ */ jsx59("legend", { className: "ul-sr", children: optionsLabel }),
+            options.map((o) => /* @__PURE__ */ jsxs53("label", { children: [
+              /* @__PURE__ */ jsx59(
+                "input",
+                {
+                  type: "radio",
+                  name: id + "o",
+                  value: o,
+                  checked: o === option,
+                  onChange: () => setOption(o)
+                }
+              ),
+              o
+            ] }, o))
+          ] }),
+          /* @__PURE__ */ jsx59("button", { className: "ul-button", type: "submit", children: submit })
+        ] })
+      ]
+    }
+  );
+}
+
+// src/components/SearchBar.tsx
+import { useId as useId16 } from "react";
+import { jsx as jsx60, jsxs as jsxs54 } from "react/jsx-runtime";
+function SearchBar({
+  label,
+  fields,
+  submit = "Search",
+  onSubmit
+}) {
+  const id = useId16();
+  return /* @__PURE__ */ jsxs54(
+    "form",
+    {
+      className: "ul-searchbar",
+      role: "search",
+      "aria-label": label,
+      onSubmit: (e) => {
+        e.preventDefault();
+        onSubmit?.(
+          Object.fromEntries(
+            [...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v)])
+          )
+        );
+      },
+      children: [
+        fields.map((f, i) => /* @__PURE__ */ jsxs54("label", { htmlFor: id + i, children: [
+          /* @__PURE__ */ jsx60("span", { children: f.label }),
+          /* @__PURE__ */ jsx60(
+            "input",
+            {
+              id: id + i,
+              name: f.name ?? f.label.toLowerCase(),
+              placeholder: f.placeholder,
+              defaultValue: f.defaultValue
+            }
+          )
+        ] }, i)),
+        /* @__PURE__ */ jsx60("button", { className: "ul-button", type: "submit", children: submit })
+      ]
+    }
+  );
+}
+
+// src/components/Ticket.tsx
+import { jsx as jsx61, jsxs as jsxs55 } from "react/jsx-runtime";
+function Ticket({
+  title,
+  meta,
+  fields,
+  stub,
+  code
+}) {
+  return /* @__PURE__ */ jsxs55("article", { className: "ul-ticket", children: [
+    /* @__PURE__ */ jsxs55("div", { className: "ul-ticket-main", children: [
+      meta && /* @__PURE__ */ jsx61("small", { children: meta }),
+      /* @__PURE__ */ jsx61("h3", { children: title }),
+      /* @__PURE__ */ jsx61("dl", { children: fields.map((f) => /* @__PURE__ */ jsxs55("div", { children: [
+        /* @__PURE__ */ jsx61("dt", { children: f.label }),
+        /* @__PURE__ */ jsx61("dd", { children: f.value })
+      ] }, f.label)) })
+    ] }),
+    /* @__PURE__ */ jsxs55("div", { className: "ul-ticket-stub", children: [
+      /* @__PURE__ */ jsx61("span", { children: stub }),
+      /* @__PURE__ */ jsx61("strong", { children: code })
+    ] })
+  ] });
+}
+
+// src/components/Sticker.tsx
+import { jsx as jsx62 } from "react/jsx-runtime";
+function Sticker({
+  children,
+  variant = "label",
+  tilt = -3
+}) {
+  return /* @__PURE__ */ jsx62(
+    "span",
+    {
+      className: "ul-sticker",
+      "data-variant": variant,
+      style: { "--ul-tilt": `${tilt}deg` },
+      children
+    }
+  );
+}
+
+// src/components/SpecList.tsx
+import { jsx as jsx63, jsxs as jsxs56 } from "react/jsx-runtime";
+function SpecList({
+  label,
+  items
+}) {
+  return /* @__PURE__ */ jsx63("dl", { className: "ul-specs", "aria-label": label, children: items.map((s) => /* @__PURE__ */ jsxs56("div", { children: [
+    /* @__PURE__ */ jsx63("dt", { children: s.label }),
+    /* @__PURE__ */ jsx63("dd", { children: s.value })
+  ] }, s.label)) });
+}
+
+// src/components/CodeWindow.tsx
+import { jsx as jsx64, jsxs as jsxs57 } from "react/jsx-runtime";
+function CodeWindow({
+  title,
+  lines,
+  status,
+  tone = "neutral"
+}) {
+  return /* @__PURE__ */ jsxs57("figure", { className: "ul-window", children: [
+    /* @__PURE__ */ jsxs57("div", { className: "ul-window-bar", children: [
+      /* @__PURE__ */ jsx64("span", { className: "ul-window-dots", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx64("figcaption", { children: title }),
+      status && /* @__PURE__ */ jsx64("span", { className: "ul-badge", "data-tone": tone, children: status })
+    ] }),
+    /* @__PURE__ */ jsx64("pre", { tabIndex: 0, children: /* @__PURE__ */ jsx64("code", { children: lines.map((l, i) => /* @__PURE__ */ jsxs57("span", { "data-kind": l.startsWith("$ ") ? "command" : void 0, children: [
+      l,
+      "\n"
+    ] }, i)) }) })
+  ] });
+}
 export {
   Accordion,
   Alert,
@@ -1300,6 +1860,8 @@ export {
   CallToAction,
   Card,
   Checkbox,
+  CodeWindow,
+  ColumnChart,
   Combobox,
   CommandPalette,
   DataTable,
@@ -1312,27 +1874,40 @@ export {
   Field,
   FileUpload,
   Footer,
+  Funnel,
+  Gauge,
   Header,
+  Heatmap,
   Hero,
+  Leaderboard,
+  LevelMeter,
   Menu,
   Metric,
   Pagination,
   Popover,
   Pricing,
   Progress,
+  PromptBox,
   Quote,
   RadioGroup,
+  Ruler,
+  SearchBar,
   SearchList,
   SegmentedControl,
   Select,
   Sidebar,
   Skeleton,
   Slider,
+  SpecList,
   StatCard,
+  StatStrip,
+  Stepper,
   Steps,
+  Sticker,
   Switch,
   Tabs,
   Textarea,
+  Ticket,
   Timeline,
   Toast,
   Tooltip,

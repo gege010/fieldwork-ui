@@ -288,3 +288,21 @@
     }
   });
 })();
+// Stepper buttons for the static fragments.
+(() => {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".ul-kit .ul-stepper button");
+    if (!b) return;
+    const box = b.parentElement,
+      input = box.querySelector("input"),
+      step = Number(input.step) || 1,
+      min = input.min === "" ? -Infinity : Number(input.min),
+      max = input.max === "" ? Infinity : Number(input.max),
+      dir = b === box.lastElementChild ? 1 : -1,
+      v = Math.min(max, Math.max(min, Math.round((Number(input.value) + dir * step) / step) * step));
+    input.value = String(v);
+    const [down, up] = box.querySelectorAll("button");
+    down.disabled = v <= min;
+    up.disabled = v >= max;
+  });
+})();

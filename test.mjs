@@ -387,3 +387,45 @@ test("1.4 components render accessible markup", async () => {
   assert.match(render(h(ui.FileUpload, { label: "Drop" })), /type="file"/);
   assert.match(render(h(ui.Card, { title: "T", href: "/t" })), /<h3><a href="\/t">T<\/a><\/h3>/);
 });
+test("1.5 dashboard and page parts render accessible markup", async () => {
+  const ui = await import("./dist/index.js");
+  const data = [3, 5, 9, 4].map((value, i) => ({ label: `D${i}`, value }));
+  const cols = render(h(ui.ColumnChart, { label: "Sign-ups", data, highlight: [1, 2], marker: { index: 2, text: "Peak" } }));
+  assert.match(cols, /role="img" aria-label="Sign-ups: D0 3, D1 5, D2 9, D3 4"/);
+  assert.equal((cols.match(/ul-columns-on/g) || []).length, 2);
+  assert.match(render(h(ui.ColumnChart, { label: "x", data: [] })), /No data/);
+  assert.match(
+    render(h(ui.Funnel, { label: "P", stages: [{ label: "Leads", value: 200 }, { label: "Won", value: 50 }] })),
+    /25% of leads/,
+  );
+  const gauge = render(h(ui.Gauge, { label: "Goal", value: 85 }));
+  assert.match(gauge, /role="meter"/);
+  assert.equal((gauge.match(/ul-gauge-on/g) || []).length, 41);
+  const heat = render(h(ui.Heatmap, { label: "Calls", rows: ["Mon"], columns: ["8", "9"], values: [[0, 4]] }));
+  assert.match(heat, /<caption>Calls<\/caption>/);
+  assert.match(heat, /data-level="0".*data-level="4"/s);
+  assert.match(heat, /<span class="ul-sr">4<\/span>/);
+  assert.match(
+    render(h(ui.LevelMeter, { label: "Battery", value: 50, projected: 70, segments: 10 })),
+    /aria-valuetext="50%, 70% after charging"/,
+  );
+  assert.equal(
+    (render(h(ui.LevelMeter, { label: "B", value: 50, projected: 70 })).match(/data-state="next"/g) || []).length,
+    2,
+  );
+  assert.match(
+    render(h(ui.Stepper, { label: "Guests", defaultValue: 1, min: 1 })),
+    /aria-label="Decrease guests" disabled=""/,
+  );
+  assert.match(render(h(ui.PromptBox, { label: "Ask", options: ["A", "B"] })), /aria-label="Ask"/);
+  assert.match(
+    render(h(ui.SearchBar, { label: "Find", fields: [{ label: "Where" }] })),
+    /role="search" aria-label="Find"/,
+  );
+  assert.match(
+    render(h(ui.Ruler, { label: "Lesson", total: 60, parts: [{ label: "Intro", start: 0, end: 15 }] })),
+    /left:0%;width:25%/,
+  );
+  assert.match(render(h(ui.CodeWindow, { title: "Run", lines: ["$ npm test", "ok"] })), /data-kind="command"/);
+  assert.match(render(h(ui.Ticket, { title: "10K", fields: [], stub: "Bib", code: "7" })), /ul-ticket-stub/);
+});

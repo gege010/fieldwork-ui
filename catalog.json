@@ -25,10 +25,58 @@
       "example": "<StatCard label=\"Active stations\" value=\"128\" delta=\"12% vs last week\" trend=\"up\" data={[82,90,88,97,104,111,128]} detail=\"6 came online on Friday\" />"
     },
     {
+      "name": "StatStrip",
+      "group": "Data",
+      "when": "Line up a few related figures under one heading",
+      "example": "<StatStrip items={[{label:\"Deals won\",value:\"141\"},{label:\"Win rate\",value:\"20%\"},{label:\"Average deal\",value:\"$14,748\",detail:\"Up from $13,900\"}]} />"
+    },
+    {
       "name": "BarList",
       "group": "Data",
       "when": "Compare nonnegative totals by category",
       "example": "<BarList items={[{label:\"Inbox\",value:74},{label:\"Documentation\",value:52},{label:\"API\",value:28}]} />"
+    },
+    {
+      "name": "ColumnChart",
+      "group": "Data",
+      "when": "Compare values over time and pick out a range or a peak",
+      "example": "<ColumnChart label=\"Daily sign-ups, last 3 weeks\" variant=\"dots\" highlight={[7,17]} marker={{index:13,text:\"Best day: 96\"}} data={[31,38,35,42,40,36,44,52,58,55,61,66,72,96,70,74,69,63,48,45,41].map((value,i)=>({label:`Day ${i+1}`,value}))} />"
+    },
+    {
+      "name": "Funnel",
+      "group": "Data",
+      "when": "Show how many people make it through each stage",
+      "example": "<Funnel label=\"Pipeline this quarter\" stages={[{label:\"Leads\",value:711},{label:\"Calls\",value:479},{label:\"Demos\",value:327},{label:\"Offers\",value:224},{label:\"Won\",value:141}]} />"
+    },
+    {
+      "name": "Gauge",
+      "group": "Data",
+      "when": "Show progress toward one goal at a glance",
+      "example": "<Gauge label=\"Quarter goal\" value={85} detail=\"$2.07M of $2.44M\" />"
+    },
+    {
+      "name": "Heatmap",
+      "group": "Data",
+      "when": "Find busy and quiet times across days and hours",
+      "example": "<Heatmap label=\"Calls answered by hour\" unit=\" calls\" rows={[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"]} columns={[\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\"]} values={[[2,4,7,5,3,2,6,8,4,1],[3,6,8,9,4,3,7,9,5,2],[1,5,6,7,5,2,8,10,6,2],[2,3,5,6,3,1,5,7,4,1],[1,2,4,4,2,1,3,4,2,0]]} />"
+    },
+    {
+      "name": "Leaderboard",
+      "group": "Data",
+      "when": "Rank people or items with a value and a short trend",
+      "example": "<Leaderboard label=\"Top sellers this quarter\" items={[{name:\"Ben Carver\",value:\"$467,981\",trend:[4,6,5,7,8,6,9,10]},{name:\"Nora Hadley\",value:\"$443,728\",trend:[5,5,6,6,7,8,7,9]},{name:\"Alice Kane\",value:\"$354,587\",trend:[3,4,6,5,5,6,7,6]}]} />"
+    },
+    {
+      "name": "LevelMeter",
+      "group": "Data",
+      "when": "Show a level that fills in steps, like a battery or a quota",
+      "example": "<LevelMeter label=\"Car battery\" value={57} projected={90} detail=\"Reaches 90% by 06:00 if charging starts at 23:00\" />"
+    },
+    {
+      "name": "Ruler",
+      "group": "Data",
+      "when": "Lay out the parts of a session or process on a time scale",
+      "example": "<Ruler label=\"One-hour lesson\" total={60} parts={[{label:\"Warm up\",start:0,end:10},{label:\"Worked example\",start:10,end:25},{label:\"Your turn\",start:25,end:50},{label:\"Recap\",start:50,end:60}]} />"
     },
     {
       "name": "DataTable",
@@ -125,6 +173,24 @@
       "group": "Controls",
       "when": "Attach one or more files by dropping or browsing",
       "example": "<FileUpload label=\"Drop readings here or browse\" hint=\"CSV or XLSX, up to 10 MB each\" accept=\".csv,.xlsx\" multiple files={[{name:\"ridge-4-december.csv\",size:48211},{name:\"creek-bed-weir.xlsx\",size:1830400}]} />"
+    },
+    {
+      "name": "Stepper",
+      "group": "Controls",
+      "when": "Change a small number in steps, with buttons or by typing",
+      "example": "<Stepper label=\"Thermostat\" unit=\"°C\" defaultValue={22} min={10} max={30} step={0.5} />"
+    },
+    {
+      "name": "PromptBox",
+      "group": "Controls",
+      "when": "Take a written request with a few options and one send button",
+      "example": "<PromptBox label=\"Describe the image\" placeholder=\"A lighthouse at dusk, painted in thick strokes\" optionsLabel=\"Finish\" options={[\"Paper\",\"Chrome\",\"Clay\",\"Felt\"]} submit=\"Generate\" />"
+    },
+    {
+      "name": "SearchBar",
+      "group": "Controls",
+      "when": "Search with several fields at once, such as place, dates and guests",
+      "example": "<SearchBar label=\"Find a room\" fields={[{label:\"Where\",placeholder:\"Island or town\"},{label:\"Dates\",placeholder:\"Add dates\"},{label:\"Guests\",placeholder:\"2 adults\"}]} />"
     },
     {
       "name": "Tabs",
@@ -251,6 +317,30 @@
       "group": "Layout",
       "when": "Group a title, summary and action that belong together",
       "example": "<div className=\"ul-grid\"><Card variant=\"raised\" title=\"Ridge 4\" meta=\"Updated 09:40\" description=\"Soil moisture is back within range after the weekend rain.\" footer={<Button variant=\"secondary\">Open station</Button>} /><Card variant=\"tint\" title=\"Creek bed\" meta=\"Needs review\" description=\"Two readings on Thursday look like sensor drift.\" footer={<Button>Review readings</Button>} /><Card variant=\"outline\" href=\"#north-slope\" title=\"North slope\" meta=\"Archived\" description=\"Closed for the winter on 30 November.\" /></div>"
+    },
+    {
+      "name": "Ticket",
+      "group": "Layout",
+      "when": "Show a booking, pass or entry with its key details",
+      "example": "<Ticket meta=\"Night run club\" title=\"Riverside 10K\" fields={[{label:\"Date\",value:\"Fri 16 May\"},{label:\"Start\",value:\"21:30\"},{label:\"Wave\",value:\"B\"}]} stub=\"Bib\" code=\"0427\" />"
+    },
+    {
+      "name": "Sticker",
+      "group": "Layout",
+      "when": "Pin a short date, price or note onto a page",
+      "example": "<div className=\"ul-row\" style={{justifyContent:\"start\"}}><Sticker>Free first lesson</Sticker><Sticker variant=\"stamp\" tilt={8}><strong>16 May</strong><span>2027</span></Sticker></div>"
+    },
+    {
+      "name": "SpecList",
+      "group": "Layout",
+      "when": "List product specifications next to their values",
+      "example": "<SpecList label=\"Down jacket\" items={[{label:\"Rated to\",value:\"-25 °C\"},{label:\"Fill\",value:\"800 goose down\"},{label:\"Weight\",value:\"640 g\"},{label:\"Shell\",value:\"Recycled nylon\"}]} />"
+    },
+    {
+      "name": "CodeWindow",
+      "group": "Layout",
+      "when": "Show a command and its output in a window frame",
+      "example": "<CodeWindow title=\"checkout-api: test run\" status=\"Passed\" tone=\"positive\" lines={[\"$ npm test\",\"✓ 214 tests passed\",\"✓ 3 flaky tests repaired\",\"Done in 41s\"]} />"
     },
     {
       "name": "Header",

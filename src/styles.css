@@ -577,3 +577,80 @@
   box-shadow: 0 0 0 3px var(--ul-bg);
 }
 
+/* ===================== 1.5 parts in each style ===================== */
+.ul-kit[data-ul-style="bold"] :where(.ul-prompt, .ul-searchbar, .ul-stepper > div) {
+  border-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-chips label {
+  border: 2px solid var(--ul-ink);
+  color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-chips label:has(:checked) {
+  background: var(--ul-pop);
+  color: var(--ul-pop-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-level-bars [data-state="next"] {
+  background: repeating-linear-gradient(135deg, var(--ul-pop) 0 4px, var(--ul-bg) 4px 8px);
+  box-shadow: inset 0 0 0 2px var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-columns .ul-columns-range {
+  fill: var(--ul-pop);
+  fill-opacity: 0.45;
+}
+.ul-kit[data-ul-style="bold"] .ul-funnel svg {
+  stroke: var(--ul-ink);
+  stroke-width: 2;
+}
+.ul-kit[data-ul-style="bold"] .ul-sticker {
+  border: 2px solid var(--ul-ink);
+  box-shadow: 3px 3px 0 var(--ul-ink);
+}
+.ul-kit[data-ul-style="bold"] .ul-ticket {
+  filter: drop-shadow(4px 4px 0 var(--ul-ink));
+}
+.ul-kit[data-ul-style="bold"] .ul-ticket-stub {
+  border-color: var(--ul-ink);
+}
+.ul-kit[data-ul-style="editorial"] :where(.ul-prompt, .ul-searchbar) {
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="editorial"] .ul-strip dd,
+.ul-kit[data-ul-style="editorial"] .ul-gauge-dial strong,
+.ul-kit[data-ul-style="editorial"] .ul-level > strong,
+.ul-kit[data-ul-style="editorial"] .ul-ticket-stub strong {
+  font-weight: 400;
+}
+.ul-kit[data-ul-style="editorial"] .ul-gauge line {
+  stroke-width: 2;
+}
+.ul-kit[data-ul-style="editorial"] .ul-sticker[data-variant="label"] {
+  background: transparent;
+  color: var(--ul-accent);
+  border: 1px solid currentColor;
+  box-shadow: none;
+}
+.ul-kit[data-ul-style="playful"] .ul-level-bars span,
+.ul-kit[data-ul-style="playful"] .ul-heat td[data-level] {
+  border-radius: 999px;
+}
+.ul-kit[data-ul-style="playful"] .ul-level-bars [data-state="on"] {
+  background: var(--ul-accent);
+}
+.ul-kit[data-ul-style="playful"] .ul-stepper button {
+  background: var(--ul-button-fill);
+  color: var(--ul-button-ink);
+  box-shadow: 0 3px 0 var(--ul-base);
+}
+.ul-kit[data-ul-style="playful"] .ul-chips label:has(:checked) {
+  border-color: var(--ul-button-fill);
+  background: var(--ul-button-fill);
+  color: var(--ul-button-ink);
+}
+.ul-kit[data-ul-style="soft"] .ul-chips label:has(:checked) {
+  border-color: var(--ul-accent);
+  background: var(--ul-accent);
+  color: var(--ul-on);
+}
+.ul-kit[data-ul-style="soft"] .ul-level-bars [data-state="on"] {
+  background: var(--ul-accent);
+}

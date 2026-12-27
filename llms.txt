@@ -1,6 +1,6 @@
 # Fieldwork (npm package @gege010/ui-lib)
 Node 22+, offline CLI, no service or keys. Every command is read-only.
-- node cli.mjs search [term] — 49 built-in React/HTML components. Try analytics, controls, navigation, feedback, layout, marketing.
+- node cli.mjs search [term] — 64 built-in React/HTML components. Try analytics, controls, navigation, feedback, layout, marketing.
 - node cli.mjs show TrendChart — one JSX recipe. Import its named export and @gege010/ui-lib/style.css; wrap in .ul-kit.
 - node cli.mjs html Accordion — static fragment; use src/style.css and optional html-behavior.js once.
 - node cli.mjs styles [NAME] — visual styles (field, studio, soft, bold, editorial, playful) that change type, shape, depth and motion. Load src/styles.css after themes.css and set data-ul-style="NAME"; fonts are in fonts/.

@@ -2,13 +2,13 @@
 
 **A component kit, theme set and design checker that people and coding agents can share.**
 
-49 accessible React components with matching HTML, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
+64 accessible React components with matching HTML, six visual styles, nine colour themes that pass WCAG AA in light and dark, and an offline checker that catches the accessibility and design problems generated interfaces tend to ship with. No build step to browse, no API key, no network.
 
 ![The same dashboard in all six styles: Field, Studio, Soft, Bold, Editorial and Playful. Each changes the type, shapes, depth and surfaces, not only the colours.](docs/images/styles.png)
 
 | | What you get |
 | --- | --- |
-| **Components** | 49 parts for dashboards, forms, navigation, overlays, feedback and landing pages, including a combobox, command palette, date picker, drawer and file upload. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
+| **Components** | 64 parts for dashboards, forms, navigation, overlays, feedback and landing pages, including a combobox, command palette, date picker, file upload, funnel, gauge, heatmap, prompt box and booking search bar. Typed React exports, static HTML fragments and a gallery that runs from a downloaded folder. |
 | **Styles** | Six looks (Field, Studio, Soft, Bold, Editorial, Playful) that change type, radius, borders, shadows, surfaces and motion. Five open-licence fonts are bundled. |
 | **Themes** | Nine colour presets, exported as CSS or design tokens. Any style works with any theme. Override any `--ul-*` variable to match your brand. |
 | **Check** | 39 automated rules plus 9 manual checks, with text, JSON, SARIF and GitHub output for CI. |
@@ -18,16 +18,18 @@
 
 ## Browse the gallery
 
-[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.4.0.zip), unzip it and open `index.html` in your browser. It opens on a small dashboard built from the kit. Switch between the six styles, colour themes and dark mode, search by task, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
+[Download the source ZIP](https://github.com/gege010/ui-lib/archive/refs/tags/v1.5.0.zip), unzip it and open `index.html` in your browser. It opens on four example screens built from the kit (operations, sales, smart home and a launch page). Switch between the six styles, colour themes and dark mode, search by task, and expand **View code** for JSX and HTML. The gallery uses sample data and runs without a build step.
 
 | Collection | Components |
 | --- | --- |
-| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [StatCard](html/StatCard.html), [BarList](html/BarList.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html) |
-| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html), [Combobox](html/Combobox.html), [DatePicker](html/DatePicker.html), [FileUpload](html/FileUpload.html) |
+| Data | [Analytics](html/Analytics.html), [TrendChart](html/TrendChart.html), [Metric](html/Metric.html), [StatCard](html/StatCard.html), [StatStrip](html/StatStrip.html), [BarList](html/BarList.html), [ColumnChart](html/ColumnChart.html), [Funnel](html/Funnel.html), [Gauge](html/Gauge.html), [Heatmap](html/Heatmap.html), [Leaderboard](html/Leaderboard.html), [LevelMeter](html/LevelMeter.html), [Ruler](html/Ruler.html), [DataTable](html/DataTable.html), [Timeline](html/Timeline.html), [DescriptionList](html/DescriptionList.html) |
+| Controls | [Button](html/Button.html), [Field](html/Field.html), [Textarea](html/Textarea.html), [Select](html/Select.html), [Checkbox](html/Checkbox.html), [RadioGroup](html/RadioGroup.html), [Switch](html/Switch.html), [SearchList](html/SearchList.html), [SegmentedControl](html/SegmentedControl.html), [Slider](html/Slider.html), [Combobox](html/Combobox.html), [DatePicker](html/DatePicker.html), [FileUpload](html/FileUpload.html), [Stepper](html/Stepper.html), [PromptBox](html/PromptBox.html), [SearchBar](html/SearchBar.html) |
 | Navigation | [Tabs](html/Tabs.html), [Breadcrumbs](html/Breadcrumbs.html), [Dialog](html/Dialog.html), [Drawer](html/Drawer.html), [Popover](html/Popover.html), [Tooltip](html/Tooltip.html), [Accordion](html/Accordion.html), [Menu](html/Menu.html), [Pagination](html/Pagination.html), [Steps](html/Steps.html), [Sidebar](html/Sidebar.html), [CommandPalette](html/CommandPalette.html) |
 | Feedback | [Avatar](html/Avatar.html), [AvatarGroup](html/AvatarGroup.html), [Badge](html/Badge.html), [Alert](html/Alert.html), [Progress](html/Progress.html), [EmptyState](html/EmptyState.html), [Skeleton](html/Skeleton.html), [Toast](html/Toast.html) |
-| Layout | [Card](html/Card.html) |
+| Layout | [Card](html/Card.html), [Ticket](html/Ticket.html), [Sticker](html/Sticker.html), [SpecList](html/SpecList.html), [CodeWindow](html/CodeWindow.html) |
 | Marketing | [Header](html/Header.html), [Hero](html/Hero.html), [FeatureList](html/FeatureList.html), [Pricing](html/Pricing.html), [Quote](html/Quote.html), [CallToAction](html/CallToAction.html), [Footer](html/Footer.html) |
+
+![Four example screens from the gallery in the Studio style: an operations overview, a sales dashboard with a dot column chart, goal gauge, funnel and heatmap, a smart home panel with an energy chart, thermostat stepper and battery level, and a launch page with a prompt box, booking search, ticket and spec list.](docs/images/boards.png)
 
 <details>
 <summary>Preview the gallery: the Studio style, filtered to the date picker with its calendar open</summary>
@@ -136,14 +138,14 @@ Run these commands inside Claude Code, then start a fresh session or reload plug
 
 ### Claude.ai
 
-[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.4.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
+[Download ui-lib.zip](https://github.com/gege010/ui-lib/releases/download/v1.5.0/ui-lib.zip) and upload it as a custom skill in a workspace with skills enabled. Enable it and ask “Use ui-lib to make a self-contained HTML artifact for a weekly report.” No GitHub connection required.
 
 ## Use in your app
 
 ### React
 
 ```sh
-npm install git+https://github.com/gege010/ui-lib.git#v1.4.0
+npm install git+https://github.com/gege010/ui-lib.git#v1.5.0
 ```
 
 ```tsx
@@ -201,7 +203,7 @@ node cli.mjs check html/
 
 In an app with the package installed, replace `node cli.mjs` with `./node_modules/.bin/ui-lib`.
 
-`search`, `show` and `html` use the 49 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
+`search`, `show` and `html` use the 64 local components. `refs` searches **502 external references** from eight libraries. They are links, not bundled components, and nothing is installed from them. Check each source's license, variant and dependencies before use.
 
 | Source | Entries | Best for | License |
 | --- | --- | --- | --- |

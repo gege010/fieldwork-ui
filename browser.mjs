@@ -142,6 +142,14 @@ try {
     await page.waitForSelector("#Tooltip [role=tooltip]", { state: "visible" });
     await page.keyboard.press("Escape");
     await page.waitForSelector("#Tooltip [role=tooltip]", { state: "hidden" });
+    await page.click("#Stepper button:last-child");
+    assert.equal(await page.inputValue("#Stepper input"), "22.5");
+    await page.click("#PromptBox label:has-text('Clay')");
+    assert.ok(await page.isChecked("#PromptBox input[value=Clay]"));
+    await page.check("#boards input[value=sales]");
+    assert.ok(await page.isVisible('.bento[data-board="sales"]'));
+    assert.ok(!(await page.isVisible('.bento[data-board="ops"]')));
+    await page.check("#boards input[value=ops]");
     await page.setInputFiles("#FileUpload input[type=file]", {
       name: "weir.csv",
       mimeType: "text/csv",
@@ -229,6 +237,32 @@ try {
             ".ul-cal [aria-pressed=true]",
             ".ul-badge",
             ".ul-alert div",
+            ".ul-strip dt",
+            ".ul-strip dd",
+            ".ul-columns figcaption",
+            ".ul-columns .ul-row",
+            ".ul-funnel span",
+            ".ul-funnel small",
+            ".ul-gauge-label",
+            ".ul-gauge-dial small",
+            ".ul-heat th",
+            ".ul-heat-legend span",
+            ".ul-board small",
+            ".ul-level-label",
+            ".ul-level small",
+            ".ul-ruler li strong",
+            ".ul-ruler li small",
+            ".ul-stepper > span",
+            ".ul-stepper-unit",
+            ".ul-chips label",
+            ".ul-searchbar label",
+            ".ul-ticket dt",
+            ".ul-ticket-stub span",
+            ".ul-sticker",
+            ".ul-specs dt",
+            ".ul-specs dd",
+            ".ul-window figcaption",
+            ".ul-window code span",
           ];
           const out = [];
           for (const sel of selectors)

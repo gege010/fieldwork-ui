@@ -22,7 +22,7 @@ Ask first before adding dependencies, replacing the project's design system, or 
 
 ## Using the parts
 - React: named imports from `@gege010/ui-lib`, import `@gege010/ui-lib/style.css` once (then `themes.css` for colour presets and `styles.css` for styles, in that order), wrap in `.ul-kit`, set `data-ul-style`, `data-ul-theme` and `data-theme="dark"` as needed. `styles.css` loads fonts from `fonts/`. `dist/index.d.ts` has every prop. Installing the plugin does not install the npm package.
-- Static HTML: copy `src/style.css` and the fragment (plus `themes.css`, `src/styles.css` and `fonts/` for presets and styles); load `html-behavior.js` once for dialogs, drawers, tabs, tables, search, sliders, menus, popovers, tooltips, toasts, the combobox, command palette, date picker and file list. Make repeated IDs, label references and radio names unique.
+- Static HTML: copy `src/style.css` and the fragment (plus `themes.css`, `src/styles.css` and `fonts/` for presets and styles); load `html-behavior.js` once for dialogs, drawers, tabs, tables, search, sliders, menus, popovers, tooltips, toasts, the combobox, command palette, date picker, stepper and file list. Make repeated IDs, label references and radio names unique.
 
 ## How to verify
 1. `node cli.mjs check <changed files or folders>` must report no errors or warnings. Fix the cause; use `ui-lib-ignore RULE` comments only with a reason the user would accept.

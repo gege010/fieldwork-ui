@@ -12,7 +12,9 @@ const text = (f) => read(f, "utf8"),
   references = JSON.parse(text("references.json"));
 assert.deepEqual(components.map((c) => c.name).sort(), Object.keys(ui).sort());
 // The gallery's opening dashboard, built from the kit itself.
-const showcase = `<>
+// The gallery's opening boards: small working screens built from the kit.
+const boards = {
+  ops: `<>
 <StatCard label="Active stations" value="128" delta="12%" trend="up" data={[82,90,88,97,104,111,128]} detail="6 came online on Friday" />
 <StatCard label="Readings today" value="3,402" delta="4%" trend="up" data={[2900,3100,2980,3220,3150,3300,3402]} detail="Synced 4 minutes ago" />
 <StatCard label="Open alerts" value="7" delta="3" trend="down" good={true} data={[14,12,13,10,9,9,7]} detail="2 need a site visit" />
@@ -20,8 +22,29 @@ const showcase = `<>
 <div className="ul-card"><div className="ul-card-body"><h2>Field team</h2><div className="who"><AvatarGroup label="Field team" names={["Ana Ruiz","Tomas Berg","Wen Li","Kofi Mensah","Ida Holm","Ravi Nair"]} /><Badge tone="positive">On site</Badge></div><Progress label="Survey complete" value={68} /><div className="ul-row"><Button>Plan a visit</Button><Button variant="secondary">Message</Button></div></div></div>
 <div className="ul-card half"><div className="ul-card-body"><h2>New report</h2><Field label="Report title" defaultValue="December soil survey" /><SegmentedControl label="Range" name="showcase-range" options={["7 days","30 days","Season"]} /><Switch label="Email me when it is ready" defaultChecked /></div></div>
 <div className="ul-card half"><div className="ul-card-body"><h2>Latest activity</h2><Toast title="Export ready" tone="positive">Readings.csv is in your downloads.</Toast><Alert tone="negative" title="Ridge 7 is offline">The gauge stopped reporting at 06:10.</Alert></div></div>
-</>`;
-const source = `import {${Object.keys(ui)}} from './index.js';export default [${components.map((c) => c.example).join(",")},${showcase}]`;
+</>`,
+  sales: `<>
+<div className="ul-card wide"><div className="ul-card-body"><div className="who"><div className="big"><small>Closed this quarter</small><strong>$2,079,420</strong></div><StatStrip items={[{label:"Deals won",value:"141"},{label:"Win rate",value:"20%"},{label:"Average deal",value:"$14,748"}]} /></div><ColumnChart label="Revenue by day" variant="dots" highlight={[30,47]} marker={{index:42,text:"Best day: $63,360"}} data={[12,15,11,14,18,13,16,12,17,19,14,15,18,16,13,17,20,15,18,14,16,19,17,15,18,21,16,19,17,20,24,28,22,27,31,26,29,33,27,30,35,29,38,32,30,34,31,36,22,19,24,21].map((value,i)=>({label:i<48?"Day "+(i+1):"Forecast "+(i-47),value}))} /></div></div>
+<div className="ul-card"><div className="ul-card-body"><Gauge label="Quarter goal" value={85} detail="$2.07M of $2.44M" /></div></div>
+<div className="ul-card"><div className="ul-card-body"><Funnel label="Pipeline" stages={[{label:"Leads",value:711},{label:"Calls",value:479},{label:"Demos",value:327},{label:"Offers",value:224},{label:"Won",value:141}]} /></div></div>
+<div className="ul-card"><div className="ul-card-body"><h2>Top sellers</h2><Leaderboard label="Top sellers" items={[{name:"Ben Carver",value:"$467,981",trend:[4,6,5,7,8,6,9,10]},{name:"Nora Hadley",value:"$443,728",trend:[5,5,6,6,7,8,7,9]},{name:"Alice Kane",value:"$354,587",trend:[3,4,6,5,5,6,7,6]},{name:"Marco Bellini",value:"$254,736",trend:[2,3,3,4,3,5,4,5]}]} /></div></div>
+<div className="ul-card"><div className="ul-card-body"><Heatmap label="When buyers pick up" unit=" calls" rows={["Mon","Tue","Wed","Thu","Fri"]} columns={["8","10","12","14","16"]} values={[[2,5,3,7,4],[3,8,4,9,5],[1,6,5,8,3],[2,4,3,6,2],[1,2,2,3,1]]} /></div></div>
+</>`,
+  home: `<>
+<div className="ul-card"><div className="ul-card-body"><h2>Power by room</h2><BarList items={[{label:"Kitchen",value:94},{label:"Living room",value:27},{label:"Bedroom",value:10},{label:"Office",value:5}]} /></div></div>
+<div className="ul-card wide"><div className="ul-card-body"><div className="who"><StatStrip items={[{label:"Used today",value:"27.9 kWh"},{label:"Cost",value:"$5.45"}]} /><SegmentedControl label="Scene" name="showcase-scene" options={["Evening","Movie","Sleep","Away"]} /></div><ColumnChart label="Energy use by hour" highlight={[0,19]} marker={{index:19,text:"Now, 19:40"}} data={[6,5,4,4,4,5,9,12,8,6,5,7,9,8,6,7,10,14,18,16,11,9,8,7].map((value,i)=>({label:String(i).padStart(2,"0")+":00",value}))} /></div></div>
+<div className="ul-card"><div className="ul-card-body"><Stepper label="Thermostat" unit="°C" defaultValue={22} min={10} max={30} step={0.5} /><Switch label="Hold this temperature" defaultChecked /><Switch label="Open the blinds at 07:00" /></div></div>
+<div className="ul-card"><div className="ul-card-body"><LevelMeter label="Car battery" value={57} projected={90} detail="Reaches 90% by 06:00" /><Button>Start charging</Button></div></div>
+<div className="ul-card"><div className="ul-card-body"><h2>At home</h2><AvatarGroup label="At home" names={["Ana Ruiz","Tomas Berg","Wen Li"]} /><Timeline events={[{date:"19:12",title:"Front door locked"},{date:"18:40",title:"Garage closed"}]} /></div></div>
+</>`,
+  launch: `<>
+<div className="ul-card full launch"><div className="ul-card-body"><Sticker variant="stamp" tilt={10}><strong>Beta</strong><span>Free in 2027</span></Sticker><h2 className="wordmark">Brushwork</h2><p>Turn one line of text into a set of finished images.</p><PromptBox label="Describe the image" placeholder="A lighthouse at dusk, painted in thick strokes" optionsLabel="Finish" options={["Paper","Chrome","Clay","Felt"]} submit="Generate" /></div></div>
+<div className="ul-card half"><div className="ul-card-body"><h2>Book a stay</h2><SearchBar label="Find a room" fields={[{label:"Where",placeholder:"Island or town"},{label:"Dates",placeholder:"Add dates"},{label:"Guests",placeholder:"2 adults"}]} /><Ticket meta="Night run club" title="Riverside 10K" fields={[{label:"Date",value:"Fri 16 May"},{label:"Start",value:"21:30"},{label:"Wave",value:"B"}]} stub="Bib" code="0427" /></div></div>
+<div className="ul-card half"><div className="ul-card-body"><h2>Down jacket</h2><SpecList label="Down jacket" items={[{label:"Rated to",value:"-25 °C"},{label:"Fill",value:"800 goose down"},{label:"Weight",value:"640 g"}]} /><CodeWindow title="checkout-api: test run" status="Passed" tone="positive" lines={["$ npm test","214 tests passed","3 flaky tests repaired","Done in 41s"]} /></div></div>
+</>`,
+};
+const boardNames = { ops: "Operations", sales: "Sales", home: "Smart home", launch: "Launch page" };
+const source = `import {${Object.keys(ui)}} from './index.js';export default [${components.map((c) => c.example).join(",")},${Object.values(boards).join(",")}]`;
 await build({
   stdin: { contents: source, loader: "tsx", resolveDir: process.cwd() },
   format: "esm",
@@ -30,7 +53,18 @@ await build({
 });
 const { default: built } = await import("./dist/examples.js");
 const examples = built.slice(0, components.length),
-  showcaseMarkup = renderToStaticMarkup(built.at(-1), { identifierPrefix: "show" });
+  showcaseMarkup = Object.keys(boards)
+    .map(
+      (k, i) =>
+        `<div class="bento" data-board="${k}"${i ? " hidden" : ""}>${renderToStaticMarkup(built[components.length + i], { identifierPrefix: "show-" + k })}</div>`,
+    )
+    .join(""),
+  boardPicker = Object.entries(boardNames)
+    .map(
+      ([k, label], i) =>
+        `<label><input type="radio" name="ul-board" value="${k}"${i ? "" : " checked"}>${label}</label>`,
+    )
+    .join("");
 const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 mkdirSync("html", { recursive: true });
@@ -91,6 +125,7 @@ write(
       JSON.stringify(styles.map(({ name, theme, summary }) => ({ name, theme, summary }))),
     )
     .replace("<!--showcase-->", () => showcaseMarkup)
+    .replace("<!--boards-->", () => boardPicker)
     .replace(
       "<!--themes-->",
       themes
